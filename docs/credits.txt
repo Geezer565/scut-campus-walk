@@ -5,7 +5,7 @@
 - [华南理工大学图书馆三馆介绍](https://www.lib.scut.edu.cn/bggk/list.htm)
 - 五山地图数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。整理后的 layout.json 和 surroundings.json 随制作文件提供，遵循 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。
 
-华园漫步 · Geezer565
+云游华园 · Geezer565
 https://github.com/Geezer565/scut-campus-walk
 原创程序使用 GPL-3.0-only，原创模型和预览图使用 CC BY 4.0，地图数据使用 ODbL 1.0。
 五山南门背面题刻与朱印由 Liuxingy 拍摄的照片校正透视后提取轮廓，改编部分适用 CC BY-SA 4.0。

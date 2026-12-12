@@ -71,8 +71,9 @@ function floorZ(){
 
 let blocked,draw,x,y,z,yaw,pitch,air=false,raf=0,interval=0,last=0,stickX=0,stickY=0,lift=0,helpTimer=0,settle=0,press=null,look=null,lastLabel=-2;
 const keys=new Set(),nav=$('nav'),tip=$('#tip'),stick=$('#stick');
+const thumbnail=name=>name+'.webp';
 function landmarks(){nav.replaceChildren();tabs=places.map(([name,label],i)=>{
- const b=document.createElement('button'),img=new Image();img.src=name+'.webp';img.alt='';b.append(img,label);b.onclick=()=>go(i);nav.append(b);return b;
+ const b=document.createElement('button'),img=new Image();img.src=thumbnail(name);img.alt='';b.append(img,label);b.onclick=()=>go(i);nav.append(b);return b;
 });nav.scrollLeft=0}
 function hint(html,duration=3900){
  tip.innerHTML=html;tip.classList.remove('faded');clearTimeout(helpTimer);
@@ -132,7 +133,7 @@ function go(i){
  mode();mark(i);request();
  const route='#'+slugs[active]+(i?'/'+places[i][0]:'');
  if(location.hash!==route)try{history.replaceState(null,'',route)}catch{}
- document.title='华园漫步 · '+names[active]+(i?' · '+places[i][1]:'');
+ document.title='云游华园 · '+names[active]+(i?' · '+places[i][1]:'');
  tabs[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'nearest'});
  if(draw)instructions()
 }
@@ -202,7 +203,7 @@ for(const [id,value] of [['#up',1],['#down',-1]]){
  b.onclick=e=>{if(e.detail===0){z=clamp(z*(value>0?1.25:.8),Math.max(9.2,floorZ()+1),2000);request()}}
 }
 window.onkeydown=e=>{
- if($('dialog').open||!draw||e.metaKey||e.ctrlKey||e.altKey)return;
+ if($('dialog[open]')||!draw||e.metaKey||e.ctrlKey||e.altKey)return;
  if(/^Digit[123]$/.test(e.code)){jump(+e.code.slice(-1)-1);return}
  if(e.code==='KeyR'){go(0);return}
  if(/^(Arrow(Left|Up|Right|Down)|Key[WASDEQ]|Shift(Left|Right)|Equal|Minus)$/.test(e.code)){
@@ -212,7 +213,16 @@ window.onkeydown=e=>{
 window.onkeyup=e=>{keys.delete(e.code)};
 window.onblur=stop;document.onvisibilitychange=stop;window.onresize=request;
 $('#walk').onclick=()=>change(false);$('#fly').onclick=()=>change(true);$('#home').onclick=()=>go(0);
-$('#help').onclick=()=>{stop();$('dialog').showModal()};$('#dismiss').onclick=()=>$('dialog').close();
+$('#help').onclick=()=>{stop();$('#guide').showModal()};$('#dismiss').onclick=()=>$('#guide').close();
+$('#blender').onclick=()=>{
+ stop();
+ document.querySelectorAll('#models .file').forEach((link,i)=>{
+   const img=link.querySelector('img');
+   if(!img.src)img.src=thumbnail(img.dataset.photo);
+   link.setAttribute('aria-current',String(i===active));
+ });
+ $('#models').showModal();
+};
 $('#toggle').onclick=()=>$('#toggle').setAttribute('aria-expanded',String(!document.body.classList.toggle('clean')));
 if(!document.fullscreenEnabled)$('#full').hidden=true;
 $('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();

@@ -1,4 +1,4 @@
-<h1 align="center"><img src="docs/scut.png" width="52" height="52" alt="华南理工大学校徽" align="absmiddle"> 华园漫步</h1>
+<h1 align="center"><img src="docs/scut.png" width="52" height="52" alt="华南理工大学校徽" align="absmiddle"> 云游华园</h1>
 
 <p align="center"><strong>SCUT Campus Walk</strong> · 华南理工大学三校区自由漫游 · 学生作品，非官方项目</p>
 
@@ -8,9 +8,9 @@
   <a href="https://geezer565.github.io/scut-campus-walk/#gzic"><strong>去广州国际</strong></a>
 </p>
 
-[![点击进入华园漫步，画面为五山南门](docs/preview.jpg)](https://geezer565.github.io/scut-campus-walk/#wushan)
+[![点击进入云游华园，画面为五山南门](docs/preview.jpg)](https://geezer565.github.io/scut-campus-walk/#wushan)
 
-在浏览器里步行或鸟瞰，随时切换校区。共 **44 个视角**，电脑和手机都能逛，无需安装 Blender。
+在浏览器里步行或鸟瞰，随时切换校区。共 **44 个视角**，电脑和手机都能逛，无需安装 Blender。点网页右上角的「Blender」，可直接下载各校区的最新模型。
 
 **[下载离线漫游（约 71 MB）](https://github.com/Geezer565/scut-campus-walk/releases/latest/download/scut-campus-walk.html)**　·　[下载三个 Blender 工程](https://github.com/Geezer565/scut-campus-walk/releases/latest)　·　[查看建模方法](modeling/README.md)
 
@@ -49,7 +49,7 @@
 
 ## 授权
 
-- 原创程序使用 [GPL-3.0-only](LICENSE)。原创模型、网页中的原创几何和预览图使用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，署名为 [Geezer565 / 华园漫步](https://github.com/Geezer565/scut-campus-walk)，修改后请说明改动。
+- 原创程序使用 [GPL-3.0-only](LICENSE)。原创模型、网页中的原创几何和预览图使用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，署名为 [Geezer565 / 云游华园](https://github.com/Geezer565/scut-campus-walk)，修改后请说明改动。
 - 五山地图数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。整理后的 [layout.json](modeling/wushan/layout.json) 和 [surroundings.json](modeling/wushan/surroundings.json) 按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。
 - [Liuxingy 拍摄的五山南门碑文](https://commons.wikimedia.org/wiki/File:华南理工大学五山校区南门石碑后文字.jpg)经透视校正、区分墨色和朱印后转成[三维刻字轮廓](modeling/wushan/tablet.json)。该部分改编按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 提供。
 - [华南理工大学校徽](https://www.scut.edu.cn/new/9017/list.htm)、校名、商标、第三方建筑设计、字体和参考资料的权利归各自权利人。上述原创内容授权不包含这些权利。详见[来源与署名](SOURCES.md)。

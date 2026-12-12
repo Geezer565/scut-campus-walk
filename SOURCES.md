@@ -2,13 +2,14 @@
 
 作者为 [Geezer565](https://github.com/Geezer565)。项目使用生成式 AI 协助编写建模与漫游程序。校园预览图来自项目中的三维场景。外部校园图与照片用于对照，未作为贴图或原件收录。
 
-[华南理工大学校徽](docs/scut.png)取自学校官网的[学校标识](https://www.scut.edu.cn/new/9017/list.htm)页面，保留原图，用于标明游览对象。校徽及预览图中的校徽归华南理工大学所有，不在项目开源许可范围内。华园漫步为个人作品，与学校无官方隶属关系。
+[华南理工大学校徽](docs/scut.png)取自学校官网的[学校标识](https://www.scut.edu.cn/new/9017/list.htm)页面，保留原图，用于标明游览对象。校徽及预览图中的校徽归华南理工大学所有，不在项目开源许可范围内。云游华园为个人作品，与学校无官方隶属关系。
 
 ## 校名、校训和铭文
 
 - [校名、校训和校徽轮廓](modeling/inscriptions.json)以学校官网的[学校标识](https://www.scut.edu.cn/new/9017/list.htm)为依据。校名石保留手写字的大小与相对位置。相关标识仅用于校园再现，权利归原权利人所有，不适用项目原创内容许可。
 - [Liuxingy 拍摄的五山南门碑文](https://commons.wikimedia.org/wiki/File:华南理工大学五山校区南门石碑后文字.jpg)经透视校正、区分墨色和朱印后转成[三维刻字轮廓](modeling/wushan/tablet.json)。该部分改编按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 提供。 小字按照片轮廓表现，没有逐字释读。五山校训石的轮廓与排版参照 [Tim Wu 的照片](https://commons.wikimedia.org/wiki/File:SCUT_New_Motto_Stone.jpg)。
 - [大学城校名石](https://xyh.univs.cn/a/xyh_xyh_hnlgdxxszx/240305/1879908.shtml)、[图书馆西塔](https://www.scut.edu.cn/en/741/list.htm)及[广州国际校区校名墙](https://huacheng.gz-cmc.com/pages/2024/06/14/SF12130067bbfd19e1148b4704b38fba.html)参照公开照片。楼名、导向牌和英文部分用 Noto Sans SC 和 Noto Serif SC 近似重排，字体文件未分发。
+- [一号楼花坛](https://zfcj.gz.gov.cn/gzcc/bgjy/201803/2d90b5eba74043238fb62c30a68e333f/images/e18d846cb3bb479eb19a14a6c3e1ec0b.jpg)、[学术大讲堂](https://www2.scut.edu.cn/_upload/article/files/db/23/b020b2834af988739455a97173ba/fa61d421-2418-4772-bc7f-d9d521fb3eb2.pdf#page=1)、[国际校区建筑](https://5bur.cscec.com/5bur/oa/zyxw/202212/3607796.html)与[双创中心](https://www.archiposition.com/items/20240715042133)参考公开图像。E3、E5 和体育馆等部分标牌按外观近似复原。
 
 ## 五山
 
