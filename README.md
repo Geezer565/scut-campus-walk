@@ -108,3 +108,25 @@
 - [华南理工大学校徽](https://www.scut.edu.cn/new/9017/list.htm)、校名、商标、第三方建筑设计、字体和参考资料的权利归各自权利人。上述原创内容授权不包含这些权利。详见[来源与署名](SOURCES.md)。
 
 An unofficial, explorable 3D recreation of the Wushan, University Town and Guangzhou International campuses of South China University of Technology. [Walk online](https://scut.bbroot.com/) or [download the editable scenes](https://github.com/Geezer565/scut-campus-walk/releases/latest).
+
+## 致谢与资料来源
+
+感谢记录华园的摄影师、整理地图的贡献者，以及分享代码和校园资料的朋友们。多亏这些公开资料，我才能从湖岸的走向到石碑上的一笔一画，逐处对照、修正模型。
+
+| 来源 | 在《云游华园》中的用途 |
+| --- | --- |
+| [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright) | 根据三校区的公开地图数据整理建筑轮廓、道路、水岸和运动场，再对照校园图与照片调整。 |
+| Wikimedia Commons 摄影师 [Tim Wu](SOURCES.md#校园实景摄影)、[Liuxingy](SOURCES.md#校名校训和铭文) 和 [∞屿](SOURCES.md#五山中山广场) | 首页九张实景照均由 Tim Wu 拍摄。五山南门碑文的刻字轮廓取自 Liuxingy 的照片，中山广场的花坛和台阶参考了 ∞屿 的照片。 |
+| [华南理工大学](https://www.scut.edu.cn/new/9017/list.htm)、[华工设计院与明境建筑摄影](https://www.archiposition.com/items/20240715042133) | 依据学校公开的标识和校史资料核对题字与地标，参考设计说明和实景照片还原广州国际校区双创中心的连廊与圆庭。 |
+| [Blender](https://www.blender.org/)、[NumPy](https://github.com/numpy/numpy)、[Pillow](https://github.com/python-pillow/Pillow) 和 [mapbox-earcut](https://github.com/skogler/mapbox_earcut_python) | 用于搭建三维场景、计算坐标、绘制导览图和制作立体题字。 |
+| [Pannellum](https://github.com/mpetroff/pannellum) 和 [Marzipano](https://github.com/google/marzipano) | 仅参考了场景切换的交互示例，未使用这两个项目的代码或图像。 |
+
+各校区的地图数据、照片原作、拍摄年份、资料链接和使用许可详见[资料与署名](SOURCES.md)。
+
+## 个人作品声明与勘误
+
+**《云游华园》是我个人制作的校园漫游作品，非华南理工大学官方项目，不代表校方立场。** 作品仅供线上游览与学习交流。
+
+建模所用的地图和照片来自不同年份，模型未经现场测绘校验。部分楼高、建筑间距和地形高差根据照片估算，道路与景观也做了简化。**模型无法保证与实地等比例，也可能尚未反映校园的最新变化。** 请勿将模型用于实际导航、尺寸测量或工程设计。到访时请以学校最新公告和现场标识为准。
+
+模型里还有不少细节需要校正。如果你发现题字有误、楼体比例不对，或熟悉的路已经改道，欢迎[提交勘误](https://github.com/Geezer565/scut-campus-walk/issues/new?template=landmark.yml)或[写信给我](mailto:2036515486@qq.com)。写明校区、具体位置和实际情况即可。如果能附上现场照片和拍摄日期，就更方便我核对和修改了。
