@@ -75,7 +75,7 @@ function floorZ(){
 
 let blocked,draw,x,y,z,yaw,pitch,air=false,raf=0,interval=0,last=0,stickX=0,stickY=0,lift=0,helpTimer=0,settle=0,press=null,look=null,lastLabel=-2;
 const keys=new Set(),nav=$('nav'),tip=$('#tip'),stick=$('#stick');
-const thumbnail=name=>name+'.webp?v=105';
+const thumbnail=name=>name+'.webp?v=106';
 function landmarks(){nav.replaceChildren();tabs=places.map(([name,label],i)=>{
  const b=document.createElement('button'),img=new Image();img.src=thumbnail(name);img.alt='';b.append(img,label);b.onclick=()=>go(i);nav.append(b);return b;
 });nav.scrollLeft=0}
@@ -121,7 +121,8 @@ function mark(i){
  tabs.forEach((b,j)=>b.setAttribute('aria-current',String(i===j)));
  $('#where').textContent=i<0?names[active]:places[i][1];
 }
-function go(i){
+function go(i,guided=false){
+ if(!guided)guidebook.end();
  stop();[, ,x,y,yaw,pitch,z=1.84]=places[i];air=z>8;
  if(innerWidth<innerHeight){
    const portrait={
@@ -172,6 +173,7 @@ function frame(t){
    closest();
  }
  if(!air)z=floorZ();
+ guidebook.orient();
  const d=air?Math.max(70,z):32,cp=Math.cos(pitch),aim=[x+sn*cp*d,y+cs*cp*d,z+Math.sin(pitch)*d];
  const spot=places[lastLabel];
  const extra=spot?.[0]==='crest'?(innerWidth>innerHeight?38:18):spot?.[0]==='westtower'?14:0;
@@ -238,6 +240,7 @@ for(const [id,value] of [['#up',1],['#down',-1]]){
 window.onkeydown=e=>{
  if(e.code==='Escape'&&mouseLook){releaseMouse();instructions();return}
  if($('dialog[open]')||busy||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(e.code==='KeyM'&&!e.repeat){guidebook.open();return}
  if(/^Digit[123]$/.test(e.code)){jump(+e.code.slice(-1)-1);return}
  if(!draw)return;
  if(e.code==='KeyR'){go(0);return}
@@ -274,21 +277,25 @@ const albums=[
  [["namewall", "校名墙", 2022, "南门校名墙", "SCUT_GZIC_South_Entrance_20220918-2.jpg"], ["gzic0", "礼仪广场", 2022, "从南门望向校园中轴线", "SCUT_GZIC_South_Entrance_20220918-1.jpg"], ["gzic2", "E3 图书馆", 2022, "建设中的 E3 图书馆", "SCUT_GZIC_E3_20220227.jpg"]]
 ];
 const photoURL=key=>'photos/'+key+'.jpg';
+const viewURL=key=>'views/'+key+'.jpg';
 const album=$('#album');
 $('#photos').onclick=()=>{
  stop();
  const photos=albums[active],choices=$('#album .choices'),campus=active;
- $('#album-title').textContent=names[campus]+' · 实景';
+ $('#album-title').textContent=names[campus]+' · 实景对照';
  const select=i=>{
    const [key,label,year,desc,file]=photos[i];
    $('#photo').alt=desc;
    $('#photo').src=photoURL(key);
-   $('#photo-desc').textContent=desc;
+   $('#year').textContent=year+' 年实景';
+   $('#rendered').src=viewURL(key);
+   $('#rendered').alt=label+'三维漫游截图';
+   $('#photo-desc').textContent=desc+' · 两幅画面的取景角度可能不同';
    $('#photo-source').textContent='Tim Wu 摄于 '+year+' 年 ↗';
    $('#photo-source').href='https://commons.wikimedia.org/wiki/File:'+file;
    [...choices.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
    $('#visit').textContent='去漫游里看'+label+' →';
-   $('#visit').onclick=()=>{album.close();jump(campus,key)};
+   $('#visit').onclick=()=>{album.close();jump(campus,key,guidebook.isStop(key))};
  };
  choices.replaceChildren(...photos.map(([,label],i)=>{
    const b=document.createElement('button');b.textContent=label;b.onclick=()=>select(i);return b;
@@ -336,10 +343,11 @@ async function data(id,meta){
 }
 
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();failure()});
-async function jump(id,place){
+async function jump(id,place,guided=false){
  if(busy||id<0||id>2)return;
+ if($('#atlas').open)$('#atlas').close();
  const index=Math.max(0,tours[id].findIndex(([key])=>key===place));
- if(active===id){go(index);return}
+ if(active===id){go(index,guided);return}
  busy=true;stop();clearTimeout(settle);cancelAnimationFrame(raf);raf=0;
  $('#tour').inert=true;$('#starts').hidden=true;$('progress').hidden=false;
  $('#load').hidden=false;$('progress').value=0;
@@ -350,12 +358,13 @@ async function jump(id,place){
    draw=await renderer(canvas,raw,areas[id]);
    active=id;places=tours[id];lastLabel=-2;
    campuses.forEach((b,j)=>b.setAttribute('aria-pressed',String(active===j)));
-   landmarks();go(index);$('progress').value=100;
+   landmarks();go(index,guided);$('progress').value=100;
    await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
    $('#load').hidden=true;$('#tour').inert=false;instructions()
  }catch(e){console.error(e);failure()}finally{busy=false}
 }
 campuses.forEach((b,i)=>b.onclick=()=>jump(i));
+const guidebook=createGuide();
 function openRoute(){
  const [campus,place]=location.hash.slice(1).split('/');
  const id=slugs.indexOf(campus);

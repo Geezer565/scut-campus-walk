@@ -1,0 +1,147 @@
+#load #atlas-start{margin:14px auto 0;background:#0b302bd9;color:#fff4cf;border:1px solid #ffecb575;font-size:.92rem;letter-spacing:.04em}
+#starts[hidden]~#atlas-start{display:none}
+#atlas-open{width:auto;background:#ffe4a2;color:#153c33;padding:0 16px;font-weight:600;font-size:.9rem}
+#atlas-open:hover,#load #atlas-start:hover,#next-stop:hover{background:#ffeec5;color:#143b32}
+#atlas{width:min(980px,95vw);height:min(704px,93dvh);max-height:96dvh;padding:0;overflow:hidden;background:#fffef9}
+#atlas[open]{display:grid;grid-template-columns:1fr min(386px,41%);grid-template-rows:auto 1fr}
+#atlas button{width:auto;margin:0;padding:0;font-size:14px}
+#atlas button:focus-visible{outline:3px solid #cb852a;outline-offset:-3px}
+#atlas button:disabled,#itinerary button:disabled{opacity:.42;cursor:default}
+.atlas-head,#areas,#finder label,#routes,#matches button,#itinerary,#story{display:flex;align-items:center}
+.atlas-head{grid-column:1/-1;justify-content:space-between;padding:15px 20px 15px 26px;border-bottom:1px solid #e5ebe2}
+#atlas h2{margin:0;letter-spacing:.09em;font-size:1.5rem}
+#areas{padding:4px;gap:2px;background:#eaf0e8;border-radius:32px}
+#areas button{color:#2a564a;background:transparent;padding:0 20px;height:35px;font-weight:600}
+#areas button:is(:hover,[aria-pressed=true]){background:#175648;color:white}
+#atlas form button,#scale button{height:36px;width:36px;color:#1e4b3e;background:#eef3ea;font-size:23px}
+#atlas form button:hover,#scale button:hover{background:#dce9dc}
+#atlas-map{position:relative;overflow:hidden;background:#e2ecdf;isolation:isolate;cursor:grab;touch-action:none}
+#atlas-map:active{cursor:grabbing}
+#base-map,#markers,#location,#map-info,#scale,#markers button{position:absolute}
+#base-map{pointer-events:none;max-width:none}
+#markers{inset:0;pointer-events:none}
+#markers button{pointer-events:auto;background:#fffef8;color:#15473c;font-size:13px;padding:0 10px;box-shadow:0 2px 7px #1d472844;border:1px solid #fff;height:30px;font-weight:600;gap:0;white-space:nowrap}
+#markers button:before{position:absolute;content:"";width:10px;height:10px;left:-17px;top:7px;border-radius:50%;background:#175648;box-shadow:0 1px 4px #194a4444;border:2px solid white}
+#markers .west:before{left:auto;right:-17px}
+#markers .near:before{display:none}
+#markers button:is(:hover,:focus-visible,[aria-current=true]){background:#134c40;color:#fff8da;z-index:1}
+#markers button:hover:before{background:#ed8737}
+#location{width:32px;height:32px;margin:-16px;pointer-events:none;filter:drop-shadow(0 2px 4px #12363866)}
+#location svg{width:100%;height:100%;fill:#216ae0;stroke:white;stroke-width:2.4}
+#map-info{bottom:0;left:0;background:#fffef9df;padding:4px 9px;font-size:11px;cursor:default;border-top-right-radius:7px;color:#315347}
+#scale{display:flex;flex-direction:column;right:14px;bottom:14px;border-radius:15px;background:white;padding:3px;box-shadow:0 2px 14px #24492b22}
+#scale button{background:white;border-radius:12px}
+#finder{display:flex;flex-direction:column;min-height:0;min-width:0}
+#finder label{margin:18px 19px 0;gap:9px;color:#587568;background:#f1f5ee;padding:0 13px;border-radius:12px;border:1px solid #dee6dc;flex:none}
+#finder label:focus-within{border-color:#467f68}
+#finder input{color:#143b32;font:inherit;font-size:14px;border:0;background:transparent;min-width:0;flex:1;outline:none;height:43px;user-select:text}
+#results{padding:0 19px 18px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b5cbbd transparent}
+#atlas h3{font-size:14px;margin:18px 0 10px;line-height:1.45;letter-spacing:.05em}
+#routes{gap:10px}
+#routes button{position:relative;overflow:hidden;flex:1;isolation:isolate;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;justify-content:end;padding:12px;height:106px;border-radius:14px;line-height:1.4;font-weight:600;font-size:15px;text-shadow:0 1px 4px #09211c}
+#routes img,#routes button:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+#routes button:before{content:"";background:linear-gradient(#082b2612 5%,#0a2d29e8 95%);z-index:-1}
+#routes small{display:block;margin-top:4px;color:#ffe7aa;font-size:12px}
+#routes button:hover:before{background:#0d382e99}
+#matches button{width:100%;gap:13px;justify-content:flex-start;border-radius:12px;padding:8px;background:transparent;color:#133e34;font-weight:600;text-align:left}
+#matches img{width:70px;height:46px;object-fit:cover;border-radius:8px;flex:none}
+#matches small{display:block;font-weight:400;color:#61796e;font-size:12px;margin-top:3px}
+#matches button:is(:hover,:focus-visible,[aria-current=true]){background:#ecf3e9}
+#matches button:after{content:"→";margin-left:auto;padding-right:5px;font-size:18px;color:#477660}
+#matches p{font-size:14px;color:#577267}
+
+body.guiding :is(#panel,#toggle,#tip),body.capture #itinerary{display:none}
+#itinerary{position:fixed;bottom:36px;left:50%;transform:translateX(-50%);gap:16px;width:min(640px,calc(100% - 44px));background:#0b312de8;backdrop-filter:blur(16px);border:1px solid #ffffff52;border-radius:20px;padding:16px 16px 16px 21px;box-shadow:0 4px 18px #0b312d35}
+#story{display:grid;grid-template-columns:auto 1fr;align-items:baseline;flex:1;gap:5px 12px}
+#stage{color:#ffe4a2;font-size:13px;grid-column:1/-1}
+#stop-name{font-size:17px}
+#detail{font-size:14px;color:#f0f6ec}
+#itinerary .line{gap:8px}
+#back-stop,#next-stop{height:40px;background:#ffffff24;width:40px}
+#next-stop{background:#ffe4a2;color:#143b32;font-size:14px;font-weight:600;width:auto;padding:0 16px}
+#next-stop svg{width:18px;height:18px;flex:none}
+#distance{font-size:12px;font-weight:400}
+#end-trip{font-size:24px;width:36px;height:36px;background:#ffffff14}
+#end-trip:hover,#back-stop:enabled:hover{background:#ffffff42}
+body.guiding .tools,body.guiding #stick{bottom:156px}
+
+#album{width:min(965px,94vw);max-height:95dvh}
+#comparison{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 8px}
+#comparison figure{position:relative;margin:0;display:grid;place-items:center;min-width:0;background:#e9eee8;border-radius:12px;overflow:hidden}
+#comparison figcaption{position:absolute;left:9px;bottom:8px;padding:4px 10px;background:#0a2d28df;border-radius:18px;font-size:12px;color:#fff9e6}
+#album #comparison img{display:block;width:100%;height:min(45vh,310px);object-fit:contain;margin:0;border-radius:0}
+#album .choices,#album #visit{max-width:540px;margin-inline:auto}
+#album #visit{margin-top:0}
+@media(max-width:760px) and (orientation:portrait){
+ #atlas[open]{grid-template-rows:auto 37% minmax(0,1fr);grid-template-columns:100%}
+ #atlas{height:94dvh;width:96vw;border-radius:19px}
+ .atlas-head{padding:11px 12px}
+ #atlas h2{font-size:17px;letter-spacing:0}
+ #areas button{height:31px;padding:0 10px;font-size:13px}
+ #finder label{margin:12px 13px 0}
+ #finder input{font-size:16px;height:39px}
+ #finder input::placeholder{font-size:13px}
+ #results{padding:0 13px 12px}
+ #atlas h3{margin:12px 0 7px}
+ #routes button{height:83px;font-size:14px;padding:9px 10px;gap:2px}
+ #comparison{grid-template-columns:1fr;gap:7px;margin:8px 0 6px}
+ #album #comparison img{height:min(25dvh,54vw)}
+ #album .choices{margin:8px auto}
+ #atlas.searching{grid-template-rows:auto 0 minmax(0,1fr)}
+ #atlas.searching #atlas-map{visibility:hidden}
+}
+@media(max-width:760px){
+ #markers button{height:28px;font-size:12px;padding:0 8px}
+ #markers button:before{top:6px}
+ #scale{right:8px;bottom:8px}
+ #itinerary{padding:11px 14px;gap:7px;bottom:calc(27px + env(safe-area-inset-bottom));border-radius:15px;width:calc(100% - 26px);flex-wrap:wrap}
+ #story{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 9px;flex-basis:100%;padding-right:32px}
+ #stage{font-size:12px;order:1}
+ #stop-name{font-size:16px}
+ #detail{order:2;flex-basis:100%;font-size:13px}
+ #end-trip{position:absolute;top:5px;right:6px}
+ #next-stop,#back-stop{height:34px}
+ #next-stop{flex:1}
+ #itinerary .line{width:100%}
+ body.guiding .tools,body.guiding #stick{bottom:calc(165px + env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){
+ #atlas h2{font-size:15px}
+ #areas button{padding:0 6px;font-size:12px}
+ .atlas-head{padding:9px}
+ #routes button{font-size:13px}
+ #finder input::placeholder{font-size:12px}
+ #next-stop{padding:0 5px;font-size:13px;gap:5px}
+}
+@media(max-width:650px){
+ .tip{bottom:calc(302px + env(safe-area-inset-bottom))}
+ body:has(#fly[aria-pressed=true]) .tip{bottom:calc(406px + env(safe-area-inset-bottom))}
+ .tip{width:max-content;max-width:calc(100% - 32px);white-space:normal;text-align:center;justify-content:center}
+}
+@media(max-height:630px){
+ .tip{display:none}
+ .tools{gap:4px}
+ .tools button{height:33px}
+}
+@media(max-height:530px) and (orientation:landscape){
+ #atlas[open]{grid-template-columns:1fr max(42%,265px);grid-template-rows:auto 1fr}
+ .atlas-head{padding:6px 12px}
+ #atlas h2{font-size:18px}
+ #areas button{height:28px;padding:0 12px}
+ #finder label{margin:8px 10px 0}
+ #finder input{height:34px;font-size:13px}
+ #results{padding:0 10px 10px}
+ #routes button{font-size:13px;height:75px;padding:7px}
+ #atlas h3{margin:9px 0 5px}
+ #itinerary{bottom:10px;width:calc(100% - 250px);padding:10px;gap:6px;flex-wrap:wrap}
+ #story{flex-basis:100%;gap:0 6px;padding-right:31px;display:flex;align-items:baseline;flex-wrap:wrap}
+ #end-trip{position:absolute;right:3px;top:3px}
+ #stage,#detail{font-size:12px}
+ #stop-name{font-size:14px}
+ #next-stop,#back-stop{height:31px}
+ #itinerary .line{width:100%}
+ #next-stop{flex:1}
+ body.guiding .tools,body.guiding #stick{bottom:22px}
+ #load #atlas-start{margin-top:6px;padding:5px 13px}
+ #album #comparison img{height:34vh}
+}

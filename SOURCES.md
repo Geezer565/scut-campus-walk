@@ -4,6 +4,12 @@
 
 [华南理工大学校徽](docs/scut.png)取自学校官网的[学校标识](https://www.scut.edu.cn/new/9017/list.htm)页面，保留原图，用于标明游览对象。校徽及预览图中的校徽归华南理工大学所有，不在项目开源许可范围内。云游华园为个人作品，与学校无官方隶属关系。
 
+## 导览图与游览方式
+
+三张导览图按本项目的校园模型绘制，底图所用地图数据来自 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，数据来源与处理见下文各校区说明。图上的点代表漫游取景位置，方向与距离只适用于模型内游览。
+
+设计时查阅了[华工早期虚拟校园研究](https://dhdz.cbpt.cnki.net/portal/journal/portal/client/paper/8706794d79bb08c2294434db7110aaa1)、[2017 年迎新报道](https://news.scut.edu.cn/2017/0907/c59a33501/page.htm)和[2020 年三校区全景游览介绍](https://www.thepaper.cn/newsDetail_forward_8641436)，也参考了 [Pannellum](https://pannellum.org/documentation/examples/tour/) 与 [Marzipano](https://www.marzipano.net/demos.html) 的场景跳转示例。导览沿用本项目的模型、视角与照片，未引入这些项目的程序或图像。
+
 ## 校园实景摄影
 
 以下九张实景照片均由 **Tim Wu** 拍摄，来自 Wikimedia Commons。首页、漫游相册及离线版使用原站提供的 960 像素宽缩略图，未另行裁剪或调色。照片遵循 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)，与项目原创截图分开授权。点击作品名可查看原图和拍摄信息。

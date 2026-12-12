@@ -17,6 +17,8 @@
 
 沿着五山的林荫道走上百步梯，到大学城的湖边看一眼晚霞，再去广州国际校区逛红砖拱廊。用电脑或手机打开就能逛，三个校区共有 **49 个视角**，五山 22 个、大学城 13 个、广州国际 14 个。可以随时切换步行和鸟瞰，也可以直接传送到地标。
 
+第一次来，可以从首页的「导览图」选一条路线。想看倒影，去[五山东湖](https://scut.bbroot.com/#wushan/lake)望向励吾楼，或在[大学城韵湖](https://scut.bbroot.com/#town/town5)沿岸走一段。想看近处的砖缝与铺石，可以从[广州国际红砖拱廊](https://scut.bbroot.com/#gzic/gzic3)出发。
+
 **[下载离线漫游](https://github.com/Geezer565/scut-campus-walk/releases/latest/download/scut-campus-walk.html)**　·　[下载三个 Blender 工程](https://github.com/Geezer565/scut-campus-walk/releases/latest)　·　[查看建模方法](modeling/README.md)
 
 ## 校园实景与三维漫游
@@ -64,8 +66,10 @@
 
 ## 怎么逛
 
-- 首页点选想去的校区即可出发，只需加载所选校区的地图。
-- 点击「实景」看所在校区的照片，再点照片下方的按钮，前往画面中的地点。选好地标后可以把网址分享给朋友。
+- 首页可以直接选校区，也可以打开「导览图」先找地点。输入“金银岛”“中山广场”或“大学城图书馆”，点结果即可出发。选择之前无需加载三维场景。
+- 进入校园后，点「导览」或按 **M** 打开地图。蓝箭头标出你在模型里的位置和朝向。可以拖动地图，用滚轮、双指或加减按钮缩放，点地名直接前往。
+- 三个校区各有两条推荐路线。选好路线后，点「下一站」切换视角，也可以随时停下来自己走。箭头和距离表示下一个观景点在模型里的方向和直线距离，不能用作现实步行导航。点 × 可留在原地自由漫游。
+- 点「实景」对照同一地点的照片和漫游截图，点下方按钮前往对应地点。选好地标后可以把网址分享给朋友。
 - 参观无需安装 Blender。想继续建模，点右上角的「Blender」下载工程。
 - 选上方校区名或按 **1、2、3** 传送，点底部图片直达地标。按 **R** 回到当前校区的起点。
 - 电脑上点击画面后，移动鼠标就能转头，按 **Esc** 释放鼠标。也可以直接拖动画面转向。
@@ -77,9 +81,9 @@
 
 | 校区 | 推荐路线 | 可编辑模型 |
 | --- | --- | --- |
-| 五山 | 南门 → 林荫道 → 中山广场 → 一号楼 → 百步梯 → 日晷台 → 十二号楼。西湖边可走上金银岛石拱桥 | [wushan.blend](https://github.com/Geezer565/scut-campus-walk/releases/latest/download/wushan.blend) |
-| 大学城 | 正南门 → 中心广场 → 图书馆 → A1 教学楼 → 韵湖博学桥 → 琴湖 | [town.blend](https://github.com/Geezer565/scut-campus-walk/releases/latest/download/town.blend) |
-| 广州国际 | 礼仪广场 → E3 图书馆 → 曲水步桥 → 双创中心 → 圆庭 | [gzic.blend](https://github.com/Geezer565/scut-campus-walk/releases/latest/download/gzic.blend) |
+| 五山 | 南门到十二号楼（7 站） · 东湖到金银岛（5 站） | [wushan.blend](https://github.com/Geezer565/scut-campus-walk/releases/latest/download/wushan.blend) |
+| 大学城 | 沿中轴去图书馆（6 站） · 韵湖与琴湖（5 站） | [town.blend](https://github.com/Geezer565/scut-campus-walk/releases/latest/download/town.blend) |
+| 广州国际 | 红砖与拱廊（6 站） · 过桥看圆庭（5 站） | [gzic.blend](https://github.com/Geezer565/scut-campus-walk/releases/latest/download/gzic.blend) |
 
 三个校区都参照公开地图、校园图和实景照片制作。大学城按地图调整了韵湖和琴湖的岸线和运动场朝向，广州国际补上了中轴两侧的步桥，并按实景重建双创中心的玻璃连廊和圆庭。部分楼高、道路、桥梁、景观及远处楼群按画面估算，普通校舍有重复设计，室内和地形有简化。适合游览和二次创作，不能用于测量或导航。
 

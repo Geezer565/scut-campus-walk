@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#113d36">
 <title>云游华园 · 华南理工大学三校区</title>
 <link rel="icon" type="image/png" href="scut.png">
-<meta name="description" content="在浏览器里走进华南理工大学五山、大学城和广州国际校区。自由步行、鸟瞰校园，在 49 个视角之间切换。个人作品，非官方项目。">
+<meta name="description" content="在浏览器里走进华南理工大学五山、大学城和广州国际校区。打开导览图，搜索 49 个视角，沿六条路线游览，或自由步行、鸟瞰校园。个人作品，非官方项目。">
 <meta property="og:title" content="云游华园 · 华南理工大学三校区">
 <meta property="og:description" content="登五山百步梯，去大学城湖边散步，穿过广州国际校区的红砖拱廊。个人作品，非学校官方导览。">
 <meta property="og:type" content="website">
@@ -185,6 +185,7 @@ body.capture header,body.capture .campuses,body.capture #current,body.capture .t
  #load #starts button{height:32vh;max-height:130px}
 }
 </style>
+<link rel="stylesheet" href="guide.css?v=106">
 </head>
 <body>
 <main id="tour" inert>
@@ -211,9 +212,16 @@ body.capture header,body.capture .campuses,body.capture #current,body.capture .t
 <button id="up" hidden title="上升 E" aria-label="上升"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button>
 <button id="down" hidden title="下降 Q" aria-label="下降"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
 <button id="photos" aria-haspopup="dialog" aria-controls="album" title="查看本校区实景照片"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg>实景</button>
-<button id="toggle" aria-expanded="true"><svg viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg>地点</button>
+<button id="atlas-open" aria-haspopup="dialog" aria-controls="atlas" title="打开导览图，搜索三校区地点 (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg>导览</button>
+<button id="toggle" aria-expanded="true" aria-controls="panel" title="显示或收起地点栏"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14m6-14v14"/></svg>地点</button>
 </div>
 <div id="panel"><nav aria-label="跳转到地标"></nav></div>
+<section id="itinerary" aria-label="逐站游览" hidden>
+<div id="story" aria-live="polite"><small id="stage"></small><strong id="stop-name"></strong><span id="detail"></span></div>
+<div class="line"><button id="back-stop" aria-label="上一站"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+<button id="next-stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 22 12 17 3 22Z" fill="currentColor" stroke="none"/></svg><span id="destination"></span><small id="distance"></small></button></div>
+<button id="end-trip" title="退出路线" aria-label="退出路线">×</button>
+</section>
 <div class="foot"><span><a href="https://github.com/Geezer565/scut-campus-walk" target="_blank" rel="noopener">个人作品 · GitHub ↗</a></span><a href="mailto:2036515486@qq.com" title="2036515486@qq.com">联系作者<span class="address"> 2036515486@qq.com</span></a><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
 <dialog id="participate" aria-labelledby="join-title">
 <h2 id="join-title">一起补全华园</h2>
@@ -222,10 +230,16 @@ body.capture header,body.capture .campuses,body.capture #current,body.capture .t
 <p><a href="https://github.com/Geezer565/scut-campus-walk#联系作者与参与改进" target="_blank" rel="noopener noreferrer">自己动手改模型 ↗</a><br>复制项目，改一处熟悉的地标，附上前后对照图，提交 PR。</p>
 <small>反馈会公开。照片可选，请先确认有权分享，并遮住人脸、学号和车牌。</small>
 <button id="leave-join">继续游览</button></dialog>
-<dialog id="guide"><h2>怎么逛华园</h2><p><strong>步行</strong>点击画面后移动鼠标转头，按 Esc 释放鼠标。也可以拖动画面转向。用左下方摇杆、WASD 或方向键移动，按住 Shift 快走。</p><p><strong>鸟瞰</strong>从当前位置升空。用滚轮、加减按钮或 E 和 Q 调整高度。切回步行会落在附近的空地上。</p><p>点上方校区名传送，点底部图片直达地标。网页版可复制网址分享选中的地点。按 1、2、3 切换校区，按 R 回到本校区起点。</p><p>发现不一样的地方？<button id="guide-contribute">补充地标</button></p><small>个人作品，非学校官方导览。学校标识归华南理工大学所有。五山南门碑文轮廓改编自 <a href="https://commons.wikimedia.org/wiki/File:华南理工大学五山校区南门石碑后文字.jpg" target="_blank" rel="noopener">Liuxingy 摄影</a>，按 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> 提供。建筑与地形有简化，仅供游览。<a href="https://github.com/Geezer565/scut-campus-walk" target="_blank" rel="noopener">查看模型与来源 ↗</a><span class="contact">联系作者　<a href="mailto:2036515486@qq.com">2036515486@qq.com</a></span></small><button id="dismiss">继续游览</button></dialog>
+<dialog id="guide"><h2>怎么逛华园</h2>
+<p><strong>导览图与路线</strong>点「导览」或按 M 搜三校区地点。拖动或缩放地图，点地名直达。蓝箭头表示你在模型里的位置和朝向。</p>
+<p>选一条路线，点「下一站」切换视角。箭头和距离指向下一个观景点，按模型内直线计算。点 × 退出路线，留在原地自由逛。点「实景」对照照片和模型。</p>
+<p><strong>步行</strong>点击画面后移动鼠标转头，按 Esc 释放鼠标。也可以拖动画面转向。用左下方摇杆、WASD 或方向键移动，按住 Shift 快走。</p><p><strong>鸟瞰</strong>从当前位置升空。用滚轮、加减按钮或 E 和 Q 调整高度。切回步行会落在附近的空地上。</p><p>点上方校区名传送，点底部图片直达地标。网页版可复制网址分享选中的地点。按 1、2、3 切换校区，按 R 回到本校区起点。</p><p>发现不一样的地方？<button id="guide-contribute">补充地标</button></p><small>个人作品，非学校官方导览。学校标识归华南理工大学所有。五山南门碑文轮廓改编自 <a href="https://commons.wikimedia.org/wiki/File:华南理工大学五山校区南门石碑后文字.jpg" target="_blank" rel="noopener">Liuxingy 摄影</a>，按 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> 提供。建筑与地形有简化，仅供游览。<a href="https://github.com/Geezer565/scut-campus-walk" target="_blank" rel="noopener">查看模型与来源 ↗</a><span class="contact">联系作者　<a href="mailto:2036515486@qq.com">2036515486@qq.com</a></span></small><button id="dismiss">继续游览</button></dialog>
 <dialog id="album" aria-labelledby="album-title">
 <div class="line"><h2 id="album-title"></h2><form method="dialog"><button class="close" aria-label="关闭相册" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form></div>
-<img id="photo" alt="">
+<div id="comparison">
+<figure><img id="photo" alt=""><figcaption id="year"></figcaption></figure>
+<figure><img id="rendered" alt=""><figcaption>三维漫游</figcaption></figure>
+</div>
 <small aria-live="polite"><span id="photo-desc"></span><br><a id="photo-source" target="_blank" rel="noopener"></a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></small>
 <div class="line choices" role="group" aria-label="切换照片"></div>
 <button id="visit"></button>
@@ -244,11 +258,35 @@ body.capture header,body.capture .campuses,body.capture #current,body.capture .t
 <button><img alt="" data-cover="gate"><span>五山校区</span></button>
 <button><img alt="" data-cover="town0"><span>大学城校区</span></button>
 <button><img alt="" data-cover="gzic0"><span>广州国际校区</span></button>
-</div><progress max="100" value="0" hidden></progress><p id="msg" aria-live="polite">选择校区，开始漫游</p><button id="retry" hidden>重新载入</button></div></div>
+</div><progress max="100" value="0" hidden></progress><p id="msg" aria-live="polite">选择校区，开始漫游</p>
+<button id="atlas-start" aria-haspopup="dialog" aria-controls="atlas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg>导览图 · 搜地点 · 选路线</button>
+<button id="retry" hidden>重新载入</button></div></div>
+<dialog id="atlas" aria-labelledby="atlas-title">
+<div class="atlas-head">
+<h2 id="atlas-title">华园导览</h2>
+<div id="areas" role="group" aria-label="查看校区导览图"><button>五山</button><button>大学城</button><button>广州国际</button></div>
+<form method="dialog"><button aria-label="关闭导览" autofocus>×</button></form>
+</div>
+<div id="atlas-map">
+<img id="base-map" alt="" draggable="false">
+<div id="markers"></div>
+<div id="location" hidden><svg viewBox="0 0 32 32" aria-label="我的位置和朝向"><path d="M16 2 28 29 16 23 4 29Z"/></svg></div>
+<div id="scale"><button id="closer" aria-label="放大地图">+</button><button id="farther" aria-label="缩小地图">−</button><button id="recenter" title="回到当前位置或全图" aria-label="地图复位"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg></button></div>
+<span id="map-info">模型示意 · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></span>
+</div>
+<div id="finder">
+<label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" aria-label="搜索三个校区的地点" placeholder="搜三校区地点，如图书馆、金银岛" maxlength="60" autocomplete="off" enterkeyhint="search"></label>
+<div id="results">
+<div id="trips"><h3>推荐路线</h3><div id="routes"></div></div>
+<h3 id="result-title" aria-live="polite"></h3><div id="matches"></div>
+</div>
+</div>
+</dialog>
 <!--packed-->
 <script src="town.js?v=105"></script>
 <script src="gzic.js?v=105"></script>
 <script src="geometry.js?v=105"></script>
-<script src="scene.js?v=105"></script>
-<script src="walk.js?v=105"></script>
+<script src="scene.js?v=106"></script>
+<script src="guide.js?v=106"></script>
+<script src="walk.js?v=106"></script>
 </body></html>
