@@ -10,7 +10,8 @@
   <a href="https://scut.bbroot.com/"><strong>进入云游华园</strong></a>　·　
   <a href="https://scut.bbroot.com/#wushan"><strong>从五山出发</strong></a>　·　
   <a href="https://scut.bbroot.com/#town"><strong>去大学城</strong></a>　·　
-  <a href="https://scut.bbroot.com/#gzic"><strong>去广州国际</strong></a>
+  <a href="https://scut.bbroot.com/#gzic"><strong>去广州国际</strong></a>　·　
+  <a href="#blender-地图下载"><strong>下载 Blender 地图</strong></a>
 </p>
 
 [![从五山南门进入云游华园，画面为三维漫游截图](docs/preview.jpg)](https://scut.bbroot.com/#wushan)
@@ -19,7 +20,17 @@
 
 第一次来，可以从首页的「导览图」选一条路线。想看倒影，去[五山东湖](https://scut.bbroot.com/#wushan/lake)望向励吾楼，或在[大学城韵湖](https://scut.bbroot.com/#town/town5)沿岸走一段。想看近处的砖缝与铺石，可以从[广州国际红砖拱廊](https://scut.bbroot.com/#gzic/gzic3)出发。
 
-**[下载离线漫游](https://github.com/Geezer565/scut-campus-walk/releases/latest/download/scut-campus-walk.html)**　·　[下载三个 Blender 工程](https://github.com/Geezer565/scut-campus-walk/releases/latest)　·　[查看建模方法](modeling/README.md)
+## Blender 地图下载
+
+三个校区分别提供可编辑的 **.blend** 文件。点击下方链接下载，用 [Blender](https://www.blender.org/download/) 打开即可查看和修改模型。
+
+| 校区 | 下载最新版 | 文件大小 |
+| --- | --- | ---: |
+| 五山校区 | **[下载 wushan.blend](https://github.com/Geezer565/scut-campus-walk/releases/latest/download/wushan.blend)** | 59.3 MB |
+| 大学城校区 | **[下载 town.blend](https://github.com/Geezer565/scut-campus-walk/releases/latest/download/town.blend)** | 24.5 MB |
+| 广州国际校区 | **[下载 gzic.blend](https://github.com/Geezer565/scut-campus-walk/releases/latest/download/gzic.blend)** | 29.0 MB |
+
+[查看全部版本](https://github.com/Geezer565/scut-campus-walk/releases)　·　[查看建模方法](modeling/README.md)　·　[使用与署名要求](#授权)　·　[下载离线漫游（无需 Blender）](https://github.com/Geezer565/scut-campus-walk/releases/latest/download/scut-campus-walk.html)
 
 ## 校园实景与三维漫游
 
@@ -77,13 +88,13 @@
 - 选「鸟瞰」升空，用滚轮、**E / Q** 或加减按钮调整高度。选「步行」回到地面。
 - 离线版下载后用支持 WebGL 2 的新版浏览器打开 **scut-campus-walk.html**，即可在三个校区间传送。
 
-## 推荐路线与模型下载
+## 推荐路线
 
-| 校区 | 推荐路线 | 可编辑模型 |
-| --- | --- | --- |
-| 五山 | 南门到十二号楼（7 站） · 东湖到金银岛（5 站） | [wushan.blend](https://github.com/Geezer565/scut-campus-walk/releases/latest/download/wushan.blend) |
-| 大学城 | 沿中轴去图书馆（6 站） · 韵湖与琴湖（5 站） | [town.blend](https://github.com/Geezer565/scut-campus-walk/releases/latest/download/town.blend) |
-| 广州国际 | 红砖与拱廊（6 站） · 过桥看圆庭（5 站） | [gzic.blend](https://github.com/Geezer565/scut-campus-walk/releases/latest/download/gzic.blend) |
+| 校区 | 推荐路线 |
+| --- | --- |
+| 五山 | 南门到十二号楼（7 站） · 东湖到金银岛（5 站） |
+| 大学城 | 沿中轴去图书馆（6 站） · 韵湖与琴湖（5 站） |
+| 广州国际 | 红砖与拱廊（6 站） · 过桥看圆庭（5 站） |
 
 三个校区都参照公开地图、校园图和实景照片制作。大学城按地图调整了韵湖和琴湖的岸线和运动场朝向，广州国际补上了中轴两侧的步桥，并按实景重建双创中心的玻璃连廊和圆庭。部分楼高、道路、桥梁、景观及远处楼群按画面估算，普通校舍有重复设计，室内和地形有简化。适合游览和二次创作，不能用于测量或导航。
 
