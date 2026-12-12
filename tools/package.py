@@ -29,6 +29,8 @@ for file in ('geometry.js', 'town.js', 'gzic.js', 'scene.js', 'walk.js'):
     page = page.replace(f'<script src="{file}"></script>', '<script>\n' + (site / file).read_text('utf8') + '\n</script>')
 images = {f.stem: 'data:image/webp;base64,' + base64.b64encode(f.read_bytes()).decode() for f in site.glob('*.webp')}
 page = page.replace('welcome.webp', images.pop('welcome')).replace("name+'.webp'", '(' + json.dumps(images) + ')[name]')
+photos = {f.stem: 'data:image/jpeg;base64,' + base64.b64encode(f.read_bytes()).decode() for f in (site / 'photos').glob('*.jpg')}
+page = page.replace("'photos/'+key+'.jpg'", '(' + json.dumps(photos) + ')[key]')
 models = []
 for i, group in enumerate(chunks):
     data = base64.b64encode(b''.join((site / f).read_bytes() for f in group)).decode()

@@ -1,8 +1,24 @@
 # 资料与署名
 
-作者为 [Geezer565](https://github.com/Geezer565)。项目使用生成式 AI 协助编写建模与漫游程序。校园预览图来自项目中的三维场景。外部校园图与照片用于对照，未作为贴图或原件收录。
+作者为 [Geezer565](https://github.com/Geezer565)。项目使用生成式 AI 协助编写建模与漫游程序。漫游截图来自本项目的三维场景。下列实景照片单独展示，未作为场景贴图。
 
 [华南理工大学校徽](docs/scut.png)取自学校官网的[学校标识](https://www.scut.edu.cn/new/9017/list.htm)页面，保留原图，用于标明游览对象。校徽及预览图中的校徽归华南理工大学所有，不在项目开源许可范围内。云游华园为个人作品，与学校无官方隶属关系。
+
+## 校园实景摄影
+
+以下九张实景照片均由 **Tim Wu** 拍摄，来自 Wikimedia Commons。首页、漫游相册及离线版使用原站提供的 960 像素宽缩略图，未另行裁剪或调色。照片遵循 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)，与项目原创截图分开授权。点击作品名可查看原图和拍摄信息。
+
+| 校区 | 画面 | 拍摄年份 | 原作 |
+| --- | --- | --- | --- |
+| 五山校区 | [十二号楼与日晷](docs/photos/twelve.jpg) | 2019 | [SCUT Building No. 12.jpg](https://commons.wikimedia.org/wiki/File:SCUT_Building_No._12.jpg) |
+| 五山校区 | [校训石与励吾楼](docs/photos/mottoname.jpg) | 2020 | [SCUT New Motto Stone.jpg](https://commons.wikimedia.org/wiki/File:SCUT_New_Motto_Stone.jpg) |
+| 五山校区 | [西湖金银岛与湖中亭](docs/photos/island.jpg) | 2019 | [SCUT Treasure Island.jpg](https://commons.wikimedia.org/wiki/File:SCUT_Treasure_Island.jpg) |
+| 大学城校区 | [正南门校名石](docs/photos/stone.jpg) | 2016 | [SCUT University Town Campus Namestone.jpg](https://commons.wikimedia.org/wiki/File:SCUT_University_Town_Campus_Namestone.jpg) |
+| 大学城校区 | [中心广场与图书馆](docs/photos/town0.jpg) | 2022 | [华南理工大学大学城校区中心广场 20220212.jpg](https://commons.wikimedia.org/wiki/File:华南理工大学大学城校区中心广场_20220212.jpg) |
+| 大学城校区 | [教学区湖畔的黄昏](docs/photos/town5.jpg) | 2017 | [SCUT Lake at dusk.jpg](https://commons.wikimedia.org/wiki/File:SCUT_Lake_at_dusk.jpg) |
+| 广州国际校区 | [南门校名墙](docs/photos/namewall.jpg) | 2022 | [SCUT GZIC South Entrance 20220918-2.jpg](https://commons.wikimedia.org/wiki/File:SCUT_GZIC_South_Entrance_20220918-2.jpg) |
+| 广州国际校区 | [从南门望向校园中轴线](docs/photos/gzic0.jpg) | 2022 | [SCUT GZIC South Entrance 20220918-1.jpg](https://commons.wikimedia.org/wiki/File:SCUT_GZIC_South_Entrance_20220918-1.jpg) |
+| 广州国际校区 | [建设中的 E3 图书馆](docs/photos/gzic2.jpg) | 2022 | [SCUT GZIC E3 20220227.jpg](https://commons.wikimedia.org/wiki/File:SCUT_GZIC_E3_20220227.jpg) |
 
 ## 校名、校训和铭文
 

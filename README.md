@@ -1,6 +1,10 @@
 <h1 align="center"><img src="docs/scut.png" width="52" height="52" alt="华南理工大学校徽" align="absmiddle"> 云游华园</h1>
 
-<p align="center"><strong>SCUT Campus Walk</strong> · 华南理工大学三校区自由漫游 · 学生作品，非官方项目</p>
+<p align="center">
+  <strong>华南理工大学三校区漫游 · SCUT Campus Walk</strong><br>
+  <a href="https://github.com/Geezer565">Geezer565</a> 的个人作品，非学校官方导览<br>
+  联系作者　<a href="mailto:2036515486@qq.com">2036515486@qq.com</a>
+</p>
 
 <p align="center">
   <a href="https://geezer565.github.io/scut-campus-walk/#wushan"><strong>从五山出发</strong></a>　·　
@@ -8,24 +12,55 @@
   <a href="https://geezer565.github.io/scut-campus-walk/#gzic"><strong>去广州国际</strong></a>
 </p>
 
-[![点击进入云游华园，画面为五山南门](docs/preview.jpg)](https://geezer565.github.io/scut-campus-walk/#wushan)
+[![从五山南门进入云游华园，画面为三维漫游截图](docs/preview.jpg)](https://geezer565.github.io/scut-campus-walk/#wushan)
 
-在浏览器里步行或鸟瞰，随时切换校区。共 **44 个视角**，电脑和手机都能逛，无需安装 Blender。点网页右上角的「Blender」，可直接下载各校区的最新模型。
+沿着五山的林荫道走上百步梯，到大学城的湖边看一眼晚霞，再去广州国际校区逛红砖拱廊。用电脑或手机打开就能逛，三个校区共有 **44 个视角**，可以随时步行、鸟瞰或传送。
 
-**[下载离线漫游（约 71 MB）](https://github.com/Geezer565/scut-campus-walk/releases/latest/download/scut-campus-walk.html)**　·　[下载三个 Blender 工程](https://github.com/Geezer565/scut-campus-walk/releases/latest)　·　[查看建模方法](modeling/README.md)
+**[下载离线漫游（约 73 MB）](https://github.com/Geezer565/scut-campus-walk/releases/latest/download/scut-campus-walk.html)**　·　[下载三个 Blender 工程](https://github.com/Geezer565/scut-campus-walk/releases/latest)　·　[查看建模方法](modeling/README.md)
 
-## 选一处风景出发
+## 校园实景与三维漫游
 
-点图片直达画面中的地点。在网页版选择底部的地标后，复制网址，就能邀请朋友从同一个地方开始逛。
+每组**上排是实景照片**，点开可看原图。**下排是漫游截图**，点一下就能到达对应地点。照片与模型的取景角度和年代各有不同。
 
-| [五山校区](https://geezer565.github.io/scut-campus-walk/#wushan) | [大学城校区](https://geezer565.github.io/scut-campus-walk/#town) | [广州国际校区](https://geezer565.github.io/scut-campus-walk/#gzic) |
+摄影 **Tim Wu** · [Wikimedia Commons 原图与署名](SOURCES.md#校园实景摄影) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+### [五山校区](https://geezer565.github.io/scut-campus-walk/#wushan)
+
+从[南门校名石](https://geezer565.github.io/scut-campus-walk/#wushan/wstone)走进校园，登上[百步梯](https://geezer565.github.io/scut-campus-walk/#wushan/steps)看十二号楼。想在湖边坐一会儿，可以过[石拱桥](https://geezer565.github.io/scut-campus-walk/#wushan/arch)去金银岛。
+
+| 十二号楼 | 校训石 | 金银岛 |
 | :---: | :---: | :---: |
-| [![南门题字](gallery/wstone.jpg)](https://geezer565.github.io/scut-campus-walk/#wushan/wstone)<br>南门题字 | [![正南门校名石](gallery/stone.jpg)](https://geezer565.github.io/scut-campus-walk/#town/stone)<br>正南门校名石 | [![中英文校名墙](gallery/namewall.jpg)](https://geezer565.github.io/scut-campus-walk/#gzic/namewall)<br>中英文校名墙 |
-| [![百步梯](gallery/steps.jpg)](https://geezer565.github.io/scut-campus-walk/#wushan/steps)<br>百步梯 | [![中心广场](gallery/town0.jpg)](https://geezer565.github.io/scut-campus-walk/#town)<br>中心广场 | [![礼仪广场](gallery/gzic0.jpg)](https://geezer565.github.io/scut-campus-walk/#gzic)<br>礼仪广场 |
-| [![湖中亭](gallery/island.jpg)](https://geezer565.github.io/scut-campus-walk/#wushan/island)<br>湖中亭 | [![人工湖木台](gallery/town5.jpg)](https://geezer565.github.io/scut-campus-walk/#town/town5)<br>人工湖木台 | [![红砖拱廊](gallery/gzic3.jpg)](https://geezer565.github.io/scut-campus-walk/#gzic/gzic3)<br>红砖拱廊 |
+| [![十二号楼与日晷实景，Tim Wu 摄](docs/photos/twelve.jpg)](https://commons.wikimedia.org/wiki/File:SCUT_Building_No._12.jpg)<br>实景 · 2019 | [![校训石与励吾楼实景，Tim Wu 摄](docs/photos/mottoname.jpg)](https://commons.wikimedia.org/wiki/File:SCUT_New_Motto_Stone.jpg)<br>实景 · 2020 | [![西湖金银岛与湖中亭实景，Tim Wu 摄](docs/photos/island.jpg)](https://commons.wikimedia.org/wiki/File:SCUT_Treasure_Island.jpg)<br>实景 · 2019 |
+| [![十二号楼三维漫游](gallery/twelve.jpg)](https://geezer565.github.io/scut-campus-walk/#wushan/twelve)<br>[去十二号楼 →](https://geezer565.github.io/scut-campus-walk/#wushan/twelve) | [![校训石三维漫游](gallery/mottoname.jpg)](https://geezer565.github.io/scut-campus-walk/#wushan/mottoname)<br>[去校训石 →](https://geezer565.github.io/scut-campus-walk/#wushan/mottoname) | [![金银岛三维漫游](gallery/island.jpg)](https://geezer565.github.io/scut-campus-walk/#wushan/island)<br>[去金银岛 →](https://geezer565.github.io/scut-campus-walk/#wushan/island) |
+
+### [大学城校区](https://geezer565.github.io/scut-campus-walk/#town)
+
+沿[棕榈大道](https://geezer565.github.io/scut-campus-walk/#town/town2)走到圆形广场，抬头看图书馆的弧形外墙。再从 [A1 教学楼](https://geezer565.github.io/scut-campus-walk/#town/town4)旁的小路去湖边。
+
+| 校名石 | 中心广场 | 人工湖 |
+| :---: | :---: | :---: |
+| [![正南门校名石实景，Tim Wu 摄](docs/photos/stone.jpg)](https://commons.wikimedia.org/wiki/File:SCUT_University_Town_Campus_Namestone.jpg)<br>实景 · 2016 | [![中心广场与图书馆实景，Tim Wu 摄](docs/photos/town0.jpg)](https://commons.wikimedia.org/wiki/File:华南理工大学大学城校区中心广场_20220212.jpg)<br>实景 · 2022 | [![教学区湖畔的黄昏实景，Tim Wu 摄](docs/photos/town5.jpg)](https://commons.wikimedia.org/wiki/File:SCUT_Lake_at_dusk.jpg)<br>实景 · 2017 |
+| [![校名石三维漫游](gallery/stone.jpg)](https://geezer565.github.io/scut-campus-walk/#town/stone)<br>[去校名石 →](https://geezer565.github.io/scut-campus-walk/#town/stone) | [![中心广场三维漫游](gallery/town0.jpg)](https://geezer565.github.io/scut-campus-walk/#town)<br>[去中心广场 →](https://geezer565.github.io/scut-campus-walk/#town) | [![人工湖三维漫游](gallery/town5.jpg)](https://geezer565.github.io/scut-campus-walk/#town/town5)<br>[去人工湖 →](https://geezer565.github.io/scut-campus-walk/#town/town5) |
+
+### [广州国际校区](https://geezer565.github.io/scut-campus-walk/#gzic)
+
+从南门沿中轴线走向图书馆。穿过[红砖拱廊](https://geezer565.github.io/scut-campus-walk/#gzic/gzic3)，再去[曲水步桥](https://geezer565.github.io/scut-campus-walk/#gzic/gzic4)看河对岸的楼群。下图记录了 2022 年的校园，图书馆当时还在建设中。
+
+| 校名墙 | 礼仪广场 | E3 图书馆 |
+| :---: | :---: | :---: |
+| [![南门校名墙实景，Tim Wu 摄](docs/photos/namewall.jpg)](https://commons.wikimedia.org/wiki/File:SCUT_GZIC_South_Entrance_20220918-2.jpg)<br>实景 · 2022 | [![从南门望向校园中轴线实景，Tim Wu 摄](docs/photos/gzic0.jpg)](https://commons.wikimedia.org/wiki/File:SCUT_GZIC_South_Entrance_20220918-1.jpg)<br>实景 · 2022 | [![建设中的 E3 图书馆实景，Tim Wu 摄](docs/photos/gzic2.jpg)](https://commons.wikimedia.org/wiki/File:SCUT_GZIC_E3_20220227.jpg)<br>实景 · 2022 |
+| [![校名墙三维漫游](gallery/namewall.jpg)](https://geezer565.github.io/scut-campus-walk/#gzic/namewall)<br>[去校名墙 →](https://geezer565.github.io/scut-campus-walk/#gzic/namewall) | [![礼仪广场三维漫游](gallery/gzic0.jpg)](https://geezer565.github.io/scut-campus-walk/#gzic)<br>[去礼仪广场 →](https://geezer565.github.io/scut-campus-walk/#gzic) | [![E3 图书馆三维漫游](gallery/gzic2.jpg)](https://geezer565.github.io/scut-campus-walk/#gzic/gzic2)<br>[去E3 图书馆 →](https://geezer565.github.io/scut-campus-walk/#gzic/gzic2) |
+
+## 继续逛逛
+
+| [五山百步梯](https://geezer565.github.io/scut-campus-walk/#wushan/steps) | [大学城学术大讲堂](https://geezer565.github.io/scut-campus-walk/#town/town6) | [广州国际红砖拱廊](https://geezer565.github.io/scut-campus-walk/#gzic/gzic3) |
+| :---: | :---: | :---: |
+| [![百步梯漫游](gallery/steps.jpg)](https://geezer565.github.io/scut-campus-walk/#wushan/steps) | [![学术大讲堂漫游](gallery/town6.jpg)](https://geezer565.github.io/scut-campus-walk/#town/town6) | [![红砖拱廊漫游](gallery/gzic3.jpg)](https://geezer565.github.io/scut-campus-walk/#gzic/gzic3) |
 
 ## 怎么逛
 
+- 点击「实景」看所在校区的照片，再点照片下方的按钮，前往画面中的地点。选好地标后可以把网址分享给朋友。
+- 参观无需安装 Blender。想继续建模，点右上角的「Blender」下载工程。
 - 选上方校区名或按 **1、2、3** 传送，点底部图片直达地标。按 **R** 回到当前校区的起点。
 - 拖动画面转向，用 **WASD** 或方向键走路，按住 **Shift** 快走。手机左侧摇杆移动，右侧滑动转向。
 - 选「鸟瞰」升空，用滚轮、**E / Q** 或加减按钮调整高度。选「步行」回到地面。
@@ -41,7 +76,9 @@
 
 五山依据公开地图轮廓和照片制作。大学城、广州国际以校园示意图和地标照片为主。部分楼高、道路、桥梁、景观及远处楼群按画面估算，普通校舍有重复设计，室内和地形有简化。适合游览和二次创作，不能用于测量或导航。
 
-## 参与改进
+## 联系作者与参与改进
+
+这是我个人制作的校园漫游。你觉得哪个地方最像记忆里的华园？还想在这里看到哪一处风景？欢迎写信到 [2036515486@qq.com](mailto:2036515486@qq.com)。
 
 如果发现楼高不对、树木穿墙或走不通的路，请在 [Issues](https://github.com/Geezer565/scut-campus-walk/issues) 贴上最近的地标链接，写下你面朝哪里、看到了什么。请避免上传含个人信息或无权分享的照片。
 
@@ -49,6 +86,7 @@
 
 ## 授权
 
+- 九张校园实景照片由 Tim Wu 拍摄，按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 分享。详见[照片来源](SOURCES.md#校园实景摄影)。
 - 原创程序使用 [GPL-3.0-only](LICENSE)。原创模型、网页中的原创几何和预览图使用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，署名为 [Geezer565 / 云游华园](https://github.com/Geezer565/scut-campus-walk)，修改后请说明改动。
 - 五山地图数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。整理后的 [layout.json](modeling/wushan/layout.json) 和 [surroundings.json](modeling/wushan/surroundings.json) 按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。
 - [Liuxingy 拍摄的五山南门碑文](https://commons.wikimedia.org/wiki/File:华南理工大学五山校区南门石碑后文字.jpg)经透视校正、区分墨色和朱印后转成[三维刻字轮廓](modeling/wushan/tablet.json)。该部分改编按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 提供。

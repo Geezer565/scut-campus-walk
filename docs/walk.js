@@ -214,6 +214,34 @@ window.onkeyup=e=>{keys.delete(e.code)};
 window.onblur=stop;document.onvisibilitychange=stop;window.onresize=request;
 $('#walk').onclick=()=>change(false);$('#fly').onclick=()=>change(true);$('#home').onclick=()=>go(0);
 $('#help').onclick=()=>{stop();$('#guide').showModal()};$('#dismiss').onclick=()=>$('#guide').close();
+const albums=[
+ [["twelve", "十二号楼", 2019, "十二号楼与日晷", "SCUT_Building_No._12.jpg"], ["mottoname", "校训石", 2020, "校训石与励吾楼", "SCUT_New_Motto_Stone.jpg"], ["island", "金银岛", 2019, "西湖金银岛与湖中亭", "SCUT_Treasure_Island.jpg"]],
+ [["stone", "校名石", 2016, "正南门校名石", "SCUT_University_Town_Campus_Namestone.jpg"], ["town0", "中心广场", 2022, "中心广场与图书馆", "华南理工大学大学城校区中心广场_20220212.jpg"], ["town5", "人工湖", 2017, "教学区湖畔的黄昏", "SCUT_Lake_at_dusk.jpg"]],
+ [["namewall", "校名墙", 2022, "南门校名墙", "SCUT_GZIC_South_Entrance_20220918-2.jpg"], ["gzic0", "礼仪广场", 2022, "从南门望向校园中轴线", "SCUT_GZIC_South_Entrance_20220918-1.jpg"], ["gzic2", "E3 图书馆", 2022, "建设中的 E3 图书馆", "SCUT_GZIC_E3_20220227.jpg"]]
+];
+const photoURL=key=>'photos/'+key+'.jpg';
+const album=$('#album');
+$('#photos').onclick=()=>{
+ stop();
+ const photos=albums[active],choices=$('#album .choices'),campus=active;
+ $('#album-title').textContent=names[campus]+' · 实景';
+ const select=i=>{
+   const [key,label,year,desc,file]=photos[i];
+   $('#photo').alt=desc;
+   $('#photo').src=photoURL(key);
+   $('#photo-desc').textContent=desc;
+   $('#photo-source').textContent='Tim Wu 摄于 '+year+' 年 ↗';
+   $('#photo-source').href='https://commons.wikimedia.org/wiki/File:'+file;
+   [...choices.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+   $('#visit').textContent='去漫游里看'+label+' →';
+   $('#visit').onclick=()=>{album.close();jump(campus,key)};
+ };
+ choices.replaceChildren(...photos.map(([,label],i)=>{
+   const b=document.createElement('button');b.textContent=label;b.onclick=()=>select(i);return b;
+ }));
+ select(Math.max(0,photos.findIndex(([key])=>key===places[lastLabel]?.[0])));
+ album.showModal();
+};
 $('#blender').onclick=()=>{
  stop();
  document.querySelectorAll('#models .file').forEach((link,i)=>{
