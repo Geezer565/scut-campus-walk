@@ -14,7 +14,7 @@
 
 [![从五山南门进入云游华园，画面为三维漫游截图](docs/preview.jpg)](https://geezer565.github.io/scut-campus-walk/#wushan)
 
-沿着五山的林荫道走上百步梯，到大学城的湖边看一眼晚霞，再去广州国际校区逛红砖拱廊。用电脑或手机打开就能逛，三个校区共有 **44 个视角**，可以随时步行、鸟瞰或传送。
+沿着五山的林荫道走上百步梯，到大学城的湖边看一眼晚霞，再去广州国际校区逛红砖拱廊。用电脑或手机打开就能逛，三个校区共有 **45 个视角**，可以随时步行、鸟瞰或传送。
 
 **[下载离线漫游（约 73 MB）](https://github.com/Geezer565/scut-campus-walk/releases/latest/download/scut-campus-walk.html)**　·　[下载三个 Blender 工程](https://github.com/Geezer565/scut-campus-walk/releases/latest)　·　[查看建模方法](modeling/README.md)
 
@@ -70,7 +70,7 @@
 
 | 校区 | 推荐路线 | 可编辑模型 |
 | --- | --- | --- |
-| 五山 | 南门 → 林荫道 → 一号楼 → 百步梯 → 日晷台 → 十二号楼。西湖边可走上金银岛石拱桥 | [wushan.blend](https://github.com/Geezer565/scut-campus-walk/releases/latest/download/wushan.blend) |
+| 五山 | 南门 → 林荫道 → 中山广场 → 一号楼 → 百步梯 → 日晷台 → 十二号楼。西湖边可走上金银岛石拱桥 | [wushan.blend](https://github.com/Geezer565/scut-campus-walk/releases/latest/download/wushan.blend) |
 | 大学城 | 正南门 → 中心广场 → 图书馆。A1 教学楼附近的步桥通往人工湖木台 | [town.blend](https://github.com/Geezer565/scut-campus-walk/releases/latest/download/town.blend) |
 | 广州国际 | 礼仪广场 → E3 图书馆 → 曲水步桥 → 双创中心 | [gzic.blend](https://github.com/Geezer565/scut-campus-walk/releases/latest/download/gzic.blend) |
 
@@ -80,9 +80,13 @@
 
 这是我个人制作的校园漫游。你觉得哪个地方最像记忆里的华园？还想在这里看到哪一处风景？欢迎写信到 [2036515486@qq.com](mailto:2036515486@qq.com)。
 
-如果发现楼高不对、树木穿墙或走不通的路，请在 [Issues](https://github.com/Geezer565/scut-campus-walk/issues) 贴上最近的地标链接，写下你面朝哪里、看到了什么。请避免上传含个人信息或无权分享的照片。
+你熟悉的那一段校园，可能正是我们还没补全的地方。发现少了一座雕像、一块路牌，或有条路走不通，欢迎[报一处地标](https://github.com/Geezer565/scut-campus-walk/issues/new?template=landmark.yml)。写清地点和朝向就行，照片可选。
 
-[网页文件](docs/)可以直接修改。在项目根目录运行 `python -m http.server 8000 --bind 127.0.0.1 --directory docs`，然后打开 [本地漫游页](http://127.0.0.1:8000/)。[重建与打包说明](modeling/README.md)介绍如何修改模型。
+也可以[看看大家提过的地方](https://github.com/Geezer565/scut-campus-walk/issues)，挑一处自己熟悉的，按[协作指南](CONTRIBUTING.md)修改模型或网页，提交 PR。
+
+在漫游时点地名旁的 **补充地标**，就能带上校区、附近地标和当前朝向。你可以在 GitHub 检查文字，再决定是否公开提交。
+
+[五山中山广场](https://geezer565.github.io/scut-campus-walk/#wushan/zhongshan) 是一个补景例子。有人指出一号楼前少了中山像，于是按校史资料和实景补入塑像、刻字石座、菊花坛和入口台阶。想看看一处地标怎么做，可以从[广场](modeling/wushan/zhongshan_garden.py)和[石座与塑像](modeling/wushan/zhongshan.py)开始。
 
 ## 授权
 

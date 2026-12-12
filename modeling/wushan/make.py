@@ -149,13 +149,13 @@ for mod,name,pos in [(gate,'南门',(0,0,0)),(mainhall,'一号楼',(3,289,0)),(l
         import athletics
         athletics.build(g)
     g.flush(name,pos);del g
-import redroof,landmarks,lake_details,livery,icons
+import redroof,landmarks,lake_details,livery,icons,zhongshan
 livery.install(G,bpy,data,collection)
 trees[:]=[q for q in trees if (q[0]+221.1)**2+(q[1]-243.39)**2 >= 9.5**2]
 trees[:]=[q for q in trees if hill.clear(q[0],q[1]) and not (abs(q[0])<26 and -123<q[1]<-58)]
-for extra,label in [(hill,'百步梯与山坡'),(hall12,'十二号楼'),(entry_v2,'南门广场与华园印记'),(redroof,'红楼庭院'),(lake_details,'水岸与湖心亭'),(landmarks,'钟楼与门廊'),(icons,'日晷与励吾楼前庭')]:
+for extra,label in [(zhongshan,'中山广场 · 孫中山先生像'),(hill,'百步梯与山坡'),(hall12,'十二号楼'),(entry_v2,'南门广场与华园印记'),(redroof,'红楼庭院'),(lake_details,'水岸与湖心亭'),(landmarks,'钟楼与门廊'),(icons,'日晷与励吾楼前庭')]:
     g=G();extra.build(g);g.flush(label,(0,0,hill.H) if extra==hall12 else (0,0,0));del g
-data['校园']=np.concatenate([data['校园']]+[data.pop(k) for k in ['百步梯与山坡','十二号楼','南门广场与华园印记','红楼庭院','水岸与湖心亭','钟楼与门廊','日晷与励吾楼前庭']])
+data['校园']=np.concatenate([data['校园']]+[data.pop(k) for k in ['中山广场 · 孫中山先生像','百步梯与山坡','十二号楼','南门广场与华园印记','红楼庭院','水岸与湖心亭','钟楼与门廊','日晷与励吾楼前庭']])
 variants={};coords={}
 for kind,seed in sorted(set((t[4],t[5]) for t in trees)):
     for lod in range(3):

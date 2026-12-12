@@ -8,6 +8,7 @@ const tours=[[
  ['avenue','林荫道',6.6,35,.075,.04],
  ['bike','树下单车',10.5,50.5,.385,-.198],
  ['roadplate','林荫路牌',8.62,65.46,.084,.253],
+ ['zhongshan','中山像',2.8,180.3,-.152,.162],
  ['hall','一号楼',10,237,-.145,.14],
  ['hallmark','一号楼校训',-16.5,260.32,0,-.025],
  ['court','红楼庭院',4,368,0,.1],
@@ -50,6 +51,7 @@ function hillside(x,y){
 }
 function floorZ(){
  if(active===0){
+   if(Math.abs(x)<25.5 && y>174.75 && y<230.55)return 1.84+.26*Math.min(1,(y-174.75)/.5,(230.55-y)/.55);
    const dx=x+221.1,dy=y-243.39,r=Math.hypot(dx,dy);
    const u=x+416.14;
    if(u>=-12 && u<=8.14 && Math.abs(y-483.66+.076*u+.0062*Math.max(-u-4.3,0)**2)<1.18)
@@ -122,7 +124,7 @@ function go(i){
  if(innerWidth<innerHeight){
    const portrait={
      gate:[-5,-61,.12,.018],wstone:[0,-45.5,0,-.032],inscribed:[0,-23.65,Math.PI,-.085],
-     roadplate:[8.81,64.48,0,.166],hallmark:[-16.5,249,0,0],mottoname:[2.5,570,0,-.02],
+     zhongshan:[2.1,176.6,-.095,.128],roadplate:[8.81,64.48,0,.166],hallmark:[-16.5,249,0,0],mottoname:[2.5,570,0,-.02],
      town1:[-21,-217,-.33,.02],stone:[-29,-208.7,0,.018],
      gzic1:[-21,-47,-.19,0],namewall:[-29,-44,0,0]
    };
@@ -214,6 +216,25 @@ window.onkeyup=e=>{keys.delete(e.code)};
 window.onblur=stop;document.onvisibilitychange=stop;window.onresize=request;
 $('#walk').onclick=()=>change(false);$('#fly').onclick=()=>change(true);$('#home').onclick=()=>go(0);
 $('#help').onclick=()=>{stop();$('#guide').showModal()};$('#dismiss').onclick=()=>$('#guide').close();
+function showContribution(){
+ if(busy||!draw)return;
+ stop();
+ if($('#guide').open)$('#guide').close();
+ const [key,label]=places[lastLabel]||['','自由漫游'];
+ const near=names[active]+' · '+label;
+ const url='https://geezer565.github.io/scut-campus-walk/#'+slugs[active]+(key?'/'+key:'');
+ const bearing=(Math.round(yaw*180/Math.PI)%360+360)%360;
+ const direction=['北','东北','东','东南','南','西南','西','西北'][Math.round(bearing/45)%8];
+ const view=(air?'鸟瞰':'步行')+'，朝'+direction+'（'+bearing+'°）';
+ const coords=[x,y,z].map(v=>v.toFixed(2)).join(', ');
+ $('#place-info').textContent=near+'　'+view;
+ const body=['**所在校区和附近地标**　'+near,url,'漫游位置（模型内）　'+coords+'　'+view,'','**实景中这里是什么样的？**','','','**参考照片或链接（选填）**','<!-- 请只分享自己拍摄或获授权的照片，遮住个人信息。 -->'].join('\n');
+ const query=new URLSearchParams({title:'【地标】'+near+'　',body});
+ $('#send-place').href='https://github.com/Geezer565/scut-campus-walk/issues/new?'+query;
+ $('#participate').showModal();
+}
+$('#contribute').onclick=$('#guide-contribute').onclick=showContribution;
+$('#leave-join').onclick=()=>$('#participate').close();
 const albums=[
  [["twelve", "十二号楼", 2019, "十二号楼与日晷", "SCUT_Building_No._12.jpg"], ["mottoname", "校训石", 2020, "校训石与励吾楼", "SCUT_New_Motto_Stone.jpg"], ["island", "金银岛", 2019, "西湖金银岛与湖中亭", "SCUT_Treasure_Island.jpg"]],
  [["stone", "校名石", 2016, "正南门校名石", "SCUT_University_Town_Campus_Namestone.jpg"], ["town0", "中心广场", 2022, "中心广场与图书馆", "华南理工大学大学城校区中心广场_20220212.jpg"], ["town5", "人工湖", 2017, "教学区湖畔的黄昏", "SCUT_Lake_at_dusk.jpg"]],

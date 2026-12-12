@@ -41,3 +41,12 @@
 - 主跑道采用[世界田联标准场地示意](https://worldathletics.org/download/download?filename=90af96aa-3d93-4e8f-a295-40c0c971c20f.pdf&urlslug=IAAF%2BTrack%2Band%2BField%2BFacilities%2BManual%2B2008%2BEdition%2B-%2BMarking%2BPlan%2B400m%2BStandard%2BTrack)的直道和弯道比例。附属场有缩放。以上均为视觉重建，未经现场测量。
 
 程序版权 © 2026 Geezer565，按 [GPL 3.0](LICENSE) 发布。原创模型及预览图按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 发布。使用五山场景时，请同时保留地图数据署名与许可链接。项目与校方及车辆品牌没有隶属或代言关系。
+
+## 五山中山广场
+
+塑像、石座与花坛按公开资料手工建模。像身按约 5.3 米制作，石座尺寸、花坛、树木和广场范围按照片估算，沿原场景中轴放置。人物为固定的混凝土雕塑。下面的照片只用来核对外观，未作为贴图或新相册图片分发。实物原作及照片的权利归各自权利人。
+
+- [华工新闻网《华南理工与孙中山先生》](https://news.scut.edu.cn/2016/1111/c59a33485/page.htm)，核对雕塑的历史、材质和外形。
+- [∞屿，2017 年中山像正面](https://commons.wikimedia.org/wiki/File:华南理工大学孙中山先生像（2017）.jpg)，核对林荫、花坛和台阶。
+- [Tim Wu，中山像广场全景](https://commons.wikimedia.org/wiki/File:SCUT_Sun_Yat-sen_Statue_Photosphere.jpg)，核对杖、衣襟、回纹和竖排铭文「孫中山先生像」。
+- [中山像](https://www.openstreetmap.org/node/3646549738)和[旗杆](https://www.openstreetmap.org/node/3699894980)的位置据 OpenStreetMap 贡献者提供的地图，沿用项目地图署名和许可。

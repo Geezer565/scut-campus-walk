@@ -22,7 +22,7 @@ def export(src):
         size=np.ptp(x,axis=1).max(1)
         # Keep a complete letter at one detail level, including its short strokes.
         u,v,w=x[:,0,:].T
-        pins=[(0,-33.7,1.44,3,.32,1), (0,-32.292,1.11,2.45,.01,.71), (2.5,583.7,1.9,3.61,.03,1.6),
+        pins=[(0,198.55,5.4,2.01,2.01,5.1), (0,-33.7,1.44,3,.32,1), (0,-32.292,1.11,2.45,.01,.71), (2.5,583.7,1.9,3.61,.03,1.6),
               (8.8,67.71,2.4,.82,.02,.6), (5,672.9,5.1,3,.07,.5),(-221.7,280.77,22.58,1.7,.06,.56),
               (3,270.6,1.58,27,.7,1.2),(3,286.5,3.4,10,.14,.5)]
         for cx,cy,cz,r,d,h in pins:
@@ -125,6 +125,8 @@ def export(src):
     # Access the sundial from the four radial flights without walking through its centre.
     for d in (0,math.pi/2,math.pi,3*math.pi/2):
         pen.line([xy(-221.1+r*math.cos(d),243.39+r*math.sin(d)) for r in [1.5,10.5]],fill=0,width=3)
+    pen.ellipse([xy(-5.12,193.43),xy(5.12,203.67)],fill=255)
+    pen.ellipse([xy(-1.23,171.92),xy(1.23,174.38)],fill=255)
     pen.ellipse([xy(-222.2,242.29),xy(-220,244.49)],fill=255)
     # Two continuous stair lanes separated by a central handrail.
     for side in (-1.16,1.16):

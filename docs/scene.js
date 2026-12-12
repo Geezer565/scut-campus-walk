@@ -89,6 +89,11 @@ async function renderer(canvas,raw,meta){
    if(tag==6||distance(p.xy,vec2(0.,-33.))<3.9)occ*=1.21;
    if(tag==4)occ*=1.16;
    vec3 c=pow(al,vec3(2.16))*(1.+tex)*(amb*(.80+.20*s)*occ+key*nd*s);
+   // The paved square reflects warm light onto the shaded relief and coat.
+   if(${meta===areas[0]} && tag==0 && abs(p.x)<1.89 && abs(p.y-198.55)<1.89 && p.z>.79 && p.z<10.15){
+     float bounce=max(0.,dot(N,normalize(vec3(-.53,-.76,.36))));
+     c+=pow(al,vec3(2.16))*vec3(1.,.95,.82)*(.16+.79*bounce)*(1.-.74*s);
+   }
    if(tag==7)c+=(.1+.46*pow(max(0.,1.-abs(dot(v,N))),4.))*mix(vec3(.07,.1,.09),vec3(.49,.68,.8),smoothstep(-.12,.3,reflect(v,N).z));
    if(tag==12)c+=al;
    float high=smoothstep(35.,480.,abs(eye.z));

@@ -1,6 +1,7 @@
 from math import *
 from random import Random
 def build(g):
+    import zhongshan_garden
     r=Random(1934);u=r.uniform; m=g.mat;b=g.box;c=g.cyl
     asphalt=m('沥青 · 中山路','#595957'); cur=m('侧石','#c0b9aa'); tile=m('广场·花岗砖','#bbb6aa')
     joint=m('条带石','#827e76');grass=m('grass · 草坪','#778c45')
@@ -179,7 +180,8 @@ def build(g):
             for i in range(6):g.tree(s*9.47,y+1.24*i,.11,u(.68,1.22),'bush')
         for i in range(6):b((s*(9+i*3),-15.5,.002),(.126,31,.002),joint)
         for x,w,y,d in [(s*14,23,199,56),(s*54,31,199,55),(s*91,37,223,104),(s*14,19.8,248,18.7)]:
-            b((x,y,.083),(w,d,.166),cur);b((x,y,.148),(w-.35,d-.35,.12),grass)
+            if w!=23:
+                b((x,y,.083),(w,d,.166),cur);b((x,y,.148),(w-.35,d-.35,.12),grass)
             if y==248:
                 for j in range(40):
                     for k in (-1,1):
@@ -188,7 +190,9 @@ def build(g):
             else:
                 for a in range(round(w/9)):
                     for j in range(round(d/10)):
-                        g.tree(x-w/2+5+a*9+u(-1,1),y-d/2+4.5+j*10+u(-1,1),.21,u(10,17),'palm' if a==0 else 'tree')
+                        dx,dy,h=u(-1,1),u(-1,1),u(10,17)
+                        if w==23: zhongshan_garden.tree(g,s,a,j,dx,dy,h)
+                        else: g.tree(x-w/2+5+a*9+dx,y-d/2+4.5+j*10+dy,.21,h,'palm' if a==0 else 'tree')
         for j in range(9):
             g.tree(s*26.9,174+6.4*j,0,u(11,15),'palm')
         for y in range(175,276,20):lamp(s*37.7,y,s)
@@ -295,3 +299,4 @@ def build(g):
                        ('款',1673,1542,485),('署',1532,1551,302),
                        ('年',1437,1653,231),('印',1536,1759,48)]:
         g.text(char,rock(u,v),scale*h,ink,.005,style='motto')
+    zhongshan_garden.build(g)

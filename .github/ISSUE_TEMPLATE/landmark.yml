@@ -1,0 +1,36 @@
+name: 补充地标或纠正实景
+description: 告诉大家校园里少了什么、哪里和记忆中的不同。
+title: "【地标】"
+body:
+  - type: dropdown
+    id: campus
+    attributes:
+      label: 哪个校区？
+      options:
+        - 五山校区
+        - 大学城校区
+        - 广州国际校区
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: 在哪里？
+      description: 可以写地名和朝向，也可以粘贴漫游页里最近的地标链接。
+      placeholder: 一号楼前广场，从林荫道朝楼门看
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: 你在现场看到的和漫游里有什么不同？
+      description: 如果记得，请写下最近见到它的时间。记不准的细节可以注明。
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: 参考照片或链接（选填）
+      description: |
+        只上传自己拍摄或获准公开的照片，先遮住人脸、车牌和学号。也可以只贴原网页链接。
+        请注明拍摄方向和大致时间。如允许项目使用照片本身，请写明使用范围和署名方式。
