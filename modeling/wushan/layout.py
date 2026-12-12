@@ -315,7 +315,7 @@ def build(g):
             lamp(x,578+j*10)
     b((2.5,579,.001),(57,7,.1),path)
     b((2.5,585,.001),(11,8,.19),granite)
-    g.ball((2.5,585,1.23),(4.3,1.3,1.6),cream,n=10)
+    # The stone and its inscription share the same front plane in avenue.py.
     for j in range(14):
         b((4,642+1.1*j,j*.103),(55-j*.4,1.15,.23+j*.015),granite)
     # Courts, three running tracks and pitches.

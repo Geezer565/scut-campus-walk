@@ -10,7 +10,7 @@
 
 [![点击进入华园漫步，画面为五山南门](docs/preview.jpg)](https://geezer565.github.io/scut-campus-walk/#wushan)
 
-在浏览器里步行或鸟瞰，随时切换校区。共 **34 个视角**，电脑和手机都能逛，无需安装 Blender。
+在浏览器里步行或鸟瞰，随时切换校区。共 **44 个视角**，电脑和手机都能逛，无需安装 Blender。
 
 **[下载离线漫游（约 71 MB）](https://github.com/Geezer565/scut-campus-walk/releases/latest/download/scut-campus-walk.html)**　·　[下载三个 Blender 工程](https://github.com/Geezer565/scut-campus-walk/releases/latest)　·　[查看建模方法](modeling/README.md)
 
@@ -20,6 +20,7 @@
 
 | [五山校区](https://geezer565.github.io/scut-campus-walk/#wushan) | [大学城校区](https://geezer565.github.io/scut-campus-walk/#town) | [广州国际校区](https://geezer565.github.io/scut-campus-walk/#gzic) |
 | :---: | :---: | :---: |
+| [![南门题字](gallery/wstone.jpg)](https://geezer565.github.io/scut-campus-walk/#wushan/wstone)<br>南门题字 | [![正南门校名石](gallery/stone.jpg)](https://geezer565.github.io/scut-campus-walk/#town/stone)<br>正南门校名石 | [![中英文校名墙](gallery/namewall.jpg)](https://geezer565.github.io/scut-campus-walk/#gzic/namewall)<br>中英文校名墙 |
 | [![百步梯](gallery/steps.jpg)](https://geezer565.github.io/scut-campus-walk/#wushan/steps)<br>百步梯 | [![中心广场](gallery/town0.jpg)](https://geezer565.github.io/scut-campus-walk/#town)<br>中心广场 | [![礼仪广场](gallery/gzic0.jpg)](https://geezer565.github.io/scut-campus-walk/#gzic)<br>礼仪广场 |
 | [![湖中亭](gallery/island.jpg)](https://geezer565.github.io/scut-campus-walk/#wushan/island)<br>湖中亭 | [![人工湖木台](gallery/town5.jpg)](https://geezer565.github.io/scut-campus-walk/#town/town5)<br>人工湖木台 | [![红砖拱廊](gallery/gzic3.jpg)](https://geezer565.github.io/scut-campus-walk/#gzic/gzic3)<br>红砖拱廊 |
 
@@ -50,6 +51,7 @@
 
 - 原创程序使用 [GPL-3.0-only](LICENSE)。原创模型、网页中的原创几何和预览图使用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，署名为 [Geezer565 / 华园漫步](https://github.com/Geezer565/scut-campus-walk)，修改后请说明改动。
 - 五山地图数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。整理后的 [layout.json](modeling/wushan/layout.json) 和 [surroundings.json](modeling/wushan/surroundings.json) 按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。
+- [Liuxingy 拍摄的五山南门碑文](https://commons.wikimedia.org/wiki/File:华南理工大学五山校区南门石碑后文字.jpg)经透视校正、区分墨色和朱印后转成[三维刻字轮廓](modeling/wushan/tablet.json)。该部分改编按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 提供。
 - [华南理工大学校徽](https://www.scut.edu.cn/new/9017/list.htm)、校名、商标、第三方建筑设计、字体和参考资料的权利归各自权利人。上述原创内容授权不包含这些权利。详见[来源与署名](SOURCES.md)。
 
 An unofficial, explorable 3D recreation of the Wushan, University Town and Guangzhou International campuses of South China University of Technology. [Walk online](https://geezer565.github.io/scut-campus-walk/) or [download the editable scenes](https://github.com/Geezer565/scut-campus-walk/releases/latest).

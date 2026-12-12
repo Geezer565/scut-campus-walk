@@ -4,12 +4,18 @@
 
 [华南理工大学校徽](docs/scut.png)取自学校官网的[学校标识](https://www.scut.edu.cn/new/9017/list.htm)页面，保留原图，用于标明游览对象。校徽及预览图中的校徽归华南理工大学所有，不在项目开源许可范围内。华园漫步为个人作品，与学校无官方隶属关系。
 
+## 校名、校训和铭文
+
+- [校名、校训和校徽轮廓](modeling/inscriptions.json)以学校官网的[学校标识](https://www.scut.edu.cn/new/9017/list.htm)为依据。校名石保留手写字的大小与相对位置。相关标识仅用于校园再现，权利归原权利人所有，不适用项目原创内容许可。
+- [Liuxingy 拍摄的五山南门碑文](https://commons.wikimedia.org/wiki/File:华南理工大学五山校区南门石碑后文字.jpg)经透视校正、区分墨色和朱印后转成[三维刻字轮廓](modeling/wushan/tablet.json)。该部分改编按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 提供。 小字按照片轮廓表现，没有逐字释读。五山校训石的轮廓与排版参照 [Tim Wu 的照片](https://commons.wikimedia.org/wiki/File:SCUT_New_Motto_Stone.jpg)。
+- [大学城校名石](https://xyh.univs.cn/a/xyh_xyh_hnlgdxxszx/240305/1879908.shtml)、[图书馆西塔](https://www.scut.edu.cn/en/741/list.htm)及[广州国际校区校名墙](https://huacheng.gz-cmc.com/pages/2024/06/14/SF12130067bbfd19e1148b4704b38fba.html)参照公开照片。楼名、导向牌和英文部分用 Noto Sans SC 和 Noto Serif SC 近似重排，字体文件未分发。
+
 ## 五山
 
 - 校内路网、水岸、建筑和运动场轮廓取自 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，参见[校区范围](https://www.openstreetmap.org/relation/9087908)和[日晷位置](https://www.openstreetmap.org/node/5230415459)。对数据做了筛选、坐标变换、简化与局部调整。[校内数据](modeling/wushan/layout.json)及[周边数据](modeling/wushan/surroundings.json)均遵循 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。
 - [校园平面图](https://sce.scut.edu.cn/_upload/article/files/57/20/4a2dbb74494e81084b7bc6bdb5d4/a1c6b0c9-3367-45f4-9f55-b2a68562e604.pdf)、[校史馆介绍](https://www2.scut.edu.cn/xsg/2017/0421/c10057a164988/page.psp)、[南门广场](https://xxgk.scut.edu.cn/2022/1214/c96a46063/page.htm)、[场馆介绍](https://www2.scut.edu.cn/spe/shfw/list.htm)。
 - [南门知新园](https://mooool.com/beautifying-the-campus-a-landscape-improvement-project-at-south-china-university-of-technologys-south-gate-area-and-surrounding-area-by-architecture-design-research-institute-south.html)、[西湖石桥和励吾科技楼参考图](https://www.sohu.com/a/799604504_121124300)。百步梯按四段高差建模，周围山坡、建筑进深和桥拱曲线为估算。
-- 林荫道车辆由几何体建模，外形参考 [Red Dot 设计资料](https://www.red-dot.org/project/didi-bike-vm60-70122)。开源版未使用车身品牌图案。校名石采用 [Ma Shan Zheng](https://github.com/google/fonts/tree/main/ofl/mashanzheng) 重新排字。其他标注使用 Noto Sans SC。字体文件未分发。
+- 林荫道车辆由几何体建模，外形参考 [Red Dot 设计资料](https://www.red-dot.org/project/didi-bike-vm60-70122)。开源版未使用车身品牌图案。
 
 ## 大学城与广州国际
 

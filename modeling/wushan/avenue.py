@@ -143,8 +143,8 @@ def build(g):
     for z,txt,eng,dx,dy in [(2.68,'一号楼','Block 1',0,1),(2.19,'图书馆','Library',1,0)]:
         b((x,y-.113,z),(1.49,.109,.473),alu)
         b((x,y-.175,z),(1.467,.017,.447),blue)
-        g.text(txt,(x-.133,y-.186,z+.058),.206,mark,.009)
-        g.text(eng,(x-.133,y-.186,z-.115),.073,mark,.007)
+        g.text(txt,(x-.133,y-.1838,z+.068),.222,mark,.006,style="bold")
+        g.text(eng,(x-.133,y-.1838,z-.117),.103,mark,.004,style="sans")
         def pt(h,w):return (x+.496+h*dx-w*dy,y-.191,z+h*dy+w*dx)
         g.face([pt(a,w) for a,w in ((-.12,-.024),(.014,-.024),(.014,-.084),(.132,0),(.014,.084),(.014,.024),(-.12,.024))],mark)
     b((0,-15.45,-.056),(60,31.1,.113),tile)
@@ -246,9 +246,10 @@ def build(g):
         t=u(0,6.28);l=u(.044,.117)
         g.face([(x+cos(t)*l*a-sin(t)*l*k,y+sin(t)*l*a+cos(t)*l*k,z+h) for a,k,h in [(-1,0,0),(0,.35,.006),(1,0,.012),(0,-.35,0)]],r.choice(leaves))
 
-    # Motto in two planted banks on the axis.
-    lettering=m('校训 · 金漆','#ffe379',.34,.25,.12)
-    for s,txt in [(-1,'博学慎思'),(1,'明辨笃行')]:
+    # 一号楼前两侧花坛，参照市住建局综合教学楼南面照片。
+    lettering=m('校训 · 暖白字','#f7efdc',.46,.12)
+    board=m('校训 · 绛红底','#762b33',.62)
+    for s,txt in [(-1,'博學慎思'),(1,'明辨篤行')]:
         x=3+s*19.5
         b((x,272.3,.182),(14.8,3.15,.365),joint)
         b((x,272.3,.436),(14.6,3.03,.24),grass)
@@ -256,6 +257,41 @@ def build(g):
             for k in range(3):g.tree(x+(j-11.5)*.586,271.2+k*.91,.5,u(.44,.68) if k==0 else u(1.44,1.84),'bush')
         for i,char in enumerate(txt):
             xx=x+(i-1.5)*3.26
-            b((xx,271.41,1.22),(.07,.08,1.52),iron)
-            g.text(char,(xx,271.08,1.77),1.76,lettering,.114)
-    g.text('博学慎思  明辨笃行',(2.5,583.64,1.49),.663,m('校训石 · 漆字','#a83c26'),.042)
+            # Inclined faces and the short plinths visible in the frontal photograph.
+            tilt=-.46
+            b((xx,270.69,.369),(2.09,1.62,.57),board)
+            b((xx,270.69,.688),(2.07,1.56,.123),joint)
+            b((xx,270.69,1.55),(2.09,.19,1.87),board,rot=(tilt,0,0))
+            for side in (-.81,.81):
+                c((xx+side,271.25,.52),(xx+side,270.99,1.91),.067,iron)
+            strokes=type(g)()
+            strokes.text(char,(0,-.095,0),1.49,lettering,.031,style='motto')
+            for mtl,(verts,faces) in strokes.buf.items():
+                g.mesh([(xx+a,270.69+d*cos(tilt)-h*sin(tilt),1.55+d*sin(tilt)+h*cos(tilt)) for a,d,h in verts],faces,mtl)
+
+    # 励吾楼前新校训石，外轮廓与字位参照 Tim Wu 的 SCUT New Motto Stone.jpg。
+    # 图片坐标换算为同一石面上的位置，确保题字边缘和落款也贴在石面上。
+    profile=[(1190,2060),(2580,2060),(2880,2020),(3040,1910),(3010,1710),
+             (2940,1440),(2850,1300),(2720,1190),(2570,1120),(2390,1080),
+             (2250,1095),(2050,1055),(1850,1060),(1650,1130),(1510,1170),
+             (1320,1280),(1120,1365),(1040,1430),(978,1520),(989,1770),(1090,1940)]
+    scale=.00348
+    def rock(u,v,d=0,s=1):
+        return 2.5+(u-2000)*scale*s,583.70+d,.087+(2045-v)*scale*s
+    rings=[(0,.975),(.076,.985),(.31,.997),(.77,1),(1.86,.966),(2.52,.83),(2.66,.69)]
+    verts=[rock(u,v,d,s) for d,s in rings for u,v in profile]
+    n=len(profile)
+    faces=[tuple(range(n)),tuple(reversed(range(len(verts)-n,len(verts))))]
+    for i in range(len(rings)-1):
+        for j in range(n):
+            a=i*n+j; k=i*n+(j+1)%n
+            faces.append((k,a,a+n,k+n))
+    g.mesh(verts,faces,m('校训石 · 黄蜡花岗岩','#8f775d',.92))
+    ink=m('校训石 · 墨色','#392d37',.81)
+    for char,u,v,h in [('博',2638,1362,219),('學',2668,1654,233),
+                       ('慎',2403,1366,214),('思',2437,1656,213),
+                       ('明',2113,1370,208),('辨',2151,1664,236),
+                       ('篤',1891,1364,202),('行',1913,1660,223),
+                       ('款',1673,1542,485),('署',1532,1551,302),
+                       ('年',1437,1653,231),('印',1536,1759,48)]:
+        g.text(char,rock(u,v),scale*h,ink,.005,style='motto')

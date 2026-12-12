@@ -2,15 +2,20 @@
 const $=s=>document.querySelector(s),canvas=$('canvas'),mobile=matchMedia('(pointer:coarse)').matches||innerWidth<700;
 const tours=[[
  ['gate','南门',-5,-49,0,.018],
+ ['wstone','南门题字',0,-39.6,-.013,-.064],
+ ['inscribed','南门碑记',0,-28.4,Math.PI,-.173],
  ['zhixin','华园印记',6,-129,-.149,-.624,30],
  ['avenue','林荫道',6.6,35,.075,.04],
  ['bike','树下单车',10.5,50.5,.385,-.198],
+ ['roadplate','林荫路牌',8.62,65.46,.084,.253],
  ['hall','一号楼',10,237,-.145,.14],
+ ['hallmark','一号楼校训',-16.5,260.32,0,-.025],
  ['court','红楼庭院',4,368,0,.1],
  ['steps','百步梯',-107.68,245.99,-1.4925,.267],
  ['twelve','十二号楼',-221.6,254.2,0,.16],
  ['sundial','日晷台',-224.11,233.83,.309,-.548,25.9],
  ['lake','东湖',0,493,.02,.09],
+ ['mottoname','校训石',2.5,577.08,0,-.022],
  ['tower','励吾楼',5,609,0,.205],
  ['island','湖中亭',-430,513,1.66,.125],
  ['arch','金银岛桥',-426.7,484.21,1.647,.09],
@@ -18,6 +23,10 @@ const tours=[[
  ['north','北湖',-484,1653,.18,.035],
  ['all','全校鸟瞰',832,1260,-1.926,-.978,1620]
 ],townPlaces,gzicPlaces];
+townPlaces.splice(2,0,['stone','校名石',-29,-201.52,0,.013]);
+townPlaces.splice(5,0,['westtower','图书馆西塔',-53.5,246.9,-.134,.775]);
+gzicPlaces.splice(2,0,['namewall','校名墙',-29,-23.9,0,-.005],['crest','校徽',-38.88,-10.18,0,-.009]);
+gzicPlaces.splice(5,0,['directory','图书馆入口',10.89,261.8,.19,.015]);
 const campuses=[...document.querySelectorAll('.campuses button')],partsByArea=[["campus.bin", "park.bin"], ["town.bin"], ["gzic.bin"]];
 const names=['五山校区','大学城校区','广州国际校区'],slugs=['wushan','town','gzic'];
 let active=-1,places=[],tabs=[],busy=false;
@@ -109,7 +118,16 @@ function mark(i){
 }
 function go(i){
  stop();[, ,x,y,yaw,pitch,z=1.84]=places[i];air=z>8;
- if(active===0 && i===0 && innerWidth<innerHeight){y=-61;yaw=.12}
+ if(innerWidth<innerHeight){
+   const portrait={
+     gate:[-5,-61,.12,.018],wstone:[0,-45.5,0,-.032],inscribed:[0,-23.65,Math.PI,-.085],
+     roadplate:[8.81,64.48,0,.166],hallmark:[-16.5,249,0,0],mottoname:[2.5,570,0,-.02],
+     town1:[-21,-217,-.33,.02],stone:[-29,-208.7,0,.018],
+     gzic1:[-21,-47,-.19,0],namewall:[-29,-44,0,0]
+   };
+   const view=portrait[places[i][0]];
+   if(view)[x,y,yaw,pitch]=view;
+ }
  if(!air){land();z=floorZ()}
  mode();mark(i);request();
  const route='#'+slugs[active]+(i?'/'+places[i][0]:'');
@@ -149,7 +167,10 @@ function frame(t){
  }
  if(!air)z=floorZ();
  const d=air?Math.max(70,z):32,cp=Math.cos(pitch),aim=[x+sn*cp*d,y+cs*cp*d,z+Math.sin(pitch)*d];
- const lens=air&&z>650?20:air?24:21;
+ const spot=places[lastLabel];
+ const extra=spot?.[0]==='crest'?(innerWidth>innerHeight?38:18):spot?.[0]==='westtower'?14:0;
+ const focus=extra?extra*clamp(1-Math.hypot(x-spot[2],y-spot[3])/3,0,1):0;
+ const lens=air&&z>650?20:air?24:21+focus;
  canvas.style.backgroundPosition='center '+(50+pitch*36)+'%';
  draw([x,y,z],aim,lens,moving);
  if(walking)request();else last=0;

@@ -1,6 +1,8 @@
 from math import *
 from pathlib import Path
 import os,random,time,sys
+sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import typework
 import bpy,numpy as np
 from mathutils import Vector,Euler
 import gate,avenue,layout,mainhall,forest,camera,hill,hall12,entry_v2
@@ -109,19 +111,7 @@ class G:
                 if j<m-1:f.append((k,k+n,l+n,l))
                 else:f.append(((m-1)*n+1,l,k))
         self.mesh(v+[(x,y,z+c),(x,y,z-c)],f,mat)
-    def text(self,body,center,size,mat,depth=.02,font=None):
-        font=font or os.environ.get('SCUT_FONT','C:/Windows/Fonts/NotoSansSC-VF.ttf')
-        cr=bpy.data.curves.new('题字','FONT');cr.body=body;cr.resolution_u=5
-        cr.font=bpy.data.fonts.load(font,check_existing=True)
-        cr.extrude=.5*depth/size;cr.align_x='CENTER';cr.align_y='CENTER'
-        ob=bpy.data.objects.new('题字',cr);sc.collection.objects.link(ob);bpy.context.view_layer.update()
-        me=ob.to_mesh()
-        x,y,z=center
-        if len(me.vertices):
-            pos=np.array([v.co[:] for v in me.vertices]);pos-=(pos.min(axis=0)+pos.max(axis=0))*.5
-            pos[:,:2]*=(len(body)-.08)*size/np.ptp(pos[:,0])
-            self.mesh([(x+i,y-k*size-depth*.5,z+j) for i,j,k in pos],[tuple(p.vertices) for p in me.polygons],mat)
-        ob.to_mesh_clear();bpy.data.objects.remove(ob,do_unlink=True);bpy.data.curves.remove(cr)
+    text=typework.text
     def tree(self,x,y,z=0,h=12,kind='tree'):
         trees.append((x,y,z,h,kind,rng.randrange(3) if kind in ('tree','grove') else 0,rng.uniform(0,tau)))
     def flush(self,label,offset=(0,0,0),isTree=False):
@@ -206,6 +196,7 @@ for k in selected:
 bpy.data.texts.new('About').write('Unofficial SCUT campus walk | Geezer565 · CC BY 4.0 for original art. Map data © OpenStreetMap contributors https://www.openstreetmap.org/copyright · ODbL 1.0')
 for fnt in list(bpy.data.fonts):
     if fnt.filepath and fnt.filepath!='<builtin>':bpy.data.fonts.remove(fnt,do_unlink=True)
+typework.cameras('wushan',bpy,collection,Vector)
 bpy.context.preferences.filepaths.file_preview_type="NONE"
 sc.frame_set(1)
 for screen in bpy.data.screens:

@@ -46,7 +46,7 @@ def build(g):
         g.box((x,y,z),(w,d,h),m,rot=(tilt,0,0))
 
     def letters(content,x,y,z,width,mat):
-        g.text(content,(x,y,z),width/len(content),mat,.009)
+        g.text(content,(x,y,z),width/len(content),mat,.009,style='serif' if mat==ink else 'bold')
 
     def palm(x,y,z,S):
         for bottom,top,r,R,m in [(0,.5,.191,.272,pot),(.48,.555,.29,.29,pot),
@@ -307,7 +307,7 @@ def build(g):
     b(-3.97,-2.84,.514,1.05,.65,.082,steel)
     b(-3.97,-2.84,.992,.101,.112,.922,steel)
     b(-3.97,-2.84,1.735,1.14,.104,.822,teal)
-    letters('师生服务中心',-3.97,-2.901,1.87,.965,paper)
+    letters('师生服务中心',-3.97,-2.8923,1.87,.965,paper)
     b(-4,-2.905,1.60,.53,.021,.04,paper)
     g.face([(-3.76,-2.912,1.475),(-3.54,-2.912,1.60),(-3.76,-2.912,1.725)],paper)
     for s in (-1,1):
@@ -319,7 +319,7 @@ def build(g):
         for j in range(7):
             b(s*8.15,-2.204,.788+.613*j,3.39,.33,.113,snow)
         b(s*8.17,-2.396,3.392,2.22,.11,.58,sign)
-        letters('师生服务中心' if s<0 else '一号楼',s*8.17,-2.462,3.392,1.843 if s<0 else 1.043,ink)
+        letters('师生服务中心' if s<0 else '一号楼',s*8.17,-2.4513,3.392,1.843 if s<0 else 1.043,ink)
         for j in range(4):
             x=s*(1.3+2.43*j)
             b(x,-1.52,4.35,.47,.49,.063,frame)

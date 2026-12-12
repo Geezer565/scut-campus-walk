@@ -15,12 +15,8 @@ def _stone(g, stone, dark, pigment, vein):
               (2.52, .08), (.7, .085), (-1.4, .088)]
     def front(x,z):
         return (x, sy-.86+.122*z+.009*x*x, z)
-    # Use an open typeface and project the characters onto the curved stone.
-    letters=type(g)()
-    letters.text('华南理工大学',(0,0,0),.863,pigment,.022,font=__import__('os').environ.get("SCUT_BRUSH"))
-    for m,(vs,fs) in letters.buf.items():
-        g.mesh([(x,y-.006+front(x,z+1.32)[1],z+1.32) for x,y,z in vs],fs,m)
-    ink=[]
+    import typework
+    ink=[[(-.066+.854*a,1.474+.854*b) for a,b in ring] for grp in typework.outline('华南理工大学','name') for ring in grp]
     cuts = {x for x,z in border} | {i/6 for i in range(-20,19)}
     edges = []
     for loop in [border]+ink:
@@ -80,9 +76,9 @@ def _stone(g, stone, dark, pigment, vein):
     # https://commons.wikimedia.org/wiki/File:华南理工大学五山校区南门石碑后文字.jpg
     # Stone remains around the rectangular cut. The four inner reveals are
     # real faces, avoiding a plate that projects beyond the rock.
-    dressed=g.mat('南门 • 磨平石面','#928d84',rough=.67)
+    dressed=g.mat('南门 • 磨平石面','#aaa79f',rough=.67)
     reveal=g.mat('南门 • 石刻阴面','#70695d',rough=.92)
-    title=g.mat('南门 • 背题','#302d27',rough=.83)
+    title=g.mat('南门 • 背题','#191d20',rough=.83)
     seal=g.mat('南门 • 朱印','#8d3733',rough=.86)
     pts=[(-2.455,.352),(-2.455,1.873),(2.455,1.873),(2.455,.352)]
     outer=[]
@@ -98,36 +94,7 @@ def _stone(g, stone, dark, pigment, vein):
     for i in range(4):
         g.face([corners[i-1],corners[i],back[i],back[i-1]],reveal if i==2 else stone)
     g.face(back,dressed)
-    # Rotate through 180 degrees to read from the north. Vertical title:
-    # two short columns above the three larger calligraphic characters.
-    text=type(g)()
-    for phrase,x,z,step,size in [('南門',2.177,1.584,.131,.091),
-                                 ('廣場',2.054,1.584,.131,.091),
-                                 ('變遷記',2.112,1.256,.216,.126)]:
-        for i,c in enumerate(phrase):
-            text.text(c,(x,0,z-i*step),size,title,.004)
-    for m,(v,f) in text.buf.items():
-        g.mesh([(-x,sy+.707-y,z) for x,y,z in v],f,m)
-    # Three muted red seal impressions. No facsimile of a signature or text.
-    for x,z,w,h in [(-2.295,1.599,.057,.143),(2.243,1.13,.096,.102),(2.243,.866,.096,.102)]:
-        g.box((x,sy+.708,z),(w,.003,h),seal)
-        for k in range(8):
-            g.box((x+w*rng.uniform(-.35,.35),sy+.71,z+h*rng.uniform(-.34,.34)),
-                  (w*.083,.001,h*.22),dressed)
-    # Only low-contrast incisions for the two vertical blocks of body text.
-    cut=g.mat('南门 • 凿痕','#544e42',rough=.9)
-    for i in range(37):
-        x=-1.835+i*.102+(.05 if i>=18 else 0)
-        for j in range(7):
-            z=1.583-j*.132
-            if (i,j) in ((0,0),(0,1),(18,0),(36,6),(36,5)):continue
-            for k in range(6):
-                a=x+rng.uniform(-.038,.013)
-                u=z+rng.uniform(-.036,.036)
-                d=rng.uniform(.014,.044)
-                b=-.032 if k%3==0 else .006
-                g.face([(a,sy+.709,u),(a+d,sy+.709,u+b),
-                        (a+d,sy+.709,u+b-.011),(a,sy+.709,u-.011)],cut)
+    typework.tablet(g,sy,title,seal)
     # Deposits in hairline cracks characteristic of the right edge.
     for path in [[(2.55,2.17,.005),(2.66,2.04,.013),(2.68,1.73,.018),
                   (2.75,1.63,.012),(2.71,1.36,.013),(2.62,1.22,.009),

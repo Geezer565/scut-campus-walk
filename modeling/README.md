@@ -4,7 +4,7 @@
 
 ## 重建
 
-在仓库根目录安装对应的 Python 包。中文标注默认读取 Windows 的 NotoSansSC-VF.ttf。其他系统请把环境变量 SCUT_FONT 设为本地中文字体文件的绝对路径。可将 SCUT_BRUSH 设为 [Ma Shan Zheng](https://github.com/google/fonts/tree/main/ofl/mashanzheng) 的绝对路径，用于五山南门石刻。留空时沿用正文字体。字体文件没有打包进项目。
+除上述依赖，题字需要 mapbox-earcut 2.1.0。路牌和建筑字使用 Noto Sans SC、Noto Serif SC 两款可变字体。默认读取 Windows 字体目录下的 NotoSansSC-VF.ttf 和 NotoSerifSC-VF.ttf。其他系统可分别设置环境变量 SCUT_FONT 和 SCUT_SERIF，指向对应字体文件的绝对路径。学校手写题字和石碑背文采用项目内的轮廓数据，无需单独下载图片。
 
 ```sh
 python modeling/wushan/make.py
@@ -17,6 +17,7 @@ python tools/package.py
 
 - 五山从南门中心量起，正 Y 沿中山路。时间线为 24 段连续镜头，另有 24 个地标近景机位。发布的工程不含音轨。
 - 大学城与广州国际各有 9 个独立视角，按帧切换。场景以米为单位，局部坐标服务于漫游，没有实测定位精度。
+- 三个工程内的「题字近景」集合各有 10、7、7 个相机，可查看校名、校训、路牌和建筑标注。
 - 网页端使用按距离简化的树木、近似光影和步行范围。浏览器画面与 Blender 直接渲染会有差异。
 - 发布的是可编辑的建模源文件和三校区网页。影片剪辑、参考照片和本地工作文件不属于本项目。
 

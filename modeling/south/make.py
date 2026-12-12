@@ -26,7 +26,8 @@ def flush(n):
 def b(x,y,z,w,d,h,m,a=0):g.box((x,y,z),(w,d,h),m,(0,0,a))
 def pole(x,y,h,r=.08,m=metal,z=0):g.cyl((x,y,z),(x,y,z+h),r,m,12)
 def beam(A,B,r=.045,m=steel):g.cyl(A,B,r,m,7)
-def text(t,x,y,z,h,m=white):g.text(t,(x,y,z),h,m,.022)
+def text(t,x,y,z,h,m=white,style=None):g.text(t,(x,y,z),h,m,min(.04,.036*h),style=style)
+def emblem(x,y,z,d,mat):g.text('校徽',(x,y,z),d,mat,.023,style='badge')
 def face(q,z,m):g.face([(x,y,z) for x,y in q],m)
 def rect(x,y,w,d,a=0):
     return [(x+i*w*.5*cos(a)-j*d*.5*sin(a),y+i*w*.5*sin(a)+j*d*.5*cos(a)) for i,j in [(-1,-1),(1,-1),(1,1),(-1,1)]]
@@ -136,8 +137,9 @@ def group(x,y,w,d,n,a=0,code='',style=0,detail=False):
                     F(i+.12,.92,1.35,.042,.105,.88,metal)
                 for i in range(-4,5):F(i,1.92,3.81,.39,1.98,.06,metal)
     if code and a==0:
-        b(x-w/2+3.1,y-d/2-.7,h-4.6,6,.43,6.5,wall)
-        text(code,x-w/2+3.1,y-d/2-.94,h-4.6,1.58)
+        depth=1.38 if style==3 else .92
+        b(x-w/2+3.1,y-d/2-depth*.5,h-4.6,6,depth,6.5,wall)
+        text(code,x-w/2+3.1,y-d/2-depth-.001,h-4.6,1.68,steel if style>=2 else white,style='latin')
 def blocks(cells):
     for cell in cells:group(*cell)
 def flags(x,y,count=3):
@@ -174,7 +176,12 @@ def sign(x,y,t,label):
     for j,s in enumerate((t,label)):
         z=2.74-j*.63
         b(x,y-.14,z,2.8,.14,.59,jade);b(x,y-.215,z-.267,2.77,.03,.028,gold)
-        text(s,x,y-.223,z,.302)
+        arrow=s[-1] if s[-1] in '↑→' else ''
+        label=s[:-1].rstrip() if arrow else s
+        text(label,x-(.21 if arrow else 0),y-.2102,z+.016,.335,white,style='latin' if label.isascii() else 'bold')
+        if arrow:
+            shape=[(-.156,-.032),(.023,-.032),(.023,-.106),(.168,0),(.023,.106),(.023,.032),(-.156,.032)]
+            g.face([(x+.91+(dx if arrow=='→' else -dz),y-.212,z+.016+(dz if arrow=='→' else dx)) for dx,dz in shape],white)
 def gate(y):
     pad(0,y,89,38,.062)
     for s in [-1,1]:
@@ -188,16 +195,29 @@ def gate(y):
         for j in [-1,1]:b(x+j*8.54,y,1.72,.88,6,3.44,brick)
         bed(x,y-8,21,2.4)
         for i in range(7):tree(s*(43+i*6),y,u(9,12),'palm')
-    b(-29,y-5.7,1.79,23,1.17,3.58,pale if gz else ochre)
-    b(-29,y-5.7,3.62,23.24,1.39,.16,white)
-    for j in range(14):b(-40.22+j*1.72,y-6.29,1.8,.017,.019,3.59,dark)
-    for j in range(4):b(-29,y-6.29,.13+.88*j,23,.019,.021,dark)
+    front=y-6.285
+    if gz:
+        b(-29,y-5.7,1.31,23,1.17,2.62,mat('南门 · 赭石','80412d'))
+        b(-29,y-5.7,2.69,23.04,1.19,.14,stone)
+        rock(-29,y-5.7,23,1.17)
+        silver=mat('南门 · 银字','e0e5e4')
+        emblem(-38.88,front,1.80,1.03,silver)
+        text('华南理工大学广州国际校区',-32.27,front,1.80,.94,silver,'bold')
+        text('GUANGZHOU INTERNATIONAL CAMPUS,',-26.10+typework.width('GUANGZHOU INTERNATIONAL CAMPUS,',.308,'sans')/2,front,2.009,.308,silver,'sans')
+        text('SOUTH CHINA UNIVERSITY OF TECHNOLOGY',-26.10+typework.width('SOUTH CHINA UNIVERSITY OF TECHNOLOGY',.308,'sans')/2,front,1.59,.308,silver,'sans')
+    else:
+        # Pale name stone, with a flat inscription face and tapering shoulders.
+        outline=[(-3.85,.12),(3.82,.12),(4.16,1.10),(4.08,2.87),(3.64,3.24),
+                 (2.04,3.86),(.41,4.23),(-1.14,4.12),(-2.59,3.74),(-3.84,3.17),(-4.15,2.56),(-4.08,1.21)]
+        n=len(outline)
+        verts=[(-29+x*s,front+d,2.12+(z-2.12)*s) for d,s in [(0,1),(.55,1.08),(1.85,.82)] for x,z in outline]
+        sides=[(a+i,a+n+i,a+n+(i+1)%n,a+(i+1)%n) for a in (0,n) for i in range(n)]
+        g.mesh(verts,[tuple(range(n)),tuple(reversed(range(2*n,3*n)))]+sides,mat('南门 · 黄蜡石','cdbba4'))
+        rock(-29,y-5.37,9,1.9)
+        text('华南理工大学',-29,front,2.17,1.13,mat('南门 · 朱红题字','d2261b'))
     pad(0,y-25,98,30,.058,stone)
     for i in [-1,1]:
         for j in range(6):b(i*(8+j*2),y-22,.067,.84,6,.013,white)
-    b(-29,y-6.33,1.25,21,.08,.081,white);rock(-29,y-5.7,23,1.17)
-    text('华南理工大学',-29,y-6.35,2.61,1.39,brick if gz else gold)
-    text(title,-29,y-6.35,1.61,.48,steel if gz else white)
     sign(6.2,y+7.8,'图书馆 ↑','礼仪广场 ↑' if gz else '中心广场 ↑')
 pitches=[]
 def sports(x,y,scale=1):
@@ -256,7 +276,8 @@ def gym(x,y):
             P=pt(k);Q=pt(k+1)
             g.face([(X+a,Y,Z) for a,(_,Y,Z) in [(-3.76,P),(3.76,P),(3.76,Q),(-3.76,Q)]],metal)
             beam(P,Q,.15,white)
-    text('体 育 馆',x,y-60.23,12.9,1.38)
+    b(x,y-60.01,12.9,10,.34,2.1,steel)
+    for j,t in enumerate('体育馆'):text(t,x+2.1*(j-1),y-60.181,12.9,1.37,white,style='bold')
 def steps(y0,y1,h,w):
     n=ceil(h/.15)
     for j in range(n):
@@ -366,9 +387,7 @@ def wing():
     for j in range(-12,13):b(j*1.54,289.98,11.01,.103,.23,7.36,metal)
     for z in (7.37,9.14,11.0,12.8):b(0,289.97,z,39.21,.22,.12,metal)
     for i in range(-16,17):b(i*1.31,275.98,15.45,.028,.06,1.17,reveal)
-    b(0,289.65,8.29,10.45,.44,1.53,jade)
-    text('图 书 馆',0,289.38,8.28,.95,white)
-    b(0,289.65,7.51,10.5,.44,.074,gold)
+    # The glazed entrance is unlettered in the university's front elevation photo.
     for i in range(22):
         y=271+19*i/22
         b(0,y+.092,.154+i*3.18/22,22.84,.115,.018,pale)
@@ -379,7 +398,35 @@ def wing():
     for s in [-1,1]:
         b(s*16,280,1.59,7,20,3.18,dark);rock(s*16,280,7,20)
     b(-57,284,17.86,12,22,35.72,sandstone);rock(-57,284,12,22)
-    for j,t in enumerate('图书馆'):text(t,-57,272.94,31-j*3.65,3,gold)
+    # Custom cast 圖書館 on the west tower, traced in a square grid from the
+    # SCUT University Town photo b4875d4c-f39a-4fa6-a996-20bdcb830451.jpg.
+    cr=bpy.data.curves.new('大学城 · 圖書館','CURVE')
+    cr.dimensions='2D';cr.fill_mode='BOTH';cr.extrude=.065;cr.bevel_depth=.008;cr.bevel_resolution=1
+    def stroke(row,*paths):
+        for path in paths:
+            sp=cr.splines.new('POLY');sp.points.add(len(path)//2-1);sp.use_cyclic_u=True
+            for p,x,y in zip(sp.points,path[::2],path[1::2]):p.co=((x-50)*.028,31.13-row*3.59+(50-y)*.028,0,1)
+    def counter(x,y,X,Y):return (x,y,x,Y,X,Y,X,y)
+    stroke(0,(0,0,100,0,100,94,99,97,96,99,93,100,0,100),counter(17,10,83,90))
+    stroke(0,(22,15,78,15,78,26,77,29,74,31,59,31,59,36,78,36,78,42,59,42,59,47,
+              78,47,78,79,77,82,74,84,22,84,22,47,41,47,41,42,22,42,22,36,41,36,41,31,22,31),
+           counter(39,20,61,26),counter(36,53,64,78))
+    stroke(0,(40,59,60,59,60,70,59,72,57,73,40,73),counter(47,64,53,68))
+    stroke(1,(4,3,41,3,41,0,59,0,59,3,97,3,97,15,100,15,100,22,97,22,97,29,96,32,93,34,
+              59,34,59,39,98,39,98,46,59,46,59,51,100,51,100,58,0,58,0,51,41,51,41,46,
+              2,46,2,39,41,39,41,34,4,34,4,27,41,27,41,22,0,22,0,15,41,15,41,10,4,10),
+           counter(59,10,80,15),counter(59,22,80,27))
+    stroke(1,(1,64,99,64,99,94,98,97,95,99,92,100,1,100),counter(19,71,81,78),counter(19,85,81,93))
+    stroke(2,(5,0,40,0,42,14,46,20,46,31,42,31,42,69,41,72,38,74,17,74,17,87,26,87,26,80,
+              42,80,42,93,41,97,38,99,34,100,1,100,1,31,0,31,0,20,3,14),
+           counter(17,11,28,17),counter(14,27,31,33),counter(17,43,27,49),counter(17,58,27,64))
+    stroke(2,(49,5,66,5,66,0,83,0,83,5,100,5,100,22,83,22,83,17,66,17,66,22,49,22))
+    stroke(2,(51,27,97,27,97,53,96,56,93,58,67,58,67,67,97,67,97,94,96,97,93,99,90,100,51,100),
+           counter(67,38,81,47),counter(67,78,81,88))
+    ob=bpy.data.objects.new('西塔题字',cr);sc.collection.objects.link(ob);bpy.context.view_layer.update()
+    me=ob.to_mesh()
+    g.mesh([(-57+v.co.x,272.965-v.co.z,v.co.y) for v in me.vertices],[tuple(p.vertices) for p in me.polygons],gold)
+    ob.to_mesh_clear();bpy.data.objects.remove(ob,do_unlink=True);bpy.data.curves.remove(cr)
     for i in range(17):b(-57,272.978,1+i*2,12,.05,.04,brick)
     for i in range(9):b(-62+i*1.25,272.98,17.85,.037,.05,35.7,brick)
     for x in (-9,9):
@@ -503,10 +550,12 @@ def crown():
         bed(33*s,215,11,2.4)
     doors(0,265.68,5.64,16);steps(222,265.6,5.64,25.75)
     b(0,265.51,9.86,26,.66,.73,steel)
-    text('图书馆',0,265.13,9.88,.57,white)
-    for i in (-1,1):
-        b(i*11.53,265.49,7.34,1.17,.24,3.34,jade)
-        text('E3',i*11.53,265.28,8.46,.34,white)
+    # E3 has an unlettered canopy and a narrow blue directory beside the doors.
+    b(11.55,265.32,6.91,1.06,.2,2.54,steel)
+    b(11.55,265.21,6.97,.92,.032,2.27,mat('E3 · 导览蓝','215992'))
+    text('E3',11.55,265.193,7.71,.36,white,style='latin')
+    text('图书馆',11.55,265.193,7.31,.216,white,style='bold')
+    text('LIBRARY',11.55,265.193,7.07,.091,white,style='latin')
     for i in range(-11,12):
         b(i,265.47,6.93,.054,.023,.095,pale)
 def waterway():
@@ -771,7 +820,10 @@ def international():
         g.face([arch(j,708.44),arch(j+1,708.44),arch(j+1,708.44,9.25),arch(j,708.44,9.25)],ochre)
         beam(arch(j,708.38,9.31),arch(j+1,708.38,9.31),.15,white)
     b(0,714,29.83,36,13,.55,white)
-    text('双创中心',0,708.38,25,1.14,gold)
+    # The centre is a venue inside E5. Keep its name at visitor level.
+    b(9.26,708.36,1.85,1.42,.30,3.7,steel)
+    text('E5',9.26,708.209,3.08,.49,white,style='latin')
+    text('双创中心',9.26,708.209,2.46,.269,white,style='bold')
     pad(0,634,70,164,.052);disc(0,640,28,.061,grass);ring(0,640,28,1,.062,white)
     path([(0,515),(0,717)],8,z=.069)
     for i in range(16):tree(26*cos(i*pi/8+.16),640+26*sin(i*pi/8+.16),8,'palm')
@@ -831,7 +883,7 @@ def town():
             t=(i-5)*.162;X=79*s*cos(t);Y=193+79*sin(t)
             tree(X,Y,u(9,14))
             if i%2==0:bed(X,Y,5,3)
-        flags(s*38,238);streetlife(s*26,254,s,4);streetlife(s*44,147,s)
+        flags(s*23.5,238);streetlife(s*26,254,s,4);streetlife(s*44,147,s)
         for i in range(9):pole(s*(8+i*2),228,.7,.13,metal)
     flush('校园 · 正南门与中心广场')
     wing();flush('图书馆 · 弧廊与门庭')
@@ -843,7 +895,7 @@ def town():
         group(x,y,64,30,5,a,'',2,True)
         X=x+12;Y=y-18
         b(X,Y,5,5,3,10,ochre);rock(X,Y,5,3)
-        text('A'+str(i+1),X,Y-1.54,7.8,1.52)
+        text('A'+str(i+1),X,Y-1.501,7.8,1.58,white,style='latin')
         streetlife(X-11,Y-8,1,5)
         if i<2:
             b(x+34,y+23,7.7,28,6,4.4,glass,a)
@@ -871,7 +923,11 @@ def town():
     for i in range(2):group(374+i*82,428,63,33,6,0,'A'+str(4+i),2,True)
     group(148,182,77,53,3,0,'',1,True)
     b(149,181,13.45,84,59,.9,white)
-    b(148,154.62,9,15,.5,2.23,brick);text('学术大讲堂',148,154.33,9,1.16,gold);pad(148,137,48,35,.051)
+    # 2014 SCUT Alumni and Foundation's Publication, no. 4, back cover.
+    pad(148,137,48,35,.051)
+    b(158.28,153.15,9.05,3.84,4.9,18.1,ochre);rock(158.28,153.15,3.84,4.9)
+    b(157.45,150.65,16.67,2.16,.14,.63,glass)
+    for j,t in enumerate('學術大講堂'):text(t,157.65,150.699,14.59-j*1.065,.945,white,style='bold')
     for s in (-1,1):
         for i in range(7):
             x=148+s*(8+4.5*i)
@@ -978,8 +1034,8 @@ for x,y,z,h,kind,seed,a in trees:
     co.objects.link(ob);ob.location=(x,y,z);ob.scale=(h/10,)*3;ob.rotation_euler.z=a
     coords.setdefault(key,[]).append((x,y,z,h/10,cos(a),sin(a)))
 for key,ls in coords.items():data['pos'+key]=np.asarray(ls,'f')
-places=([['礼仪广场',0,131,0,.112],['南门',-17,-33,-.39,.043],['E3 图书馆',0,184,0,.178],['红砖拱廊',-176,167,.052,.115],['曲水步桥',0,428,0,.025],['滨水花园',-16,441,-1.24,.035],['双创中心',0,606,0,.115],['运动场',-81,850,.105,.012],['全校鸟瞰',-190,-339,0,-1.035,1200]] if gz else
- [['中心广场',0,185,0,.146],['正南门',-17,-221,-.39,.043],['棕榈大道',0,-133,0,.07],['图书馆',0,238,0,.226],['A1 教学楼',121,259,.28,.19],['人工湖',204,235,.82,.045],['学术大讲堂',142,117,.15,.147],['运动场',-209,282,.17,.023],['全校鸟瞰',107,-415,0,-1.043,1240]])
+places=([['礼仪广场',0,131,0,.112],['南门',-19,-31,-.38,.015],['E3 图书馆',0,184,0,.178],['红砖拱廊',-176,167,.052,.115],['曲水步桥',0,428,0,.025],['滨水花园',-16,441,-1.24,.035],['双创中心',0,606,0,.115],['运动场',-81,850,.105,.012],['全校鸟瞰',-190,-339,0,-1.035,1200]] if gz else
+ [['中心广场',0,185,0,.146],['正南门',-21,-214,-.38,.038],['棕榈大道',0,-133,0,.07],['图书馆',0,238,0,.226],['A1 教学楼',121,259,.28,.19],['人工湖',204,235,.82,.045],['学术大讲堂',142,117,.15,.147],['运动场',-209,282,.17,.023],['全校鸟瞰',107,-415,0,-1.043,1240]])
 co=collection('漫游机位')
 for i,(label,x,y,a,t,*height) in enumerate(places):
     cd=bpy.data.cameras.new(label);cam=bpy.data.objects.new(label,cd);co.objects.link(cam)
@@ -994,6 +1050,7 @@ for f in list(bpy.data.fonts):
     if f.users==0 and f.filepath and f.filepath!='<builtin>':bpy.data.fonts.remove(f)
 for f in list(bpy.data.fonts):
     if f.filepath and f.filepath!='<builtin>':bpy.data.fonts.remove(f,do_unlink=True)
+typework.cameras(name,bpy,collection,Vector)
 bpy.context.preferences.filepaths.file_preview_type="NONE"
 sc.frame_set(1)
 for screen in bpy.data.screens:

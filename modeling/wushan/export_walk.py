@@ -20,6 +20,14 @@ def export(src):
         print(key,len(t),flush=True)
         x=t[:,:,:3]
         size=np.ptp(x,axis=1).max(1)
+        # Keep a complete letter at one detail level, including its short strokes.
+        u,v,w=x[:,0,:].T
+        pins=[(0,-33.7,1.44,3,.32,1), (0,-32.292,1.11,2.45,.01,.71), (2.5,583.7,1.9,3.61,.03,1.6),
+              (8.8,67.71,2.4,.82,.02,.6), (5,672.9,5.1,3,.07,.5),(-221.7,280.77,22.58,1.7,.06,.56),
+              (3,270.6,1.58,27,.7,1.2),(3,286.5,3.4,10,.14,.5)]
+        for cx,cy,cz,r,d,h in pins:
+            match=(abs(v-cy)<=d)&(abs(u-cx)<=r)&(abs(w-cz)<=h)
+            size[match]=np.maximum(size[match],.30)
         tile=92 if key=='校园' else 24
         ix,iy=np.floor(x[:,:,:2].mean(1)/tile).astype(int).T
         group=np.where(size>tile*1.7,-1,ix*1000+iy+500000)

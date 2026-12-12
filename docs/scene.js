@@ -50,6 +50,11 @@ async function renderer(canvas,raw,meta){
    vec3 sun=normalize(vec3(.81,-.67,.765));
    if(max(abs(sunCoord.x-.5),abs(sunCoord.y-.5))<.498){
      float bias=(.025+light.z*.00057*(1.08-abs(dot(N,sun))))/640.;
+     // Account for the depth covered by one shadow texel on upright surfaces.
+     if(abs(N.z)<.55 && d<85.){
+       float slope=dot(abs(N.xy),vec2(1.))/max(.4,abs(dot(N,vec3(1.05882,-.87582,1.))));
+       bias=max(bias,2.06*min(slope,1.65)*light.z/float(textureSize(depthMap,0).x)/640.);
+     }
      s=texture(depthMap,vec3(sunCoord.xy,sunCoord.z-bias));
    }
    int tag=int(m.a+.5);
@@ -72,7 +77,7 @@ async function renderer(canvas,raw,meta){
    }
    if(tag==6){
      float t=noise(uv*vec2(2.8,1.7));
-     tex+=(t-.5)*.65;al=mix(al,vec3(.91,.84,.76),smoothstep(.52,.7,t)*.55);
+     tex+=(t-.5)*.32;al=mix(al,vec3(.90,.84,.76),smoothstep(.52,.80,t)*.19);
    }
    if(tag==9)al=mix(vec3(.735,.712,.62),al,smoothstep(1.55,1.59,p.z));
    if(tag==5||tag==10){
