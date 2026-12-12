@@ -35,6 +35,32 @@ def build(g):
     def P(i,u,v,h):
         return X+u*cos(i*pi/2)-v*sin(i*pi/2),Y+u*sin(i*pi/2)+v*cos(i*pi/2),h
     def trimbox(i,u,v,z,w,d,h,m):box(P(i,u,v,z),(w,d,h),m,(0,0,i*pi/2))
+    # Solid stone-faced plinth visible above the water in the 2024 west
+    # lake photograph (section 09, https://www.sohu.com/a/799604504_121124300).
+    box((X,Y,.534),(3.481,3.481,1.149),stone)
+    box((X,Y,.104),(3.523,3.523,.216),wet[0])
+    box((X,Y,1.037),(3.638,3.638,.161),seam)
+    for u in (-5.61,-8.31):
+        h=1.353+.165*(u+2.80)
+        for s in (-1,1):
+            box((X+u,Y+.818*s,h/2-.011),(.259,.265,h+.024),stone)
+            box((X+u,Y+.818*s,.087),(.265,.27,.206),wet[1])
+    lattice=mat('透花格栅','#365644')
+    for i in range(4):
+        # Paired pierced screens and stepped white lintel.
+        for k in (-1,1):
+            trimbox(i,1.975,k*.348,4.287,.103,.662,.057,cap)
+            trimbox(i,1.974,k*.758,4.242,.11,.219,.075,cap)
+            trimbox(i,1.966,k*.917,4.183,.108,.166,.073,cap)
+            trimbox(i,1.948,k*1.33,4.119,.124,.734,.081,cap)
+            for q in (-1,1):
+                trimbox(i,1.949,k*.354+q*.315,4.418,.069,.047,.222,lattice)
+            for j in range(4):
+                v=k*.354+(j-1.5)*.151
+                for a in (-1,1):
+                    for t in (-1,1):
+                        tube(P(i,1.948,v+t*.079,4.414),P(i,1.948,v,4.414+a*.106),.018,lattice,5)
+        trimbox(i,1.755,0,.137,.021,3.12,.147,wet[i%3])
     for i in range(4):
         # Drip moulding, individual rounded ceramic ends, returning hip ridge.
         def roof(u,v,d=0):

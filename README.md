@@ -2,7 +2,7 @@
 
 [从五山出发](https://geezer565.github.io/scut-campus-walk/#wushan)　·　[去大学城](https://geezer565.github.io/scut-campus-walk/#town)　·　[去广州国际](https://geezer565.github.io/scut-campus-walk/#gzic)　·　[下载离线版和 Blender 工程](https://github.com/Geezer565/scut-campus-walk/releases/latest)
 
-沿中山路走进五山，坐在大学城人工湖边看水，再去广州国际校区走一段红砖拱廊。三个校区可以互相传送，共有 30 个可选视角。个人制作的华南理工大学室外漫游，非学校官方项目。
+沿中山路走进五山，在大学城人工湖边看水，再去广州国际校区走一段红砖拱廊。三个校区可以互相传送，共有 34 个可选视角。个人制作的华南理工大学室外漫游，非学校官方项目。
 
 [![从五山校区南门进入华园](gallery/gate.jpg)](https://geezer565.github.io/scut-campus-walk/#wushan)
 
@@ -21,7 +21,7 @@
 
 | 校区 | 推荐路线 | 可编辑模型 |
 | --- | --- | --- |
-| 五山 | 南门 → 林荫道 → 一号楼 → 日晷台。湖中亭可沿引桥走入 | [wushan.blend](https://github.com/Geezer565/scut-campus-walk/releases/latest/download/wushan.blend) |
+| 五山 | 南门 → 林荫道 → 一号楼 → 百步梯 → 日晷台 → 十二号楼。西湖边可走上金银岛石拱桥 | [wushan.blend](https://github.com/Geezer565/scut-campus-walk/releases/latest/download/wushan.blend) |
 | 大学城 | 正南门 → 中心广场 → 图书馆。A1 教学楼附近的步桥通往人工湖木台 | [town.blend](https://github.com/Geezer565/scut-campus-walk/releases/latest/download/town.blend) |
 | 广州国际 | 礼仪广场 → E3 图书馆 → 曲水步桥 → 双创中心 | [gzic.blend](https://github.com/Geezer565/scut-campus-walk/releases/latest/download/gzic.blend) |
 

@@ -167,7 +167,7 @@ async function renderer(canvas,raw,meta){
      gl.bindFramebuffer(gl.FRAMEBUFFER,shadow?fbo:null);gl.viewport(0,0,shadow?size:W,shadow?size:H);
      gl.clear(shadow?gl.DEPTH_BUFFER_BIT:gl.DEPTH_BUFFER_BIT|gl.COLOR_BUFFER_BIT);gl.useProgram(prog);
      gl.uniform1i(loc(prog,'shadow'),+shadow);
-     for(let [k,v] of Object.entries({eye,side,up,dir,light,camera:[f,fy,Math.max(.09,Math.min(eye[2]*.085,dist*.12))]}))gl.uniform3fv(loc(prog,k),v);
+     for(let [k,v] of Object.entries({eye,side,up,dir,light,camera:[f,fy,Math.max(.09,Math.min((air?eye[2]:1.84)*.085,dist*.12))]}))gl.uniform3fv(loc(prog,k),v);
      gl.disableVertexAttribArray(2);gl.disableVertexAttribArray(3);
      gl.vertexAttrib4f(2,0,0,0,1);gl.vertexAttrib2f(3,1,0);
      for(const a of meta.world){

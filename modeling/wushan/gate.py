@@ -54,13 +54,13 @@ def _stone(g, stone, dark, pigment, vein):
     # the same cut positions as the incised face, including its tiny bevel.
     rng=Random(347)
     prev = [front(x,z) for x,z in border]
-    for scale,y,drop in ((1.017,-.41,1.02),(.97,.33,.98),(.86,.69,.84),(.54,.88,.64),(.22,1.01,.34)):
+    for scale,y,drop in ((1.017,-.41,1.02),(.97,.33,.98),(.89,.64,.91),(.83,.77,.84)):
         ring = []
         for x,z in border:
             dx=rng.uniform(-.05,.05)
             if x>2.38 and .28<z<2.21:
                 dx+=max(0,3.4-x)*.77
-            ring.append((x*scale+dx, sy+y+rng.uniform(-.08,.08),
+            ring.append((x*scale+dx, sy+y+(rng.uniform(-.055,.055) if scale>.83 else 0),
                          max(.065, (z-.75)*drop+.76+rng.uniform(-.04,.04))))
         for i in range(len(prev)):
             if scale>1:
@@ -76,8 +76,58 @@ def _stone(g, stone, dark, pigment, vein):
                 g.face([prev[i-1],prev[i],ring[i]],stone)
             g.face([prev[i-1],ring[i],ring[i-1]],stone)
         prev=ring
+    # Reverse, 2025-01-30 photograph by Liuxingy, Wikimedia Commons:
+    # https://commons.wikimedia.org/wiki/File:华南理工大学五山校区南门石碑后文字.jpg
+    # Stone remains around the rectangular cut. The four inner reveals are
+    # real faces, avoiding a plate that projects beyond the rock.
+    dressed=g.mat('南门 • 磨平石面','#928d84',rough=.67)
+    reveal=g.mat('南门 • 石刻阴面','#70695d',rough=.92)
+    title=g.mat('南门 • 背题','#302d27',rough=.83)
+    seal=g.mat('南门 • 朱印','#8d3733',rough=.86)
+    pts=[(-2.455,.352),(-2.455,1.873),(2.455,1.873),(2.455,.352)]
+    outer=[]
+    for k,(lo,hi) in enumerate(((0,6),(6,18),(18,23),(23,27))):
+        x,z=pts[k];a,b=pts[(k+1)%4]
+        for i in range(lo,hi):
+            t=(i-lo)/(hi-lo)
+            outer.append((x+(a-x)*t,sy+.77,z+(b-z)*t))
     for i in range(len(prev)):
-        g.face([prev[i-1],prev[i],(0,sy+1.1,1.2)],stone)
+        g.face([prev[i-1],prev[i],outer[i],outer[i-1]],stone)
+    corners=[(x,sy+.77,z) for x,z in pts]
+    back=[(x*.987,sy+.706,1.11+.945*(z-1.11)) for x,z in pts]
+    for i in range(4):
+        g.face([corners[i-1],corners[i],back[i],back[i-1]],reveal if i==2 else stone)
+    g.face(back,dressed)
+    # Rotate through 180 degrees to read from the north. Vertical title:
+    # two short columns above the three larger calligraphic characters.
+    text=type(g)()
+    for phrase,x,z,step,size in [('南門',2.177,1.584,.131,.091),
+                                 ('廣場',2.054,1.584,.131,.091),
+                                 ('變遷記',2.112,1.256,.216,.126)]:
+        for i,c in enumerate(phrase):
+            text.text(c,(x,0,z-i*step),size,title,.004)
+    for m,(v,f) in text.buf.items():
+        g.mesh([(-x,sy+.707-y,z) for x,y,z in v],f,m)
+    # Three muted red seal impressions. No facsimile of a signature or text.
+    for x,z,w,h in [(-2.295,1.599,.057,.143),(2.243,1.13,.096,.102),(2.243,.866,.096,.102)]:
+        g.box((x,sy+.708,z),(w,.003,h),seal)
+        for k in range(8):
+            g.box((x+w*rng.uniform(-.35,.35),sy+.71,z+h*rng.uniform(-.34,.34)),
+                  (w*.083,.001,h*.22),dressed)
+    # Only low-contrast incisions for the two vertical blocks of body text.
+    cut=g.mat('南门 • 凿痕','#544e42',rough=.9)
+    for i in range(37):
+        x=-1.835+i*.102+(.05 if i>=18 else 0)
+        for j in range(7):
+            z=1.583-j*.132
+            if (i,j) in ((0,0),(0,1),(18,0),(36,6),(36,5)):continue
+            for k in range(6):
+                a=x+rng.uniform(-.038,.013)
+                u=z+rng.uniform(-.036,.036)
+                d=rng.uniform(.014,.044)
+                b=-.032 if k%3==0 else .006
+                g.face([(a,sy+.709,u),(a+d,sy+.709,u+b),
+                        (a+d,sy+.709,u+b-.011),(a,sy+.709,u-.011)],cut)
     # Deposits in hairline cracks characteristic of the right edge.
     for path in [[(2.55,2.17,.005),(2.66,2.04,.013),(2.68,1.73,.018),
                   (2.75,1.63,.012),(2.71,1.36,.013),(2.62,1.22,.009),
@@ -309,27 +359,13 @@ def _garden(g):
     for i in range(15):
         for j in range(6):
             g.box((-.8*7+i*.8,sy+.333+(j-2.5)*.55,.052),(.793,.543,.018),rng.choice(stone))
-    # Broad central bed, sightline kept clear along the gate axis.
-    g.box((0,sy-11.65,.043),(11.72,20.68,.090),lawn)
-    for s in [-1,1]:
-        for i in range(22):
-            g.box((s*5.924,sy-1.315-(i+.5)*.94,.068),(.156,.933,.14),kerb)
-        for i in range(13):
-            for j in range(3):
-                x=s*(4.38+.51*j+rng.uniform(-.12,.12))
-                y=sy-1.93-1.52*i-rng.uniform(-.17,.17)
-                rx,ry,h=rng.uniform(.34,.49),rng.uniform(.44,.61),rng.uniform(.19,.33)
-                g.ball((x,y,.294),(rx*.91,ry*.91,h*.91),foliage[rng.choice([0,1])],n=11)
-                # Distribute short shoots over the crown and down its skirt.
-                for k in range(131):
-                    a=k*2.39996+rng.uniform(-.15,.15)
-                    u=rng.uniform(-.61,1.)
-                    d=(1-u*u)**.5*rng.uniform(.91,1.05)
-                    spray(x+rx*d*cos(a),y+ry*d*sin(a),.294+h*u,3,rng.uniform(.063,.116))
-        for i in range(570):
-            spray(s*rng.uniform(4.10,5.82),sy-rng.uniform(1.38,21.82),.088,4,.162,3 if i%3==0 else -1)
-    for i in range(12):
-        g.box((i-5.5,sy-22.06,.07),(.985,.155,.14),kerb)
+    # Only a low bank of flowers borders the stone. The lawn and the
+    # paved space for graduation pictures continue in entry_v2.
+    g.box((0,sy-1.86,.072),(8.08,1.1,.09),lawn)
+    for s in (-1,1):
+        g.box((s*4.053,sy-1.86,.096),(.086,1.25,.158),kerb)
+    for i in range(10):
+        g.box(((i-4.5)*.81,sy-2.445,.096),(.805,.083,.158),kerb)
     # Bright narrow row under the lettering, then lower turf with yellow daisies.
     for j in range(44):
         x=(j-21.5)*.176
@@ -341,19 +377,10 @@ def _garden(g):
             y=sy-rng.uniform(1.33,1.99)
             d=abs(sy-1.57-y)
             spray(x+rng.uniform(-.091,.091),y,.44-.46*d+rng.uniform(-.05,.02),5,.129,0 if i%3 else -1)
-    for i in range(3250):
-        x=rng.uniform(-4.07,4.07)
-        y=sy-rng.uniform(2.04,21.95)
-        accent = 0 if (x/3.25)**2+((sy-y-11)/6.1)**2<1 else 3
-        spray(x,y,.088,3,rng.uniform(.072,.159),accent if i%2 else -1)
-    # Fill bare lawn between the blooms with lower clusters of lanceolate leaves.
-    for i in range(2500):
-        x=rng.uniform(-4.06,4.06);y=sy-rng.uniform(2.02,18.6)
-        spray(x,y,.088,4,rng.uniform(.061,.131))
-    for i in range(245):
-        x=rng.uniform(-3.83,3.83);y=sy-rng.uniform(2.15,17.6)
-        accent=0 if (x/3.25)**2+((sy-y-11)/6.1)**2<1 else 3
-        spray(x,y,.088,4,rng.uniform(.102,.19),accent)
+    for i in range(325):
+        x=rng.uniform(-3.92,3.92)
+        y=sy-rng.uniform(1.96,2.34)
+        spray(x,y,.118,5,rng.uniform(.085,.169),3 if i%2 else -1)
 
 
 def build(g):

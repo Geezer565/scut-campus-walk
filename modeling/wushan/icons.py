@@ -27,6 +27,7 @@ def build(g):
     lawn = m('grass · 日晷台地被','#83954b')
     hedge = [m('叶片 · 金边'+str(i),c) for i,c in enumerate(('#99a838','#718c2f','#a9b84a'))]
     copper = [m('叶片 · 红花檵木'+str(i),c) for i,c in enumerate(('#743935','#673635','#8a4841'))]
+    g.lift=16.7
     x,y=-221.1,243.39
     def p(a,r,z,t=0):
         return (x+r*cos(a)-t*sin(a),y+r*sin(a)+t*cos(a),z)
@@ -144,6 +145,7 @@ def build(g):
     face(A,bronze);face(B[::-1],bronze)
     for j in range(3):face([A[j],B[j],B[j-1],A[j-1]],black)
     cyl(p(north,0,z+.048),p(north,.658,z+.048+.658*tan(phi)),.012,gold,7)
+    g.lift=0.
     # Retain the existing shallow steps below Liwu. Their tread ends and
     # three pairs of trimmed plants are read from the school aerial view.
     silver=m('励吾楼前石条','#ccc5b9')

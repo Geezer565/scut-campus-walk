@@ -80,13 +80,22 @@ def export(src):
     n=sum(a[1] for a in meta['world'])
     v=np.frombuffer(data,'<f4',count=n*4).reshape(-1,3,4)[:,:,:3]
     tag=np.frombuffer(data,'u1',count=n*16).reshape(-1,3,16)[:,0,15]
-    z=v[:,:,2]
-    wall=(z.min(1)<1.71)&(z.max(1)>.88)&(tag!=2)&(tag!=11)
+    # Slice walls relative to the hillside, leaving the rendered positions intact.
+    import hill
+    v=v.copy()
+    x,y,z=v.transpose(2,0,1)
+    select=(x>-385)&(x<-116)&(y>139)&(y<386)
+    heights=np.array([[hill.height(i/2,j/2) for i in range(-770,-231)] for j in range(278,773)])
+    z[select]-=heights[np.rint(y[select]*2).astype(int)-278,np.rint(x[select]*2).astype(int)+770]
+    wall=(z.min(1)<1.71)&(z.max(1)>.88)&(tag!=2)&(tag!=11)&(tag!=3)
     # Horizontal slices through solid geometry at pedestrian height.
     grid=Image.new('L',(3200,5000))
     pen=ImageDraw.Draw(grid)
     def xy(x,y):return (round((x+1100)*2),round((y+250)*2))
     for tri in v[tag==1,:,:2]:pen.polygon([xy(*p) for p in tri],fill=255)
+    # The lake extends beneath Jin-yin island. Restore the usable land first.
+    for island,poly in json.loads(Path('layout.json').read_text('utf8'))['islands']:
+        if island==360055908:pen.polygon([xy(*p) for p in poly],fill=0)
     vs=v[wall];a=vs;b=np.roll(vs,1,axis=1)
     for h in [1.05,1.62]:
         hit=(a[:,:,2]<h)!=(b[:,:,2]<h)
@@ -109,6 +118,12 @@ def export(src):
     for d in (0,math.pi/2,math.pi,3*math.pi/2):
         pen.line([xy(-221.1+r*math.cos(d),243.39+r*math.sin(d)) for r in [1.5,10.5]],fill=0,width=3)
     pen.ellipse([xy(-222.2,242.29),xy(-220,244.49)],fill=255)
+    # Two continuous stair lanes separated by a central handrail.
+    for side in (-1.16,1.16):
+        pen.line([xy(*hill.point(t,side)[:2]) for t in (-6,43,82)],fill=0,width=3)
+    for side in (-2.31,0,2.31):
+        pen.line([xy(*hill.point(t,side)[:2]) for t in (0,38.3)],fill=255,width=1)
+    pen.line([xy(-416.14+u,483.66-.076*u-.0062*max(-u-4.3,0)**2) for u in range(-12,12)],fill=0,width=3)
     grid=grid.convert('1' ,dither=Image.Dither.NONE)
     meta['obstacles']=len(data)
     # One compressed payload, with a bit mask for walkable ground.

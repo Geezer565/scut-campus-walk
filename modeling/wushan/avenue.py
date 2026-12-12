@@ -147,7 +147,7 @@ def build(g):
         g.text(eng,(x-.133,y-.186,z-.115),.073,mark,.007)
         def pt(h,w):return (x+.496+h*dx-w*dy,y-.191,z+h*dy+w*dx)
         g.face([pt(a,w) for a,w in ((-.12,-.024),(.014,-.024),(.014,-.084),(.132,0),(.014,.084),(.014,.024),(-.12,.024))],mark)
-    b((0,-30,-.056),(60,60.2,.113),tile)
+    b((0,-15.45,-.056),(60,31.1,.113),tile)
     b((0,79.5,-.046),(16,159,.1),asphalt)
     b((0,229,-.046),(223,120,.097),tile)
     for i in range(7,159,6):b((0,i,.006),(.115,2.5,.003),gold)
@@ -157,9 +157,13 @@ def build(g):
         for i in range(4):
             x=s*(14.4+i*4.1)
             for y in range(-55,-5,9):
-                g.tree(x+u(-1,1),y+u(-1,1),.05,u(9.6,14.4),'flower' if i==0 and y%2 else 'palm' if i==1 else 'tree')
-                for j in range(6):g.tree(x+u(-1,1),y+j*1.5,0,u(.8,1.45),'bush')
-        b((s*21,-31,.047),(17.5,57,.09),grass)
+                # Keep all later avenue placements on the same random sequence.
+                tx,ty,h=x+u(-1,1),y+u(-1,1),u(9.6,14.4)
+                if y>-31:g.tree(tx,ty,.05,h,'flower' if i==0 and y%2 else 'palm' if i==1 else 'tree')
+                for j in range(6):
+                    tx,h=x+u(-1,1),u(.8,1.45)
+                    if y>-31:g.tree(tx,y+j*1.5,0,h,'bush')
+        b((s*21,-16.75,.047),(17.5,28.5,.09),grass)
         b((s*7.63,79.5,.007),(.11,159,.004),mark)
         b((s*12.6,79.5,.03),(9.2,159,.162),tile)
         b((s*9.78,80,.118),(3.45,156,.018),grass)
@@ -173,7 +177,7 @@ def build(g):
             if j in (2,6,11,15):
                 for i in range(r.randint(3,6)):bike(s*12.53,y+i*.83,u(-.52,.67)+(pi if s==1 else 0),r.choice(colors))
             for i in range(6):g.tree(s*9.47,y+1.24*i,.11,u(.68,1.22),'bush')
-        for i in range(6):b((s*(9+i*3),-30,.002),(.126,60,.002),joint)
+        for i in range(6):b((s*(9+i*3),-15.5,.002),(.126,31,.002),joint)
         for x,w,y,d in [(s*14,23,199,56),(s*54,31,199,55),(s*91,37,223,104),(s*14,19.8,248,18.7)]:
             b((x,y,.083),(w,d,.166),cur);b((x,y,.148),(w-.35,d-.35,.12),grass)
             if y==248:
@@ -237,7 +241,7 @@ def build(g):
                     for k,u0,z in ((-1,0,.005),(0,.29,.019),(1,0,.001),(0,-.3,.004))],rnd.choice(leaves))
     for i in range(8800):
         x=u(-15,15);y=u(-55,152)
-        if y>0 and abs(x)<5 and r.random()<.81:continue
+        if y<-31 or (y>0 and abs(x)<5 and r.random()<.81):continue
         z=.013 if abs(x)<8 or y<0 else .136
         t=u(0,6.28);l=u(.044,.117)
         g.face([(x+cos(t)*l*a-sin(t)*l*k,y+sin(t)*l*a+cos(t)*l*k,z+h) for a,k,h in [(-1,0,0),(0,.35,.006),(1,0,.012),(0,-.35,0)]],r.choice(leaves))

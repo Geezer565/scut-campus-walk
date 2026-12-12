@@ -3,7 +3,7 @@ from pathlib import Path
 import os,random,time,sys
 import bpy,numpy as np
 from mathutils import Vector,Euler
-import gate,avenue,layout,mainhall,forest,camera
+import gate,avenue,layout,mainhall,forest,camera,hill,hall12,entry_v2
 os.chdir(Path(__file__).resolve().parent)
 Path("../../build").mkdir(exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -48,6 +48,26 @@ def material(name,color,rough=.75,metal=0,emission=0):
         ramp.color_ramp.elements[0].color=tuple(a*.42 for a in mat.diffuse_color[:3])+(1,)
         ramp.color_ramp.elements[1].color=tuple(a*1.41 for a in mat.diffuse_color[:3])+(1,)
         link(noise.outputs[0],ramp.inputs[0]);link(ramp.outputs[0],p.inputs['Base Color'])
+        if tag==10:
+            # Use the local horizontal direction of each wall and world elevation.
+            tangent=n.new('ShaderNodeVectorMath');tangent.operation='CROSS_PRODUCT';tangent.location=(-1480,570)
+            link(co.outputs['True Normal'],tangent.inputs[0]);tangent.inputs[1].default_value=(0,0,1)
+            along=n.new('ShaderNodeVectorMath');along.operation='DOT_PRODUCT';along.location=(-1280,620)
+            link(tangent.outputs[0],along.inputs[0]);link(co.outputs['Position'],along.inputs[1])
+            xyz=n.new('ShaderNodeSeparateXYZ');xyz.location=(-1280,420);link(co.outputs['Position'],xyz.inputs[0])
+            uv=n.new('ShaderNodeCombineXYZ');uv.location=(-1080,620)
+            link(along.outputs['Value'],uv.inputs[0]);link(xyz.outputs[2],uv.inputs[1])
+            brick=n.new('ShaderNodeTexBrick');brick.location=(-880,710);brick.offset=.5;brick.offset_frequency=2
+            link(uv.outputs[0],brick.inputs[0])
+            for key,value in [('Scale',1.),('Brick Width',.24),('Row Height',.073),('Mortar Size',.004),('Mortar Smooth',.63)]:
+                brick.inputs[key].default_value=value
+            link(ramp.outputs[0],brick.inputs['Color1'])
+            brick.inputs['Color2'].default_value=tuple(a*.82 for a in mat.diffuse_color[:3])+(1,)
+            brick.inputs['Mortar'].default_value=(.273,.214,.175,1)
+            link(brick.outputs[0],p.inputs['Base Color'])
+            joint=n.new('ShaderNodeBump');joint.invert=True;joint.inputs['Strength'].default_value=.4
+            joint.location=(-62,-432);joint.inputs['Distance'].default_value=.003
+            link(brick.outputs[1],joint.inputs['Height']);link(bump.outputs[0],joint.inputs['Normal']);link(joint.outputs[0],p.inputs['Normal'])
         if tag==1:
             p.inputs['IOR'].default_value=1.333
             p.inputs['Transmission Weight'].default_value=.21
@@ -59,8 +79,10 @@ def collection(name):
     co=bpy.data.collections.new(name);sc.collection.children.link(co);return co
 class G:
     mat=staticmethod(material)
-    def __init__(self):self.buf={}
+    def __init__(self):self.buf={};self.lift=0.;self.follow=False
     def mesh(self,verts,faces,mat):
+        if self.follow:verts=[(x,y,z+hill.height(x,y)) for x,y,z in verts]
+        elif self.lift:verts=[(x,y,z+self.lift) for x,y,z in verts]
         vv,ff=self.buf.setdefault(mat,([],[]));k=len(vv)
         vv.extend(verts);ff.extend(tuple(k+i for i in f) for f in faces)
     def face(self,v,m):self.mesh(v,[range(len(v))],m)
@@ -140,9 +162,10 @@ for mod,name,pos in [(gate,'南门',(0,0,0)),(mainhall,'一号楼',(3,289,0)),(l
 import redroof,landmarks,lake_details,livery,icons
 livery.install(G,bpy,data,collection)
 trees[:]=[q for q in trees if (q[0]+221.1)**2+(q[1]-243.39)**2 >= 9.5**2]
-for extra,label in [(redroof,'红楼庭院'),(lake_details,'水岸与湖心亭'),(landmarks,'钟楼与门廊'),(icons,'日晷与励吾楼前庭')]:
-    g=G();extra.build(g);g.flush(label);del g
-data['校园']=np.concatenate([data['校园']]+[data.pop(k) for k in ['红楼庭院','水岸与湖心亭','钟楼与门廊','日晷与励吾楼前庭']])
+trees[:]=[q for q in trees if hill.clear(q[0],q[1]) and not (abs(q[0])<26 and -123<q[1]<-58)]
+for extra,label in [(hill,'百步梯与山坡'),(hall12,'十二号楼'),(entry_v2,'南门广场与华园印记'),(redroof,'红楼庭院'),(lake_details,'水岸与湖心亭'),(landmarks,'钟楼与门廊'),(icons,'日晷与励吾楼前庭')]:
+    g=G();extra.build(g);g.flush(label,(0,0,hill.H) if extra==hall12 else (0,0,0));del g
+data['校园']=np.concatenate([data['校园']]+[data.pop(k) for k in ['百步梯与山坡','十二号楼','南门广场与华园印记','红楼庭院','水岸与湖心亭','钟楼与门廊','日晷与励吾楼前庭']])
 variants={};coords={}
 for kind,seed in sorted(set((t[4],t[5]) for t in trees)):
     for lod in range(3):
@@ -150,7 +173,8 @@ for kind,seed in sorted(set((t[4],t[5]) for t in trees)):
         variants[name]=g.flush(name,isTree=True);del g
 co=collection('岭南草木')
 for x,y,z,h,kind,seed,a in trees:
-    near=abs(x)<54 and -62<y<292 or hypot(x+410,y-511)<48 or hypot(x-5,y-688)<28
+    z+=hill.height(x,y)
+    near=-265<x<-110 and 225<y<285 or abs(x)<54 and -125<y<292 or hypot(x+410,y-511)<48 or hypot(x-5,y-688)<28
     mid=abs(x)<130 and -110<y<320 or hypot(x+410,y-511)<165 or hypot(x,y-525)<195
     key=kind+str(seed);lod=0 if near else 1 if mid else 2
     me=variants[key+str(lod)];ob=bpy.data.objects.new(key,me);co.objects.link(ob)
@@ -166,12 +190,19 @@ obj=bpy.data.objects.new('斜阳',sun);sc.collection.objects.link(obj);obj.rotat
 co=collection('摄影机')
 for j,(name,*_) in enumerate(camera.shots):
     cd=bpy.data.cameras.new(name);cam=bpy.data.objects.new(name,cd);co.objects.link(cam)
-    cd.clip_end=6000;cd.clip_start=max(.15,.063*min(camera.shots[j][2][2],camera.shots[j][3][2]));cam.rotation_mode='QUATERNION'
+    cd.clip_end=6000;cd.clip_start=.15 if j in (10,11) else max(.15,.063*min(camera.shots[j][2][2],camera.shots[j][3][2]));cam.rotation_mode='QUATERNION'
     fr=camera.start(j);sc.timeline_markers.new(name,frame=fr).camera=cam
     if j==0:sc.camera=cam
     for f in range(camera.frames(j)):
         p,t,l=camera.shot(j,f/(camera.frames(j)-1));cam.location=p;cam.rotation_quaternion=Vector(t-p).to_track_quat('-Z','Y');cd.lens=float(l)
         cam.keyframe_insert('location',frame=fr+f);cam.keyframe_insert('rotation_quaternion',frame=fr+f);cd.keyframe_insert('lens',frame=fr+f)
+from angles import angles, selected
+details=collection('地标近景')
+for k in selected:
+    title,_,v=angles[k]
+    cd=bpy.data.cameras.new(title);cam=bpy.data.objects.new(title,cd);details.objects.link(cam)
+    cam.location=v[:3];cam.rotation_euler=(Vector(v[3:6])-Vector(v[:3])).to_track_quat('-Z','Y').to_euler()
+    cd.clip_end=6500;cd.lens=v[6]
 bpy.data.texts.new('About').write('Unofficial SCUT campus walk | Geezer565 · CC BY 4.0 for original art. Map data © OpenStreetMap contributors https://www.openstreetmap.org/copyright · ODbL 1.0')
 for fnt in list(bpy.data.fonts):
     if fnt.filepath and fnt.filepath!='<builtin>':bpy.data.fonts.remove(fnt,do_unlink=True)

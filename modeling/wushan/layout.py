@@ -1,7 +1,7 @@
 """Wushan campus. Layout coordinates © OpenStreetMap contributors, ODbL 1.0."""
 from math import sin,cos,pi,hypot,atan2,ceil,floor
 from pathlib import Path
-import json
+import json,hill
 from random import Random
 
 def build(g):
@@ -58,6 +58,11 @@ def build(g):
         flat(poly,z1,cap)
     def line(A,B,w,h,z,m):
         x,y=A;u,v=B
+        if g.follow and min(x,u)<-112 and max(x,u)>-393 and min(y,v)<392 and max(y,v)>139 and hypot(u-x,v-y)>1.45:
+            n=ceil(hypot(u-x,v-y)/1.3)
+            for t in range(n):
+                line((x+(u-x)*t/n,y+(v-y)*t/n),(x+(u-x)*(t+1)/n,y+(v-y)*(t+1)/n),w,h,z,m)
+            return
         b(((x+u)/2,(y+v)/2,z),(hypot(u-x,v-y)+.014,w,h),m,rot=(0,0,atan2(v-y,u-x)))
     def segments(poly):
         return zip(poly,poly[1:]+poly[:1])
@@ -130,20 +135,11 @@ def build(g):
     flat([(-4000,-3300),(4000,-3300),(4000,4300),(-4000,4300)],-.05,grass)
     for bounds in [((-34,-65),(34,7)),((-19,0),(19,165)),((-115,163),(116,280)),((-73,270),(78,310)),((-39,552),(44,707)),((-429,500),(-398,522)),((-424,477),(-402,486)),((-37,-127),(37,-53))]:
         reserve(list(bounds))
+    g.follow=True
     for i,p in data['paths']:
         flat(p,-.029,path)
         reserve(p,0,True)
     # Approach to south gate and rings of campus boulevards.
-    b((0,-80,-.077),(62,40,.11),path)
-    g.cyl((0,-96,-.12),(0,-96,-.027),31,path,48)
-    for side in (-1,1):
-        b((side*17,-85,.04),(17,49,.20),granite)
-        b((side*17,-85,.12),(16.5,48.5,.10),grass)
-        for y in range(-105,-59,11):
-            tree(side*17,y,rng.uniform(11,16),'palm',.16)
-            tree(side*20,y+1,1.3,'bush',.16)
-        for x in range(4,29,5):
-            line((side*x,-61),(side*x,-113),.085,.015,-.013,slate)
     for i,k,p in data['roads']:
         w=dict(secondary=7.2,steps=3.6,path=2,footway=2.3,service=4,unclassified=9.8,pedestrian=3.2,living_street=4.4).get(k,6.8)
         if i==360052993:w=8.2
@@ -153,14 +149,12 @@ def build(g):
             length=hypot(A[0]-B[0],A[1]-B[1])
             if length<.08: continue
             reserve_line(A,B,w/2+1.1)
+            if i==360052993:continue
             z=-.024+((i+j)%9)*.0011 if w<6 else -.009+((i+j)%7)*.001
             line(A,B,w+.01,.05,z-.025,m)
             if w>5:line(A,B,w+2.9,.018,-.0415,path)
             if j:g.cyl((*A,-.053),(*A,z-.001),w/2,m,10)
-            if i==360052993:
-                for z0 in range(1,100):
-                    x=A[0]+z0*.84
-                    b((x,A[1]-z0*.066,.002),(.72,8.1,.07),granite,rot=(0,0,-.078))
+    g.follow=False
     # Lake outlines, granite revetments, islands and promenades.
     for i,p in data['lakes']:
         flat(p,.015,water)
@@ -287,13 +281,9 @@ def build(g):
         b(P(-8.78,0,.208),(.72,2.09,.43),granite)
         b(P(-9.47,0,.091),(.77,2.22,.27),granite)
     pavilion(-410,511.35)
-    line((-425,484.2),(-408,483.2),2.46,.33,.72,granite)
-    for s in (-1,1):
-        for j in range(9):
-            x=-425+j*2.125;y=484.2+s*1.1-j*.125
-            b((x,y,1.25),(.16,.16,1.0),lime)
-            if not j%2:b((x,y,.34),(.21,.21,.74),curb)
-        for z in (1.23,1.74):line((-425,484.2+s*1.1),(-408,483.2+s*1.1),.105,.13,z,lime)
+    # The single arch to the island is separate from the sloping pavilion ramp.
+    from waterfront_v2 import west_bridge
+    west_bridge(g)
     for j in range(15):
         y=447+j*9.0;x=-426-(max(0,487-y)*.94)
         if y>539:x-=max(0,(y-539)*.4)
@@ -415,34 +405,21 @@ def build(g):
         if floors:facade(poly,z,h,floors,detail,narrow)
         b((x,y,z+h+.03),(w+.6,d+.6,.2),roof)
     def lee_woo():
-        # Height including the cap is about 48 m. Lateral podium and elevated portal.
-        blockhouse(5,699,-.05,64,41,10,sand,2,True,True)
-        blockhouse(5,702,9.94,40,28,29.2,red,8,False,True)
-        for s in [-1,1]:
-            blockhouse(5+23*s,703,9.94,9.8,25,27.6,sand,8,True,True)
-            hip(5+s*23,703,37.76,12,27,1.42)
-            blockhouse(5+15*s,690,9.94,6.9,9.3,30.1,red2,8,True)
-            for j in range(3):
-                b((5+(12+j*3)*s,684.8,25.74),(.56,1.5,31.6),sand)
-            hip(5+15*s,690,40.15,10.5,13,1.5)
-            blockhouse(5+21*s,682,0,17.3,9,9.5,red,2,True)
-            hip(5+21*s,682,9.75,21,12,1.3)
-        for i in range(8):
-            b((5+(i-3.5)*3.15,687.52,25.2),(.6,.8,30.4),sand)
-        for i in range(9):b((5,687.36,10.5+i*3.57),(22.2,.9,.45),sand)
-        blockhouse(5,701,39.4,31,24,4.82,red,1,False,True)
-        b((5,688.61,42.09),(17,.96,3.98),dark)
-        for i in range(7):
-            b((5+(i-3)*2.87,687.65,42.18),(.69,1,4.2),stone)
-        hip(5,701,44.36,39,27,3.4,detail=True)
-        b((5,677.86,7.58),(24.32,9.25,.58),granite)
-        b((5,678.41,4.24),(20.88,.4,6.48),glass[3])
-        for i in range(7):
-            b((5+3.5*(i-3),675.1,4.25),(.75,.8,6.51),red)
+        # The brickwork and high galleries are in landmarks.build().
+        blockhouse(5,699.8,-.05,64,42.4,10,sand,2,True,True)
+        for s in (-1,1):
+            hip(5+24.2*s,682.57,13.38,14.6,11.8,1.51)
+            hip(5+19.25*s,703,37.88,8.42,27,1.38)
+            hip(5+7.86*s,687.1,37.35,8.92,6.67,1.47)
+        hip(5,701.2,44.94,35.72,26.86,2.81,detail=True)
+        hip(5,678.2,8.74,39.6,9.65,1.68,detail=True)
+        hip(5,674.48,9.37,17.32,7.46,2.33,detail=True)
         for i in range(12):b((5,667.6+i*.42,.07+i*.063),(28,.43,.14+i*.126),granite)
     heightmap={}
     for i,x,y,name,l,p in data['buildings']:
         reserve(p,1.75)
+        g.lift=max(hill.height(*a) for a in p)
+        if g.lift and i!=315240173:shell(p,-g.lift-.12,-.05,granite,granite)
         if i==315241220:
             lee_woo()
             continue
@@ -489,13 +466,7 @@ def build(g):
             blockhouse(4,450,-.02,16,15,16.2,sand,3,True)
             hip(4,450,16.3,20,18,2.85)
             continue
-        if i==315240173:
-            blockhouse(-227,291,-.03,74,19,13.23,red,3,True,True)
-            hip(-227,291,13.41,78,22,3.4)
-            for s in (-1,1):
-                blockhouse(-227+s*30,292,0,14,32,13.54,sand,3,True,True)
-                hip(-227+s*30,292,13.71,17,35,2.93)
-            continue
+        if i==315240173:continue
         if i==362682630:
             blockhouse(-84,617,-.03,75,36,14.11,sand,3,True,True)
             hip(-84,617,14.3,79,40,2.75)
@@ -552,6 +523,7 @@ def build(g):
                 b((x0,y,h/2),(6.5,19,h+1),stone)
                 b((x0,y-9.62,h/2),(3,.22,h-2),glass[3])
             b((x,y,h+.73),(95,11,.81),stone)
+    g.lift=0.
     # Mapped surroundings retained for high views. Secondary buildings use simple massing.
     surroundings=json.loads(Path(__file__).with_name('surroundings.json').read_text(encoding='utf8'))
     rr=Random(1952)
@@ -567,6 +539,7 @@ def build(g):
     for i,p in surroundings['lakes']:
         flat(p,.015,water);reserve(p,exact=True)
     secondary=M('周边道路','#797B79')
+    g.follow=True
     for i,k,p in surroundings['roads']:
         w=dict(motorway=13,motorway_link=8,trunk=12,primary=10,secondary=8,tertiary=7,residential=5,footway=2,path=2,steps=2).get(k,4.3)
         for a0,a1 in zip(p,p[1:]):
@@ -574,6 +547,7 @@ def build(g):
             reserve_line(a0,a1,.5*w+.8)
             line(a0,a1,w,.044,-.036,secondary if w>3.1 else path)
             if w>=8:line(a0,a1,.26,.05,-.024,curb)
+    g.follow=False
     coolroof=[M('屋面'+str(i),name) for i,name in enumerate(('#8b908d','#807c70','#999888','#70888b','#aca68f','#858575','#7d8884'))]
     def embellish(poly,h,skip=False):
         # Service access and air-conditioning above the longest parapet.
@@ -633,7 +607,9 @@ def build(g):
             line((X-61,Y-62),(X+71,Y-62),8,.05,-.04,secondary)
             line((X-61,Y-62),(X-61,Y+80),9,.05,-.04,secondary)
     for i,x,y,name,l,p in data['buildings']:
+        g.lift=max(hill.height(*a) for a in p)
         if i in heightmap:embellish(p,heightmap[i],'宿舍' in name or (y>1210 and -840<x<0))
+    g.lift=0.
     # New trees are grouped in groves, with gaps over roads and built areas.
     def addtree(x,y,h):
         if clear(x,y) and not (abs(x)<145 and -100<y<312) and not (-465<x<-353 and 435<y<564):

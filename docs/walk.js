@@ -2,14 +2,18 @@
 const $=s=>document.querySelector(s),canvas=$('canvas'),mobile=matchMedia('(pointer:coarse)').matches||innerWidth<700;
 const tours=[[
  ['gate','南门',-5,innerWidth<innerHeight?-61:-49,0,.018],
+ ['zhixin','华园印记',6,-129,-.149,-.624,30],
  ['avenue','林荫道',6.6,35,.075,.04],
  ['bike','树下单车',10.5,50.5,.385,-.198],
  ['hall','一号楼',10,237,-.145,.14],
  ['court','红楼庭院',4,368,0,.1],
- ['sundial','日晷台',-224.11,233.83,.309,-.548,9.2],
+ ['steps','百步梯',-107.68,245.99,-1.4925,.267],
+ ['twelve','十二号楼',-221.6,254.2,0,.16],
+ ['sundial','日晷台',-224.11,233.83,.309,-.548,25.9],
  ['lake','东湖',0,493,.02,.09],
  ['tower','励吾楼',5,609,0,.205],
  ['island','湖中亭',-430,513,1.66,.125],
+ ['arch','金银岛桥',-426.7,484.21,1.647,.09],
  ['field','运动场',-719,210,-.55,.04],
  ['north','北湖',-484,1653,.18,.035],
  ['all','全校鸟瞰',832,1260,-1.926,-.978,1620]
@@ -17,13 +21,37 @@ const tours=[[
 const campuses=[...document.querySelectorAll('.campuses button')],partsByArea=[["campus.bin", "park.bin"], ["town.bin"], ["gzic.bin"]];
 const names=['五山校区','大学城校区','广州国际校区'],slugs=['wushan','town','gzic'];
 let active=-1,places=[],tabs=[],busy=false;
+// Same local axes, four runs and eased shoulders as modeling/wushan/hill.py.
+function hillside(x,y){
+ if(x<=-385||x>=-116||y<=139||y>=386)return 0;
+ const a=Math.atan2(6.59,84),c=Math.cos(a),s=Math.sin(a),t=-(x+117.39)*c+(y-245.592)*s;
+ if(t<=0)return 0;
+ const v=(x+117.39)*s+(y-245.592)*c,w=Math.abs(v);
+ const sat=u=>clamp(u,0,1),ease=u=>{u=sat(u);return u*u*(3-2*u)};
+ let north=16.7*ease((t+1)/37);
+ if(v<0)north=Math.max(north,16.7*ease(t/16.5)*ease((y-151)/46));
+ let q=north;
+ if(w<19){
+   const base=3.8*sat(t/6.5)+4.3*(sat((t-9.6)/7.5)+sat((t-20.2)/7.5)+sat((t-30.8)/7.5));
+   const top=Math.max(base,north,Math.min(16.7,base+4.82*Math.sin(Math.PI*sat(t/38.3))**.7));
+   q=base+(top-base)*sat((w-2.83)/6.75);
+   if(w>11)q+=(north-q)*ease((w-11)/8);
+ }
+ return q*ease((x+385)/90)*ease((y-148)/51)*ease((385-y)/68)
+}
 function floorZ(){
  if(active===0){
    const dx=x+221.1,dy=y-243.39,r=Math.hypot(dx,dy);
-   if(r<10.5) return 1.84+.142*clamp((10.5-r)/.86,0,1)+.883*clamp((7.34-r)/1.86,0,1)+.878*clamp((4.84-r)/1.86,0,1);
+   const u=x+416.14;
+   if(u>=-12 && u<=8.14 && Math.abs(y-483.66+.076*u+.0062*Math.max(-u-4.3,0)**2)<1.18)
+     return 1.84+.879*clamp((u+12)/3.14,0,1)+1.326*Math.max(0,1-(u/4.81)**2)**2;
+   if(x>=-412 && x<-372 && y>457 && y<489.3)return 1.84+.81;
+   const ground=1.84+hillside(x,y);
+   if(r<10.5) return ground+.142*clamp((10.5-r)/.86,0,1)+.883*clamp((7.34-r)/1.86,0,1)+.878*clamp((4.84-r)/1.86,0,1);
    if(x>=-420 && x<=-407.3 && Math.abs(y-511.35)<(x< -412.6?1.04:2.6)){
      return 1.84+.54*clamp((x+420)/1.54,0,1)+1.03*clamp((x+418.46)/5.84,0,1)
    }
+   return ground;
  }
  if(active===1 && x>=168 && x<=222 && Math.abs(y-237)<(x<188?2.4:7.5))return 1.84+.14*clamp((x-168)/1.3,0,1);
  if(active===2 && Math.abs(x)<7.5 && y>=437 && y<=514)return 1.84+.17*clamp(Math.min(y-437,514-y)/2,0,1);
@@ -71,7 +99,7 @@ function change(to){
  if(air===to)return;
  stop();air=to;
  if(to){z=96;pitch=-.69}
- else{if(lastLabel===places.length-1 && z>650){[,,x,y,yaw]=places[active?0:6]}land();z=floorZ();pitch=.04;closest()}
+ else{if(lastLabel===places.length-1 && z>650){[,,x,y,yaw]=places[active?0:places.findIndex(p=>p[0]==='lake')]}land();z=floorZ();pitch=.04;closest()}
  mode();instructions();request()
 }
 function mark(i){
@@ -81,7 +109,7 @@ function mark(i){
 }
 function go(i){
  stop();[, ,x,y,yaw,pitch,z=1.84]=places[i];air=z>8;
- if(!air)land();
+ if(!air){land();z=floorZ()}
  mode();mark(i);request();
  tabs[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'nearest'});
  if(draw)instructions()
@@ -108,7 +136,7 @@ function frame(t){
    let dx=(sn*forward+cs*right)*step,dy=(cs*forward-sn*right)*step;
    if(air){
      x=clamp(x+dx,-1340,1200);y=clamp(y+dy,-510,2440);
-     z=clamp(z+vertical*dt*Math.max(22,z*1.15),9.2,2000)
+     z=clamp(z+vertical*dt*Math.max(22,z*1.15),Math.max(9.2,floorZ()+1),2000)
    }else{
      let n=Math.ceil(step/.18)||1;
      for(let i=0;i<n;i++){if(free(x+dx/n,y))x+=dx/n;if(free(x,y+dy/n))y+=dy/n}
@@ -141,12 +169,12 @@ canvas.onpointermove=e=>{
  look[1]=e.clientX;look[2]=e.clientY;request()
 };
 canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=e=>{if(look&&look[0]===e.pointerId){look=null;request()}};
-canvas.onwheel=e=>{if(air){e.preventDefault();z=clamp(z*Math.exp(clamp(e.deltaY*.0013,-.45,.45)),9.2,2000);closest();request()}};
+canvas.onwheel=e=>{if(air){e.preventDefault();z=clamp(z*Math.exp(clamp(e.deltaY*.0013,-.45,.45)),Math.max(9.2,floorZ()+1),2000);closest();request()}};
 for(const [id,value] of [['#up',1],['#down',-1]]){
  let b=$(id);b.style.touchAction='none';
  b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);lift=value;request()};
  b.onlostpointercapture=b.onpointerup=b.onpointercancel=()=>{lift=0};
- b.onclick=e=>{if(e.detail===0){z=clamp(z*(value>0?1.25:.8),9.2,2000);request()}}
+ b.onclick=e=>{if(e.detail===0){z=clamp(z*(value>0?1.25:.8),Math.max(9.2,floorZ()+1),2000);request()}}
 }
 window.onkeydown=e=>{
  if($('dialog').open||!draw||e.metaKey||e.ctrlKey||e.altKey)return;
