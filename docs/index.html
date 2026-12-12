@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#113d36">
-<title>华园漫步 · 一城三校区</title>
+<title>华园漫步 · 华南理工大学三校区</title>
+<link rel="icon" type="image/png" href="scut.png">
+<meta name="description" content="在浏览器里走进华南理工大学五山、大学城和广州国际校区。自由步行、鸟瞰校园，在 34 个视角之间切换。个人制作，非官方项目。">
+<meta property="og:title" content="华园漫步 · 华南理工大学三校区">
+<meta property="og:description" content="登五山百步梯，去大学城湖边散步，穿过广州国际校区的红砖拱廊。个人制作的非官方 3D 校园漫游。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://geezer565.github.io/scut-campus-walk/preview.jpg">
+<meta property="og:image:alt" content="从五山南门开始漫游，左上角可以切换校区">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box}
 html,body{width:100%;height:100%;margin:0;overflow:hidden}
@@ -17,7 +25,10 @@ header,.brand,.mode,button,.actions,.tip,.tools,.foot,#panel,.line{display:flex;
 header{position:fixed;inset:max(24px,env(safe-area-inset-top)) 30px auto;justify-content:space-between;pointer-events:none}
 header>*{pointer-events:auto}
 .brand{gap:14px;text-shadow:0 1px 9px #062c28}
-.brand svg{width:46px;height:46px;color:#ffefbd;stroke-width:1.55;filter:drop-shadow(1px 1px 2px #1339)}
+.crest{display:block;width:54px;height:54px;flex:none;border-radius:50%;background:white;padding:2px;box-shadow:0 2px 9px #08233555}
+#load .crest{width:80px;height:80px;margin:0 auto 14px}
+#load small{display:block;margin-top:7px;letter-spacing:.08em}
+.short{display:none}
 h1,h2,p{margin:0}
 h1{font:700 1.75rem/1.1 STZhongsong,SimSun,serif;letter-spacing:.16em}
 .brand small{display:block;letter-spacing:.09em;font-size:.82rem;margin-top:5px}
@@ -71,13 +82,16 @@ dialog button{margin-top:19px;padding:11px;background:#174f43;color:white;width:
 dialog button:hover{background:#286c5d}
 [hidden]{display:none!important}
 @media(max-width:920px),(pointer:coarse){
-header{left:16px;right:16px;top:max(16px,env(safe-area-inset-top))}.brand svg{display:none}h1{font-size:1.42rem}.brand small{font-size:.75rem}
+header{left:16px;right:16px;top:max(16px,env(safe-area-inset-top))}.brand{gap:9px}.brand .crest{width:44px;height:44px}h1{font-size:1.42rem}.brand small{font-size:.75rem}
 .actions{gap:6px}.disc{width:40px;height:40px}.mode button{height:36px;font-size:.9rem;padding:0 13px}
 #current{left:15px;top:75px;font-size:.86rem}
 #stick{bottom:141px;left:22px}.tools{right:20px;bottom:144px}
 #panel{max-width:calc(100% - 24px);padding:6px;bottom:calc(30px + env(safe-area-inset-bottom));border-radius:15px}
 nav button{width:89px;height:65px}
 .tip{bottom:260px}.foot{bottom:calc(4px + env(safe-area-inset-bottom))}
+}
+@media(max-width:740px){
+.brand .long{display:none}.brand .short{display:inline}
 }
 @media(max-width:650px){
 .brand small{letter-spacing:0;font-size:.75rem}.brand h1{font-size:1.25rem;letter-spacing:.12em}
@@ -89,7 +103,7 @@ nav button{width:89px;height:65px}
 .foot{gap:5px;font-size:.75rem}.foot span{display:none}
 }
 @media(max-height:530px){
-header{top:10px}.brand small,.tip,.foot{display:none}#panel{max-width:calc(100% - 260px);bottom:10px}
+header{top:10px}.brand .crest{width:36px;height:36px}.brand small,.tip,.foot{display:none}#panel{max-width:calc(100% - 260px);bottom:10px}
 #stick,.tools,body.clean #stick,body.clean .tools{bottom:12px}#stick{left:12px;width:91px;height:91px}#current{top:62px}.tools{right:10px}
 }
 
@@ -99,7 +113,10 @@ header{top:10px}.brand small,.tip,.foot{display:none}#panel{max-width:calc(100% 
 #current{top:100px;left:302px;background:#09211ea1}
 @media(max-width:920px){.campuses{top:75px;left:15px}.campuses button{height:32px;padding:0 13px;font-size:14px}#current{left:248px;top:79px}}
 @media(max-width:650px){.campuses{top:calc(max(16px,env(safe-area-inset-top)) + 57px)}.campuses button{padding:0 10px}#current{left:16px;top:calc(max(16px,env(safe-area-inset-top)) + 106px)}.mode button{padding:0 9px}.mode svg{display:none}.tip{font-size:12px}}
-@media(max-width:365px){.campuses button{padding:0 7px}.mode button{padding:0 6px}}
+@media(max-width:375px){
+ header{left:10px;right:10px}.brand{gap:6px}.brand .crest{width:37px;height:37px}.brand small{font-size:11px}
+ .campuses{left:10px}.campuses button{padding:0 7px}.mode button{padding:0 6px}
+}
 @media(max-height:530px){.campuses{top:62px;left:15px}.campuses button{height:30px;font-size:13px;padding:0 10px}#current{top:65px;left:219px}.foot{display:flex;left:12px;bottom:4px;width:auto;font-size:9px}.foot span{display:none}#stick{bottom:25px}}
 @media(max-height:530px) and (max-width:650px){#current{display:none}}
 body.capture header,body.capture .campuses,body.capture #current,body.capture .tools,body.capture #stick,body.capture .tip,body.capture #panel,body.capture .veil,body.capture .foot{display:none}
@@ -112,7 +129,10 @@ body.capture header,body.capture .campuses,body.capture #current,body.capture .t
 <canvas aria-label="华工三校区三维漫游，拖动画面转向"></canvas>
 <div class="veil"></div>
 <header>
-<div class="brand"><svg viewBox="0 0 48 48"><path d="M4 40h40M8 36V22h32v14M5 22c7-1 14-4 19-11 5 7 12 10 19 11M11 18q5-4 6-10M37 18q-5-4-6-10M13 26v10m22-10v10m-16 0V26h10v10M24 5v5"/></svg><div><h1>华园漫步</h1><small>华南理工大学 · 一城三校区</small></div></div>
+<div class="brand">
+<img class="crest" src="scut.png" width="54" height="54" alt="华南理工大学校徽">
+<div><h1>华园漫步</h1><small><span class="long">华南理工大学</span><span class="short">华工三校区</span> · 非官方漫游</small></div>
+</div>
 <div class="mode"><button id="walk" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m5 13 2-4 5-1 4 5 4 1m-8-6-2 7 4 2 1 5m-5-7-5 6"/></svg>步行</button><button id="fly" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>鸟瞰</button></div>
 <div class="actions">
 <button class="disc" id="home" title="回到本校区起点" aria-label="回到本校区起点"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
@@ -131,8 +151,8 @@ body.capture header,body.capture .campuses,body.capture #current,body.capture .t
 </div>
 <div id="panel"><nav aria-label="跳转到地标"></nav></div>
 <div class="foot"><span><a href="https://github.com/Geezer565/scut-campus-walk" target="_blank" rel="noopener">华园漫步 · 开源项目 ↗</a></span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
-<dialog><h2>怎么逛华园</h2><p><strong>步行</strong>拖动画面环顾四周。用左下方摇杆、WASD 或方向键移动，按住 Shift 快走。</p><p><strong>鸟瞰</strong>从当前位置升空。用滚轮、加减按钮或 E 和 Q 调整高度。切回步行会落在附近的空地上。</p><p>点上方校区名传送，点底部图片直达地标。按 1、2、3 切换校区，按 R 回到本校区起点。</p><small>个人制作，校园建筑与地形有简化，仅供游览。<a href="https://github.com/Geezer565/scut-campus-walk" target="_blank" rel="noopener">查看模型与来源 ↗</a></small><button id="dismiss">继续漫步</button></dialog>
-<div id="load"><div><h2>华园漫步</h2><progress max="100" value="0"></progress><p id="msg">正在载入五山校区</p><button id="retry" hidden>重新载入</button></div></div>
+<dialog><h2>怎么逛华园</h2><p><strong>步行</strong>拖动画面环顾四周。用左下方摇杆、WASD 或方向键移动，按住 Shift 快走。</p><p><strong>鸟瞰</strong>从当前位置升空。用滚轮、加减按钮或 E 和 Q 调整高度。切回步行会落在附近的空地上。</p><p>点上方校区名传送，点底部图片直达地标。网页版可复制网址分享选中的地点。按 1、2、3 切换校区，按 R 回到本校区起点。</p><small>个人制作，非校方项目。校徽归华南理工大学所有。建筑与地形有简化，仅供游览。<a href="https://github.com/Geezer565/scut-campus-walk" target="_blank" rel="noopener">查看模型与来源 ↗</a></small><button id="dismiss">继续漫步</button></dialog>
+<div id="load"><div><img class="crest" src="scut.png" width="80" height="80" alt=""><h2>华园漫步</h2><small>华南理工大学三校区 · 非官方漫游</small><progress max="100" value="0"></progress><p id="msg">正在载入五山校区</p><button id="retry" hidden>重新载入</button></div></div>
 <!--packed-->
 <script src="town.js"></script>
 <script src="gzic.js"></script>

@@ -1,7 +1,7 @@
 'use strict';
 const $=s=>document.querySelector(s),canvas=$('canvas'),mobile=matchMedia('(pointer:coarse)').matches||innerWidth<700;
 const tours=[[
- ['gate','南门',-5,innerWidth<innerHeight?-61:-49,0,.018],
+ ['gate','南门',-5,-49,0,.018],
  ['zhixin','华园印记',6,-129,-.149,-.624,30],
  ['avenue','林荫道',6.6,35,.075,.04],
  ['bike','树下单车',10.5,50.5,.385,-.198],
@@ -109,8 +109,12 @@ function mark(i){
 }
 function go(i){
  stop();[, ,x,y,yaw,pitch,z=1.84]=places[i];air=z>8;
+ if(active===0 && i===0 && innerWidth<innerHeight){y=-61;yaw=.12}
  if(!air){land();z=floorZ()}
  mode();mark(i);request();
+ const route='#'+slugs[active]+(i?'/'+places[i][0]:'');
+ if(location.hash!==route)try{history.replaceState(null,'',route)}catch{}
+ document.title='华园漫步 · '+names[active]+(i?' · '+places[i][1]:'');
  tabs[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'nearest'});
  if(draw)instructions()
 }
@@ -219,9 +223,10 @@ async function data(id,meta){
 }
 
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();failure()});
-async function jump(id){
+async function jump(id,place){
  if(busy||id<0||id>2)return;
- if(active===id){go(0);return}
+ const index=Math.max(0,tours[id].findIndex(([key])=>key===place));
+ if(active===id){go(index);return}
  busy=true;stop();clearTimeout(settle);cancelAnimationFrame(raf);raf=0;
  $('#load').hidden=false;$('progress').value=0;
  $('#msg').textContent='正在前往'+names[id];
@@ -231,12 +236,16 @@ async function jump(id){
    draw=await renderer(canvas,raw,areas[id]);
    active=id;places=tours[id];lastLabel=-2;
    campuses.forEach((b,j)=>b.setAttribute('aria-pressed',String(active===j)));
-   landmarks();go(0);$('progress').value=100;
-   document.title='华园漫步 · '+names[id];
-   try{history.replaceState(null,'','#'+slugs[id])}catch{}
+   landmarks();go(index);$('progress').value=100;
    await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
    $('#load').hidden=true;instructions()
  }catch(e){console.error(e);failure()}finally{busy=false}
 }
 campuses.forEach((b,i)=>b.onclick=()=>jump(i));
-jump(Math.max(0,slugs.indexOf(location.hash.slice(1))));
+function openRoute(){
+ const [campus,place]=location.hash.slice(1).split('/');
+ const id=slugs.indexOf(campus);
+ jump(Math.max(0,id),id<0?undefined:place);
+}
+window.addEventListener('hashchange',openRoute);
+openRoute();

@@ -8,4 +8,5 @@
 华园漫步 · Geezer565
 https://github.com/Geezer565/scut-campus-walk
 原创程序使用 GPL-3.0-only，原创模型和预览图使用 CC BY 4.0，地图数据使用 ODbL 1.0。
+校徽来自 https://www.scut.edu.cn/new/9017/list.htm ，归华南理工大学所有，不纳入项目开源许可。
 来源与署名见 https://github.com/Geezer565/scut-campus-walk/blob/main/SOURCES.md
