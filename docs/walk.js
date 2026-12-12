@@ -1,0 +1,214 @@
+'use strict';
+const $=s=>document.querySelector(s),canvas=$('canvas'),mobile=matchMedia('(pointer:coarse)').matches||innerWidth<700;
+const tours=[[
+ ['gate','南门',-5,innerWidth<innerHeight?-61:-49,0,.018],
+ ['avenue','林荫道',6.6,35,.075,.04],
+ ['bike','树下单车',10.5,50.5,.385,-.198],
+ ['hall','一号楼',10,237,-.145,.14],
+ ['court','红楼庭院',4,368,0,.1],
+ ['sundial','日晷台',-224.11,233.83,.309,-.548,9.2],
+ ['lake','东湖',0,493,.02,.09],
+ ['tower','励吾楼',5,609,0,.205],
+ ['island','湖中亭',-430,513,1.66,.125],
+ ['field','运动场',-719,210,-.55,.04],
+ ['north','北湖',-484,1653,.18,.035],
+ ['all','全校鸟瞰',832,1260,-1.926,-.978,1620]
+],townPlaces,gzicPlaces];
+const campuses=[...document.querySelectorAll('.campuses button')],partsByArea=[["campus.bin", "park.bin"], ["town.bin"], ["gzic.bin"]];
+const names=['五山校区','大学城校区','广州国际校区'],slugs=['wushan','town','gzic'];
+let active=-1,places=[],tabs=[],busy=false;
+function floorZ(){
+ if(active===0){
+   const dx=x+221.1,dy=y-243.39,r=Math.hypot(dx,dy);
+   if(r<10.5) return 1.84+.142*clamp((10.5-r)/.86,0,1)+.883*clamp((7.34-r)/1.86,0,1)+.878*clamp((4.84-r)/1.86,0,1);
+   if(x>=-420 && x<=-407.3 && Math.abs(y-511.35)<(x< -412.6?1.04:2.6)){
+     return 1.84+.54*clamp((x+420)/1.54,0,1)+1.03*clamp((x+418.46)/5.84,0,1)
+   }
+ }
+ if(active===1 && x>=168 && x<=222 && Math.abs(y-237)<(x<188?2.4:7.5))return 1.84+.14*clamp((x-168)/1.3,0,1);
+ if(active===2 && Math.abs(x)<7.5 && y>=437 && y<=514)return 1.84+.17*clamp(Math.min(y-437,514-y)/2,0,1);
+ if(active===1 && Math.abs(x)<11.55)return 1.84+3.18*clamp((y-271)/19,0,1)*(y<=290?1:0);
+ if(active===2 && Math.abs(x)<12.88)return 1.84+5.64*clamp((y-222)/43.6,0,1)*(y<=265.6?1:0);
+ return 1.84;
+}
+
+let blocked,draw,x,y,z,yaw,pitch,air=false,raf=0,interval=0,last=0,stickX=0,stickY=0,lift=0,helpTimer=0,settle=0,press=null,look=null,lastLabel=-2;
+const keys=new Set(),nav=$('nav'),tip=$('#tip'),stick=$('#stick');
+function landmarks(){nav.replaceChildren();tabs=places.map(([name,label],i)=>{
+ const b=document.createElement('button'),img=new Image();img.src=name+'.webp';img.alt='';b.append(img,label);b.onclick=()=>go(i);nav.append(b);return b;
+});nav.scrollLeft=0}
+function hint(html,duration=3900){
+ tip.innerHTML=html;tip.classList.remove('faded');clearTimeout(helpTimer);
+ helpTimer=setTimeout(()=>tip.classList.add('faded'),duration);
+}
+function instructions(){
+ if(air)hint(mobile?'摇杆移动 · 拖动转向 · 加减调高度':'滚轮升降　·　拖动转向　·　WASD 移动');
+ else hint(mobile?'左手摇杆移动 · 右手滑动转向':'<kbd>WASD</kbd>移动　·　拖动转向　·　按住 Shift 快走',5800)
+}
+function free(a,b){
+ if(active>0){
+   if(active===1?(a< -424||a>800||b< -263||b>965):(a< -850||a>390||b< -65||b>1000))return false;
+   const n=Math.round((a+1200)*2)+4800*Math.round((b+500)*2);
+   return !(blocked[n>>3]&(128>>(n&7)))
+ }
+ if(a< -1020||a>414||b< -211||b>2190)return false;
+ const n=Math.round((a+1100)*2)+3200*Math.round((b+250)*2);
+ return !blocked||!(blocked[n>>3]&(128>>(n&7)))
+}
+function land(){
+ if(free(x,y))return;
+ for(let r=.75;r<220;r+=.75)for(let t=0;t<6.28;t+=.15){
+   let a=x+r*Math.cos(t),b=y+r*Math.sin(t);
+   if(free(a,b)){x=a;y=b;return}
+ }
+ [,,x,y,yaw]=places[0];
+}
+function mode(){
+ $('#walk').setAttribute('aria-pressed',String(!air));$('#fly').setAttribute('aria-pressed',String(air));
+ $('#up').hidden=$('#down').hidden=!air;
+}
+function change(to){
+ if(air===to)return;
+ stop();air=to;
+ if(to){z=96;pitch=-.69}
+ else{if(lastLabel===places.length-1 && z>650){[,,x,y,yaw]=places[active?0:6]}land();z=floorZ();pitch=.04;closest()}
+ mode();instructions();request()
+}
+function mark(i){
+ if(lastLabel===i)return;lastLabel=i;
+ tabs.forEach((b,j)=>b.setAttribute('aria-current',String(i===j)));
+ $('#where').textContent=i<0?names[active]:places[i][1];
+}
+function go(i){
+ stop();[, ,x,y,yaw,pitch,z=1.84]=places[i];air=z>8;
+ if(!air)land();
+ mode();mark(i);request();
+ tabs[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'nearest'});
+ if(draw)instructions()
+}
+function closest(){
+ if(z>650)return mark(places.length-1);
+ let best=active?88:128,idx=-1;
+ for(let j=0;j<places.length-1;j++){let d=Math.hypot(x-places[j][2],y-places[j][3]);if(d<best){best=d;idx=j}}
+ mark(idx)
+}
+function request(){if(draw&&!raf)raf=requestAnimationFrame(frame)}
+function has(a,b){return keys.has(a)||keys.has(b)?1:0}
+function frame(t){
+ raf=0;
+ const dt=last?Math.min(.115,(t-last)/1000):.016;last=t;
+ const forward=has('KeyW','ArrowUp')-has('KeyS','ArrowDown')-stickY;
+ const right=has('KeyD','ArrowRight')-has('KeyA','ArrowLeft')+stickX;
+ const vertical=air?has('KeyE','Equal')-has('KeyQ','Minus')+lift:0;
+ const walking=!!(forward||right||vertical),moving=walking||look!==null;
+ const sn=Math.sin(yaw),cs=Math.cos(yaw);
+ if(walking){
+   const speed=air?clamp(z*.72,18,320):2.45;
+   const step=dt*speed*(has('ShiftLeft','ShiftRight')?2.45:1)/Math.max(1,Math.hypot(forward,right));
+   let dx=(sn*forward+cs*right)*step,dy=(cs*forward-sn*right)*step;
+   if(air){
+     x=clamp(x+dx,-1340,1200);y=clamp(y+dy,-510,2440);
+     z=clamp(z+vertical*dt*Math.max(22,z*1.15),9.2,2000)
+   }else{
+     let n=Math.ceil(step/.18)||1;
+     for(let i=0;i<n;i++){if(free(x+dx/n,y))x+=dx/n;if(free(x,y+dy/n))y+=dy/n}
+   }
+   closest();
+ }
+ if(!air)z=floorZ();
+ const d=air?Math.max(70,z):32,cp=Math.cos(pitch),aim=[x+sn*cp*d,y+cs*cp*d,z+Math.sin(pitch)*d];
+ const lens=air&&z>650?20:air?24:21;
+ canvas.style.backgroundPosition='center '+(50+pitch*36)+'%';
+ draw([x,y,z],aim,lens,moving);
+ if(walking)request();else last=0;
+ if(moving){clearTimeout(settle);settle=setTimeout(()=>{if(!raf&&!look)request()},160)}
+}
+function stickOff(){stickX=stickY=0;press=null;$('#nub').style.transform='none'}
+function stop(){keys.clear();look=null;stickOff();lift=0;last=0}
+function steer(e){
+ const b=stick.getBoundingClientRect(),a=e.clientX-b.x-b.width/2,c=e.clientY-b.y-b.height/2;
+ const r=Math.max(33,Math.hypot(a,c));stickX=a/r;stickY=c/r;
+ $('#nub').style.transform='translate('+stickX*32+'px,'+stickY*32+'px)';request()
+}
+stick.onpointerdown=e=>{if(press!==null)return;stick.setPointerCapture(press=e.pointerId);steer(e)};
+stick.onpointermove=e=>{if(e.pointerId===press)steer(e)};
+stick.onlostpointercapture=stick.onpointerup=stick.onpointercancel=e=>{if(e.pointerId===press)stickOff()};
+canvas.onpointerdown=e=>{if(look||e.button!==0)return;canvas.setPointerCapture(e.pointerId);look=[e.pointerId,e.clientX,e.clientY]};
+canvas.onpointermove=e=>{
+ if(!look||look[0]!==e.pointerId)return;
+ const k=mobile?.005:.004;
+ yaw-=(e.clientX-look[1])*k;pitch=clamp(pitch+(e.clientY-look[2])*k,-1.535,1.41);
+ look[1]=e.clientX;look[2]=e.clientY;request()
+};
+canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=e=>{if(look&&look[0]===e.pointerId){look=null;request()}};
+canvas.onwheel=e=>{if(air){e.preventDefault();z=clamp(z*Math.exp(clamp(e.deltaY*.0013,-.45,.45)),9.2,2000);closest();request()}};
+for(const [id,value] of [['#up',1],['#down',-1]]){
+ let b=$(id);b.style.touchAction='none';
+ b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);lift=value;request()};
+ b.onlostpointercapture=b.onpointerup=b.onpointercancel=()=>{lift=0};
+ b.onclick=e=>{if(e.detail===0){z=clamp(z*(value>0?1.25:.8),9.2,2000);request()}}
+}
+window.onkeydown=e=>{
+ if($('dialog').open||!draw||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(/^Digit[123]$/.test(e.code)){jump(+e.code.slice(-1)-1);return}
+ if(e.code==='KeyR'){go(0);return}
+ if(/^(Arrow(Left|Up|Right|Down)|Key[WASDEQ]|Shift(Left|Right)|Equal|Minus)$/.test(e.code)){
+   e.preventDefault();if(!e.repeat){keys.add(e.code);request()}
+ }
+};
+window.onkeyup=e=>{keys.delete(e.code)};
+window.onblur=stop;document.onvisibilitychange=stop;window.onresize=request;
+$('#walk').onclick=()=>change(false);$('#fly').onclick=()=>change(true);$('#home').onclick=()=>go(0);
+$('#help').onclick=()=>{stop();$('dialog').showModal()};$('#dismiss').onclick=()=>$('dialog').close();
+$('#toggle').onclick=()=>$('#toggle').setAttribute('aria-expanded',String(!document.body.classList.toggle('clean')));
+if(!document.fullscreenEnabled)$('#full').hidden=true;
+$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+nav.onwheel=e=>{if(nav.scrollWidth>nav.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();nav.scrollLeft+=e.deltaY}};
+function failure(){
+ stop();$('#load').hidden=false;$('progress').hidden=true;$('#retry').hidden=false;
+ $('#msg').textContent='未能加载校园。请检查网络，或用开启图形加速的新版浏览器打开。'
+}
+$('#retry').onclick=()=>location.reload();
+async function data(id,meta){
+ const packed=$('#offline'+id);
+ if(packed){
+   $('progress').value=60;
+   const str=packed.textContent;
+   return Uint8Array.fromBase64?Uint8Array.fromBase64(str):Uint8Array.from(atob(str),c=>c.charCodeAt(0))
+ }
+ let n=0;
+ const parts=await Promise.all(partsByArea[id].map(async url=>{
+   const r=await fetch(url);if(!r.ok)throw Error(url);
+   const reader=r.body.getReader(),blocks=[];
+   while(true){
+     const {done,value}=await reader.read();if(done)break;
+     n+=value.byteLength;blocks.push(value);$('progress').value=n/meta.total*93
+   }
+   return new Blob(blocks)
+ }));
+ if(n!==meta.total)throw Error('模型尚未下载完整');
+ return new Blob(parts)
+}
+
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();failure()});
+async function jump(id){
+ if(busy||id<0||id>2)return;
+ if(active===id){go(0);return}
+ busy=true;stop();clearTimeout(settle);cancelAnimationFrame(raf);raf=0;
+ $('#load').hidden=false;$('progress').value=0;
+ $('#msg').textContent='正在前往'+names[id];
+ if(draw){draw.release();draw=null;blocked=null}
+ try{
+   const raw=await data(id,areas[id]);$('progress').value=95;
+   draw=await renderer(canvas,raw,areas[id]);
+   active=id;places=tours[id];lastLabel=-2;
+   campuses.forEach((b,j)=>b.setAttribute('aria-pressed',String(active===j)));
+   landmarks();go(0);$('progress').value=100;
+   document.title='华园漫步 · '+names[id];
+   try{history.replaceState(null,'','#'+slugs[id])}catch{}
+   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+   $('#load').hidden=true;instructions()
+ }catch(e){console.error(e);failure()}finally{busy=false}
+}
+campuses.forEach((b,i)=>b.onclick=()=>jump(i));
+jump(Math.max(0,slugs.indexOf(location.hash.slice(1))));

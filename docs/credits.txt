@@ -1,0 +1,6 @@
+五山沿用原有精细版，包含校门、林荫道、单车、日晷和湖区等。两个新校区依据校园示意图和公开外观照片制作，以主要地标和步行路线为重点。楼群分布、楼高、立面、街道、绿化、拱廊、桥梁和周边环境均有估算。普通校舍重复使用了部分设计，室内没有开放，不能用于实际导航。光照和植被在网页与 Blender 中有差异。
+
+- [大学城校区示意图](https://www.gdinsa.org/uploadfile/2022/0526/20220526104016264.pdf) 与 [大学城图书馆侧面参考](https://commons.wikimedia.org/wiki/File:华南理工大学大学城校区图书馆2010Side.jpg)
+- [广州国际校区示意图，第 15 页](https://euro-acad.eu/CMS/tinymce/js/tinymce/plugins/filemanager/source/Dateien/Conference%20Programme.pdf#page=15) 与 [华工新闻网的 E3 图书馆介绍](https://news.scut.edu.cn/2023/1211/c160a48064/page.htm)
+- [华南理工大学图书馆三馆介绍](https://www.lib.scut.edu.cn/bggk/list.htm)
+- 五山地图数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。整理后的 layout.json 和 surroundings.json 随制作文件提供，遵循 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。

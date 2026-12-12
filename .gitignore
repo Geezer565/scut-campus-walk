@@ -1,0 +1,6 @@
+build/
+__pycache__/
+*.pyc
+*.blend*
+.venv/
+.DS_Store

@@ -1,0 +1,17 @@
+# 资料与署名
+
+作者为 [Geezer565](https://github.com/Geezer565)。项目使用生成式 AI 协助编写建模与漫游程序。仓库中的画面由模型直接生成。外部校园图与照片用于对照，未作为贴图或原件收录。
+
+## 五山
+
+- 校内路网、水岸、建筑和运动场轮廓取自 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，参见[校区范围](https://www.openstreetmap.org/relation/9087908)和[日晷位置](https://www.openstreetmap.org/node/5230415459)。对数据做了筛选、坐标变换、简化与局部调整。[校内数据](modeling/wushan/layout.json)及[周边数据](modeling/wushan/surroundings.json)均遵循 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。
+- [校园平面图](https://sce.scut.edu.cn/_upload/article/files/57/20/4a2dbb74494e81084b7bc6bdb5d4/a1c6b0c9-3367-45f4-9f55-b2a68562e604.pdf)、[校史馆介绍](https://www2.scut.edu.cn/xsg/2017/0421/c10057a164988/page.psp)、[南门广场](https://xxgk.scut.edu.cn/2022/1214/c96a46063/page.htm)、[场馆介绍](https://www2.scut.edu.cn/spe/shfw/list.htm)。
+- 林荫道车辆由几何体建模，外形参考 [Red Dot 设计资料](https://www.red-dot.org/project/didi-bike-vm60-70122)。开源版未使用车身品牌图案。校名石采用 [Ma Shan Zheng](https://github.com/google/fonts/tree/main/ofl/mashanzheng) 重新排字。其他标注使用 Noto Sans SC。字体文件未分发。
+
+## 大学城与广州国际
+
+- 对照[大学城校园图](https://www.gdinsa.org/uploadfile/2022/0526/20220526104016264.pdf)、[大学城图书馆侧面](https://commons.wikimedia.org/wiki/File:华南理工大学大学城校区图书馆2010Side.jpg)和[校方三馆介绍](https://www.lib.scut.edu.cn/bggk/list.htm)制作弧形立面和入口。湖边木台与步桥为漫游设计。
+- 对照[广州国际校区示意图，第 15 页](https://euro-acad.eu/CMS/tinymce/js/tinymce/plugins/filemanager/source/Dateien/Conference%20Programme.pdf#page=15)、[校方图书馆报道](https://news.scut.edu.cn/2023/1211/c160a48064/page.htm)和[施工方介绍](https://5bur.cscec.com/5bur/oa/dtxw/202104/3309342.html)制作 E3 图书馆、滨水路径和楼群。
+- 主跑道采用[世界田联标准场地示意](https://worldathletics.org/download/download?filename=90af96aa-3d93-4e8f-a295-40c0c971c20f.pdf&urlslug=IAAF%2BTrack%2Band%2BField%2BFacilities%2BManual%2B2008%2BEdition%2B-%2BMarking%2BPlan%2B400m%2BStandard%2BTrack)的直道和弯道比例。附属场有缩放。以上均为视觉重建，未经现场测量。
+
+程序版权 © 2026 Geezer565，按 [GPL 3.0](LICENSE) 发布。原创模型及预览图按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 发布。使用五山场景时，请同时保留地图数据署名与许可链接。项目与校方及车辆品牌没有隶属或代言关系。
