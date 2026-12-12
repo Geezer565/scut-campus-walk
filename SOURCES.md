@@ -23,7 +23,7 @@
 ## 校名、校训和铭文
 
 - [校名、校训和校徽轮廓](modeling/inscriptions.json)以学校官网的[学校标识](https://www.scut.edu.cn/new/9017/list.htm)为依据。校名石保留手写字的大小与相对位置。相关标识仅用于校园再现，权利归原权利人所有，不适用项目原创内容许可。
-- [Liuxingy 拍摄的五山南门碑文](https://commons.wikimedia.org/wiki/File:华南理工大学五山校区南门石碑后文字.jpg)经透视校正、区分墨色和朱印后转成[三维刻字轮廓](modeling/wushan/tablet.json)。该部分改编按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 提供。 小字按照片轮廓表现，没有逐字释读。五山校训石的轮廓与排版参照 [Tim Wu 的照片](https://commons.wikimedia.org/wiki/File:SCUT_New_Motto_Stone.jpg)。
+- [Liuxingy 拍摄的五山南门碑文](https://commons.wikimedia.org/wiki/File:华南理工大学五山校区南门石碑后文字.jpg)经透视校正、区分墨色和朱印后转成[三维刻字轮廓](modeling/wushan/tablet.json)。该部分改编按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 提供。小字按照片轮廓表现，没有逐字释读。五山校训石的轮廓与排版参照 [Tim Wu 的照片](https://commons.wikimedia.org/wiki/File:SCUT_New_Motto_Stone.jpg)。
 - [大学城校名石](https://xyh.univs.cn/a/xyh_xyh_hnlgdxxszx/240305/1879908.shtml)、[图书馆西塔](https://www.scut.edu.cn/en/741/list.htm)及[广州国际校区校名墙](https://huacheng.gz-cmc.com/pages/2024/06/14/SF12130067bbfd19e1148b4704b38fba.html)参照公开照片。楼名、导向牌和英文部分用 Noto Sans SC 和 Noto Serif SC 近似重排，字体文件未分发。
 - [一号楼花坛](https://zfcj.gz.gov.cn/gzcc/bgjy/201803/2d90b5eba74043238fb62c30a68e333f/images/e18d846cb3bb479eb19a14a6c3e1ec0b.jpg)、[学术大讲堂](https://www2.scut.edu.cn/_upload/article/files/db/23/b020b2834af988739455a97173ba/fa61d421-2418-4772-bc7f-d9d521fb3eb2.pdf#page=1)、[国际校区建筑](https://5bur.cscec.com/5bur/oa/zyxw/202212/3607796.html)与[双创中心](https://www.archiposition.com/items/20240715042133)参考公开图像。E3、E5 和体育馆等部分标牌按外观近似复原。
 
@@ -36,11 +36,14 @@
 
 ## 大学城与广州国际
 
-- 对照[大学城校园图](https://www.gdinsa.org/uploadfile/2022/0526/20220526104016264.pdf)、[大学城图书馆侧面](https://commons.wikimedia.org/wiki/File:华南理工大学大学城校区图书馆2010Side.jpg)和[校方三馆介绍](https://www.lib.scut.edu.cn/bggk/list.htm)制作弧形立面和入口。湖边木台与步桥为漫游设计。
+- [大学城地图数据](modeling/south/town-map.json)和[广州国际地图数据](modeling/south/gzic-map.json)来自 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。依据[大学城校界](https://www.openstreetmap.org/relation/13970408)和[广州国际校界](https://www.openstreetmap.org/way/775445537)筛选建筑、水岸、道路及运动场轮廓。将经纬度换算成米，以各校区南门和中轴线对齐模型。局部道路与铺装为方便通行做了调整。
+- 大学城的[韵湖](https://www.openstreetmap.org/way/307102540)、[博学桥](https://www.openstreetmap.org/way/308238864)和[琴湖](https://www.openstreetmap.org/relation/4100850)参考地图轮廓，并对照校方的[教学楼群与韵湖照片](https://www2.scut.edu.cn/scutnxq/8512/list.htm)和[琴湖周边介绍](https://www2.scut.edu.cn/scutnxq/rhlmyjd/list.htm)。
+- 广州国际的[河岸](https://www.openstreetmap.org/way/1165135830)、[西侧步桥](https://www.openstreetmap.org/way/1298775034)和[东侧步桥](https://www.openstreetmap.org/way/1298775035)参考地图。E5 双创中心的玻璃连廊、圆庭和屋顶参考[华工设计院的设计说明与明境建筑摄影的实景照片](https://www.archiposition.com/items/20240715042133)及 [Tim Wu 拍摄的中轴线](https://commons.wikimedia.org/wiki/File:SCUT_GZIC_Central_Axis_Area_20220227.jpg)。这些参考照片不随项目分发。
+- 对照[大学城校园图](https://www.gdinsa.org/uploadfile/2022/0526/20220526104016264.pdf)、[大学城图书馆侧面](https://commons.wikimedia.org/wiki/File:华南理工大学大学城校区图书馆2010Side.jpg)和[校方三馆介绍](https://www.lib.scut.edu.cn/bggk/list.htm)制作弧形立面和入口。
 - 对照[广州国际校区示意图，第 15 页](https://euro-acad.eu/CMS/tinymce/js/tinymce/plugins/filemanager/source/Dateien/Conference%20Programme.pdf#page=15)、[校方图书馆报道](https://news.scut.edu.cn/2023/1211/c160a48064/page.htm)和[施工方介绍](https://5bur.cscec.com/5bur/oa/dtxw/202104/3309342.html)制作 E3 图书馆、滨水路径和楼群。
 - 主跑道采用[世界田联标准场地示意](https://worldathletics.org/download/download?filename=90af96aa-3d93-4e8f-a295-40c0c971c20f.pdf&urlslug=IAAF%2BTrack%2Band%2BField%2BFacilities%2BManual%2B2008%2BEdition%2B-%2BMarking%2BPlan%2B400m%2BStandard%2BTrack)的直道和弯道比例。附属场有缩放。以上均为视觉重建，未经现场测量。
 
-程序版权 © 2026 Geezer565，按 [GPL 3.0](LICENSE) 发布。原创模型及预览图按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 发布。使用五山场景时，请同时保留地图数据署名与许可链接。项目与校方及车辆品牌没有隶属或代言关系。
+程序版权 © 2026 Geezer565，按 [GPL 3.0](LICENSE) 发布。原创模型及预览图按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 发布。使用任一校区场景时，请同时保留地图数据署名与许可链接。项目与校方及车辆品牌没有隶属或代言关系。
 
 ## 五山中山广场
 

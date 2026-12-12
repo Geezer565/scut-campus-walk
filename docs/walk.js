@@ -28,8 +28,11 @@ townPlaces.splice(2,0,['stone','校名石',-29,-201.52,0,.013]);
 townPlaces.splice(5,0,['westtower','图书馆西塔',-53.5,246.9,-.134,.775]);
 gzicPlaces.splice(2,0,['namewall','校名墙',-29,-23.9,0,-.005],['crest','校徽',-38.88,-10.18,0,-.009]);
 gzicPlaces.splice(5,0,['directory','图书馆入口',10.89,261.8,.19,.015]);
+townPlaces.splice(-1,0,['boxue','博学桥',234.38,305.81,-1.96,-.032],['qinhu','琴湖',477,351,1.89,.012]);
+gzicPlaces.splice(-1,0,['eastbridge','东侧步桥',63,450,-1.42,.034],['e5court','双创圆庭',48,526,-.46,-.84,67]);
 const campuses=[...document.querySelectorAll('.campuses button')],partsByArea=[["campus.bin", "park.bin"], ["town.bin"], ["gzic.bin"]];
 const names=['五山校区','大学城校区','广州国际校区'],slugs=['wushan','town','gzic'];
+let mouseLook=false,turning=false;
 let active=-1,places=[],tabs=[],busy=false;
 // Same local axes, four runs and eased shoulders as modeling/wushan/hill.py.
 function hillside(x,y){
@@ -64,8 +67,7 @@ function floorZ(){
    }
    return ground;
  }
- if(active===1 && x>=168 && x<=222 && Math.abs(y-237)<(x<188?2.4:7.5))return 1.84+.14*clamp((x-168)/1.3,0,1);
- if(active===2 && Math.abs(x)<7.5 && y>=437 && y<=514)return 1.84+.17*clamp(Math.min(y-437,514-y)/2,0,1);
+ if(active===2 && (Math.abs(x+60.22)<3.2 || Math.abs(x-63)<3.2) && y>=433 && y<=487)return 1.93;
  if(active===1 && Math.abs(x)<11.55)return 1.84+3.18*clamp((y-271)/19,0,1)*(y<=290?1:0);
  if(active===2 && Math.abs(x)<12.88)return 1.84+5.64*clamp((y-222)/43.6,0,1)*(y<=265.6?1:0);
  return 1.84;
@@ -73,7 +75,7 @@ function floorZ(){
 
 let blocked,draw,x,y,z,yaw,pitch,air=false,raf=0,interval=0,last=0,stickX=0,stickY=0,lift=0,helpTimer=0,settle=0,press=null,look=null,lastLabel=-2;
 const keys=new Set(),nav=$('nav'),tip=$('#tip'),stick=$('#stick');
-const thumbnail=name=>name+'.webp';
+const thumbnail=name=>name+'.webp?v=105';
 function landmarks(){nav.replaceChildren();tabs=places.map(([name,label],i)=>{
  const b=document.createElement('button'),img=new Image();img.src=thumbnail(name);img.alt='';b.append(img,label);b.onclick=()=>go(i);nav.append(b);return b;
 });nav.scrollLeft=0}
@@ -83,7 +85,7 @@ function hint(html,duration=3900){
 }
 function instructions(){
  if(air)hint(mobile?'摇杆移动 · 拖动转向 · 加减调高度':'滚轮升降　·　拖动转向　·　WASD 移动');
- else hint(mobile?'左手摇杆移动 · 右手滑动转向':'<kbd>WASD</kbd>移动　·　拖动转向　·　按住 Shift 快走',5800)
+ else hint(mobile?'左手摇杆移动 · 右手滑动转向':'点击画面后移动鼠标转头　·　<kbd>WASD</kbd>移动　·　Shift 快走',5800)
 }
 function free(a,b){
  if(active>0){
@@ -153,7 +155,8 @@ function frame(t){
  const forward=has('KeyW','ArrowUp')-has('KeyS','ArrowDown')-stickY;
  const right=has('KeyD','ArrowRight')-has('KeyA','ArrowLeft')+stickX;
  const vertical=air?has('KeyE','Equal')-has('KeyQ','Minus')+lift:0;
- const walking=!!(forward||right||vertical),moving=walking||look!==null;
+ const walking=!!(forward||right||vertical),moving=walking||look!==null||turning;
+ turning=false;
  const sn=Math.sin(yaw),cs=Math.cos(yaw);
  if(walking){
    const speed=air?clamp(z*.72,18,320):2.45;
@@ -180,7 +183,11 @@ function frame(t){
  if(moving){clearTimeout(settle);settle=setTimeout(()=>{if(!raf&&!look)request()},160)}
 }
 function stickOff(){stickX=stickY=0;press=null;$('#nub').style.transform='none'}
-function stop(){keys.clear();look=null;stickOff();lift=0;last=0}
+function releaseMouse(){
+ mouseLook=false;
+ if(document.pointerLockElement===canvas)document.exitPointerLock()
+}
+function stop(){releaseMouse();keys.clear();look=null;stickOff();lift=0;last=0}
 function steer(e){
  const b=stick.getBoundingClientRect(),a=e.clientX-b.x-b.width/2,c=e.clientY-b.y-b.height/2;
  const r=Math.max(33,Math.hypot(a,c));stickX=a/r;stickY=c/r;
@@ -189,14 +196,38 @@ function steer(e){
 stick.onpointerdown=e=>{if(press!==null)return;stick.setPointerCapture(press=e.pointerId);steer(e)};
 stick.onpointermove=e=>{if(e.pointerId===press)steer(e)};
 stick.onlostpointercapture=stick.onpointerup=stick.onpointercancel=e=>{if(e.pointerId===press)stickOff()};
-canvas.onpointerdown=e=>{if(look||e.button!==0)return;canvas.setPointerCapture(e.pointerId);look=[e.pointerId,e.clientX,e.clientY]};
+canvas.onpointerdown=e=>{
+ if(look||e.button!==0||mouseLook)return;
+ canvas.setPointerCapture(e.pointerId);look=[e.pointerId,e.clientX,e.clientY,0]
+};
 canvas.onpointermove=e=>{
  if(!look||look[0]!==e.pointerId)return;
  const k=mobile?.005:.004;
+ look[3]+=Math.hypot(e.clientX-look[1],e.clientY-look[2]);
  yaw-=(e.clientX-look[1])*k;pitch=clamp(pitch+(e.clientY-look[2])*k,-1.535,1.41);
  look[1]=e.clientX;look[2]=e.clientY;request()
 };
-canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=e=>{if(look&&look[0]===e.pointerId){look=null;request()}};
+canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=e=>{
+ if(!look||look[0]!==e.pointerId)return;
+ const clicked=e.type==='pointerup'&&e.pointerType==='mouse'&&look[3]<5;
+ look=null;request();
+ if(air||!clicked||!draw)return;
+ mouseLook=true;
+ hint('移动鼠标转头　·　按 <kbd>Esc</kbd> 释放鼠标');
+ // Without pointer lock, mouse movement still works within the canvas.
+ canvas.requestPointerLock?.()?.catch(()=>{})
+};
+document.onpointerlockchange=()=>{
+ if(document.pointerLockElement===canvas){
+   if(!mouseLook||air)releaseMouse()
+ }else if(mouseLook){mouseLook=false;instructions()}
+};
+canvas.onmousemove=e=>{
+ if(!mouseLook||air||!(e.movementX||e.movementY))return;
+ yaw+=e.movementX*.0022;
+ pitch=clamp(pitch-e.movementY*.0022,-1.535,1.41);
+ turning=true;request()
+};
 canvas.onwheel=e=>{if(air){e.preventDefault();z=clamp(z*Math.exp(clamp(e.deltaY*.0013,-.45,.45)),Math.max(9.2,floorZ()+1),2000);closest();request()}};
 for(const [id,value] of [['#up',1],['#down',-1]]){
  let b=$(id);b.style.touchAction='none';
@@ -205,8 +236,10 @@ for(const [id,value] of [['#up',1],['#down',-1]]){
  b.onclick=e=>{if(e.detail===0){z=clamp(z*(value>0?1.25:.8),Math.max(9.2,floorZ()+1),2000);request()}}
 }
 window.onkeydown=e=>{
- if($('dialog[open]')||!draw||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(e.code==='Escape'&&mouseLook){releaseMouse();instructions();return}
+ if($('dialog[open]')||busy||e.metaKey||e.ctrlKey||e.altKey)return;
  if(/^Digit[123]$/.test(e.code)){jump(+e.code.slice(-1)-1);return}
+ if(!draw)return;
  if(e.code==='KeyR'){go(0);return}
  if(/^(Arrow(Left|Up|Right|Down)|Key[WASDEQ]|Shift(Left|Right)|Equal|Minus)$/.test(e.code)){
    e.preventDefault();if(!e.repeat){keys.add(e.code);request()}
@@ -222,10 +255,10 @@ function showContribution(){
  if($('#guide').open)$('#guide').close();
  const [key,label]=places[lastLabel]||['','自由漫游'];
  const near=names[active]+' · '+label;
- const url='https://geezer565.github.io/scut-campus-walk/#'+slugs[active]+(key?'/'+key:'');
+ const url='https://scut.bbroot.com/#'+slugs[active]+(key?'/'+key:'');
  const bearing=(Math.round(yaw*180/Math.PI)%360+360)%360;
  const direction=['北','东北','东','东南','南','西南','西','西北'][Math.round(bearing/45)%8];
- const view=(air?'鸟瞰':'步行')+'，朝'+direction+'（'+bearing+'°）';
+ const view=(air?'鸟瞰':'步行')+'，模型朝向'+direction+'（'+bearing+'°）';
  const coords=[x,y,z].map(v=>v.toFixed(2)).join(', ');
  $('#place-info').textContent=near+'　'+view;
  const body=['**所在校区和附近地标**　'+near,url,'漫游位置（模型内）　'+coords+'　'+view,'','**实景中这里是什么样的？**','','','**参考照片或链接（选填）**','<!-- 请只分享自己拍摄或获授权的照片，遮住个人信息。 -->'].join('\n');
@@ -237,7 +270,7 @@ $('#contribute').onclick=$('#guide-contribute').onclick=showContribution;
 $('#leave-join').onclick=()=>$('#participate').close();
 const albums=[
  [["twelve", "十二号楼", 2019, "十二号楼与日晷", "SCUT_Building_No._12.jpg"], ["mottoname", "校训石", 2020, "校训石与励吾楼", "SCUT_New_Motto_Stone.jpg"], ["island", "金银岛", 2019, "西湖金银岛与湖中亭", "SCUT_Treasure_Island.jpg"]],
- [["stone", "校名石", 2016, "正南门校名石", "SCUT_University_Town_Campus_Namestone.jpg"], ["town0", "中心广场", 2022, "中心广场与图书馆", "华南理工大学大学城校区中心广场_20220212.jpg"], ["town5", "人工湖", 2017, "教学区湖畔的黄昏", "SCUT_Lake_at_dusk.jpg"]],
+ [["stone", "校名石", 2016, "正南门校名石", "SCUT_University_Town_Campus_Namestone.jpg"], ["town0", "中心广场", 2022, "中心广场与图书馆", "华南理工大学大学城校区中心广场_20220212.jpg"], ["town5", "韵湖", 2017, "教学区湖畔的黄昏", "SCUT_Lake_at_dusk.jpg"]],
  [["namewall", "校名墙", 2022, "南门校名墙", "SCUT_GZIC_South_Entrance_20220918-2.jpg"], ["gzic0", "礼仪广场", 2022, "从南门望向校园中轴线", "SCUT_GZIC_South_Entrance_20220918-1.jpg"], ["gzic2", "E3 图书馆", 2022, "建设中的 E3 图书馆", "SCUT_GZIC_E3_20220227.jpg"]]
 ];
 const photoURL=key=>'photos/'+key+'.jpg';
@@ -290,7 +323,7 @@ async function data(id,meta){
  }
  let n=0;
  const parts=await Promise.all(partsByArea[id].map(async url=>{
-   const r=await fetch(url);if(!r.ok)throw Error(url);
+   const r=await fetch(url+'?v=105');if(!r.ok)throw Error(url);
    const reader=r.body.getReader(),blocks=[];
    while(true){
      const {done,value}=await reader.read();if(done)break;
@@ -308,6 +341,7 @@ async function jump(id,place){
  const index=Math.max(0,tours[id].findIndex(([key])=>key===place));
  if(active===id){go(index);return}
  busy=true;stop();clearTimeout(settle);cancelAnimationFrame(raf);raf=0;
+ $('#tour').inert=true;$('#starts').hidden=true;$('progress').hidden=false;
  $('#load').hidden=false;$('progress').value=0;
  $('#msg').textContent='正在前往'+names[id];
  if(draw){draw.release();draw=null;blocked=null}
@@ -318,7 +352,7 @@ async function jump(id,place){
    campuses.forEach((b,j)=>b.setAttribute('aria-pressed',String(active===j)));
    landmarks();go(index);$('progress').value=100;
    await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
-   $('#load').hidden=true;instructions()
+   $('#load').hidden=true;$('#tour').inert=false;instructions()
  }catch(e){console.error(e);failure()}finally{busy=false}
 }
 campuses.forEach((b,i)=>b.onclick=()=>jump(i));
@@ -328,4 +362,9 @@ function openRoute(){
  jump(Math.max(0,id),id<0?undefined:place);
 }
 window.addEventListener('hashchange',openRoute);
-openRoute();
+if(location.hash)openRoute();
+else document.querySelectorAll('#starts button').forEach((b,i)=>{
+ const image=b.querySelector('img');
+ image.src=thumbnail(image.dataset.cover);
+ b.onclick=()=>jump(i);
+});

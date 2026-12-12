@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#113d36">
 <title>云游华园 · 华南理工大学三校区</title>
 <link rel="icon" type="image/png" href="scut.png">
-<meta name="description" content="在浏览器里走进华南理工大学五山、大学城和广州国际校区。自由步行、鸟瞰校园，在 45 个视角之间切换。个人作品，非官方项目。">
+<meta name="description" content="在浏览器里走进华南理工大学五山、大学城和广州国际校区。自由步行、鸟瞰校园，在 49 个视角之间切换。个人作品，非官方项目。">
 <meta property="og:title" content="云游华园 · 华南理工大学三校区">
 <meta property="og:description" content="登五山百步梯，去大学城湖边散步，穿过广州国际校区的红砖拱廊。个人作品，非学校官方导览。">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://geezer565.github.io/scut-campus-walk/preview.jpg">
+<meta property="og:image" content="https://scut.bbroot.com/preview.jpg">
 <meta property="og:image:alt" content="从五山南门开始漫游，左上角可以切换校区">
 <meta name="twitter:card" content="summary_large_image">
 <style>
@@ -164,9 +164,30 @@ body.capture header,body.capture .campuses,body.capture #current,body.capture .t
 #participate small{display:block;line-height:1.55}
 #guide #guide-contribute{margin:0;padding:0;background:none;color:#185947;width:auto;text-decoration:underline;font-size:1em}
 @media(min-width:651px) and (max-width:810px){#current{top:124px;left:16px}}
+@media(max-width:385px){#current{gap:3px;padding:6px 8px;font-size:.76rem}#contribute{padding-left:6px;margin-left:3px}}
+@media(max-width:345px){#current svg{display:none}}
+#load{overflow:auto;padding:22px 0}
+#starts{display:flex;gap:16px;justify-content:center;margin:32px auto 21px}
+#load #starts button{position:relative;margin:0;padding:0;width:min(28vw,256px);aspect-ratio:1.58;overflow:hidden;border-radius:18px;border:1px solid #ffffff89;background:#173c35;color:white;box-shadow:0 6px 18px #001e203d}
+#starts img,#starts span{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#starts span{background:linear-gradient(transparent 25%,#062721ed);display:flex;align-items:end;justify-content:space-between;padding:16px;font-weight:600;font-size:18px;text-shadow:0 1px 3px #081d18}
+#starts span:after{content:'→';color:#ffe4a2}
+#load #starts button:is(:hover,:focus-visible){border-color:#ffe4a2;box-shadow:0 0 0 2px #ffe4a2}
+#msg{font-size:15px;letter-spacing:.08em}
+@media(max-width:680px) and (orientation:portrait){
+ #starts{flex-direction:column;align-items:center;margin:24px auto 18px;gap:12px}
+ #load #starts button{width:min(78vw,310px);height:clamp(76px,15vh,145px)}
+ #starts span{padding:12px 16px}
+}
+@media(max-height:500px){
+ #load{padding:12px 0}#load .crest{width:44px;height:44px;margin-bottom:4px}#load h2{font-size:24px}
+ #starts{margin:15px auto 10px;gap:8px}#starts span{padding:8px;font-size:14px}
+ #load #starts button{height:32vh;max-height:130px}
+}
 </style>
 </head>
 <body>
+<main id="tour" inert>
 <canvas aria-label="华工三校区三维漫游，拖动画面转向"></canvas>
 <div class="veil"></div>
 <header>
@@ -201,7 +222,7 @@ body.capture header,body.capture .campuses,body.capture #current,body.capture .t
 <p><a href="https://github.com/Geezer565/scut-campus-walk#联系作者与参与改进" target="_blank" rel="noopener noreferrer">自己动手改模型 ↗</a><br>复制项目，改一处熟悉的地标，附上前后对照图，提交 PR。</p>
 <small>反馈会公开。照片可选，请先确认有权分享，并遮住人脸、学号和车牌。</small>
 <button id="leave-join">继续游览</button></dialog>
-<dialog id="guide"><h2>怎么逛华园</h2><p><strong>步行</strong>拖动画面环顾四周。用左下方摇杆、WASD 或方向键移动，按住 Shift 快走。</p><p><strong>鸟瞰</strong>从当前位置升空。用滚轮、加减按钮或 E 和 Q 调整高度。切回步行会落在附近的空地上。</p><p>点上方校区名传送，点底部图片直达地标。网页版可复制网址分享选中的地点。按 1、2、3 切换校区，按 R 回到本校区起点。</p><p>发现不一样的地方？<button id="guide-contribute">补充地标</button></p><small>个人作品，非学校官方导览。学校标识归华南理工大学所有。五山南门碑文轮廓改编自 <a href="https://commons.wikimedia.org/wiki/File:华南理工大学五山校区南门石碑后文字.jpg" target="_blank" rel="noopener">Liuxingy 摄影</a>，按 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> 提供。建筑与地形有简化，仅供游览。<a href="https://github.com/Geezer565/scut-campus-walk" target="_blank" rel="noopener">查看模型与来源 ↗</a><span class="contact">联系作者　<a href="mailto:2036515486@qq.com">2036515486@qq.com</a></span></small><button id="dismiss">继续游览</button></dialog>
+<dialog id="guide"><h2>怎么逛华园</h2><p><strong>步行</strong>点击画面后移动鼠标转头，按 Esc 释放鼠标。也可以拖动画面转向。用左下方摇杆、WASD 或方向键移动，按住 Shift 快走。</p><p><strong>鸟瞰</strong>从当前位置升空。用滚轮、加减按钮或 E 和 Q 调整高度。切回步行会落在附近的空地上。</p><p>点上方校区名传送，点底部图片直达地标。网页版可复制网址分享选中的地点。按 1、2、3 切换校区，按 R 回到本校区起点。</p><p>发现不一样的地方？<button id="guide-contribute">补充地标</button></p><small>个人作品，非学校官方导览。学校标识归华南理工大学所有。五山南门碑文轮廓改编自 <a href="https://commons.wikimedia.org/wiki/File:华南理工大学五山校区南门石碑后文字.jpg" target="_blank" rel="noopener">Liuxingy 摄影</a>，按 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> 提供。建筑与地形有简化，仅供游览。<a href="https://github.com/Geezer565/scut-campus-walk" target="_blank" rel="noopener">查看模型与来源 ↗</a><span class="contact">联系作者　<a href="mailto:2036515486@qq.com">2036515486@qq.com</a></span></small><button id="dismiss">继续游览</button></dialog>
 <dialog id="album" aria-labelledby="album-title">
 <div class="line"><h2 id="album-title"></h2><form method="dialog"><button class="close" aria-label="关闭相册" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form></div>
 <img id="photo" alt="">
@@ -212,17 +233,22 @@ body.capture header,body.capture .campuses,body.capture #current,body.capture .t
 <dialog id="models" aria-labelledby="model-title">
 <h2 id="model-title">Blender 校园模型</h2>
 <p>选择校区，下载最新的可编辑工程。</p>
-<a class="file" href="https://github.com/Geezer565/scut-campus-walk/releases/latest/download/wushan.blend" aria-label="下载五山校区模型，58.4 MB"><img data-photo="gate" alt=""><span><strong>五山校区</strong><small>.blend · 58.4 MB</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
-<a class="file" href="https://github.com/Geezer565/scut-campus-walk/releases/latest/download/town.blend" aria-label="下载大学城校区模型，25.2 MB"><img data-photo="town1" alt=""><span><strong>大学城校区</strong><small>.blend · 25.2 MB</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
-<a class="file" href="https://github.com/Geezer565/scut-campus-walk/releases/latest/download/gzic.blend" aria-label="下载广州国际校区模型，28.2 MB"><img data-photo="gzic3" alt=""><span><strong>广州国际校区</strong><small>.blend · 28.2 MB</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+<a class="file" href="https://github.com/Geezer565/scut-campus-walk/releases/latest/download/wushan.blend" aria-label="下载五山校区模型，59.3 MB"><img data-photo="gate" alt=""><span><strong>五山校区</strong><small>.blend · 59.3 MB</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+<a class="file" href="https://github.com/Geezer565/scut-campus-walk/releases/latest/download/town.blend" aria-label="下载大学城校区模型，24.5 MB"><img data-photo="town1" alt=""><span><strong>大学城校区</strong><small>.blend · 24.5 MB</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+<a class="file" href="https://github.com/Geezer565/scut-campus-walk/releases/latest/download/gzic.blend" aria-label="下载广州国际校区模型，29.0 MB"><img data-photo="gzic3" alt=""><span><strong>广州国际校区</strong><small>.blend · 29.0 MB</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
 <div class="more"><a href="https://www.blender.org/download/" target="_blank" rel="noopener">下载最新版 Blender ↗</a><a href="https://github.com/Geezer565/scut-campus-walk/releases/latest" target="_blank" rel="noopener">版本说明 ↗</a></div>
 <form method="dialog"><button autofocus>继续游览</button></form>
 </dialog>
-<div id="load"><div><img class="crest" src="scut.png" width="80" height="80" alt=""><h2>云游华园</h2><small>华南理工大学三校区 · 个人作品 · 非官方</small><progress max="100" value="0"></progress><p id="msg">正在载入五山校区</p><button id="retry" hidden>重新载入</button></div></div>
+</main>
+<div id="load"><div><img class="crest" src="scut.png" width="80" height="80" alt=""><h2>云游华园</h2><small>华南理工大学三校区 · 个人作品 · 非官方</small><div id="starts" role="group" aria-label="选择出发校区">
+<button><img alt="" data-cover="gate"><span>五山校区</span></button>
+<button><img alt="" data-cover="town0"><span>大学城校区</span></button>
+<button><img alt="" data-cover="gzic0"><span>广州国际校区</span></button>
+</div><progress max="100" value="0" hidden></progress><p id="msg" aria-live="polite">选择校区，开始漫游</p><button id="retry" hidden>重新载入</button></div></div>
 <!--packed-->
-<script src="town.js"></script>
-<script src="gzic.js"></script>
-<script src="geometry.js"></script>
-<script src="scene.js"></script>
-<script src="walk.js"></script>
+<script src="town.js?v=105"></script>
+<script src="gzic.js?v=105"></script>
+<script src="geometry.js?v=105"></script>
+<script src="scene.js?v=105"></script>
+<script src="walk.js?v=105"></script>
 </body></html>

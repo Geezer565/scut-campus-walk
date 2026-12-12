@@ -4,7 +4,7 @@
 
 先在[已有反馈](https://github.com/Geezer565/scut-campus-walk/issues)里搜地名。有人提过，可以直接回复补充。没找到就[报一处地标](https://github.com/Geezer565/scut-campus-walk/issues/new?template=landmark.yml)。只凭记忆也能提，记不准的地方说一声就好。
 
-在漫游页点一下最近的地标，复制网址，再写明站在哪里、朝哪边看。比如「从[五山一号楼](https://geezer565.github.io/scut-campus-walk/#wushan/hall)往楼门看，想核对孙中山像和旗杆的相对位置」。沿路走动后，网址仍指向刚选的地标。
+在漫游页点一下最近的地标，复制网址，再写明站在哪里、朝哪边看。比如「从[五山一号楼](https://scut.bbroot.com/#wushan/hall)往楼门看，想核对孙中山像和旗杆的相对位置」。沿路走动后，网址仍指向刚选的地标。
 
 照片可选。请注明大致拍摄时间和方向，只上传自己拍摄或获准公开的照片，先遮住人脸、车牌和学号等信息。别人的照片可以只贴原网页链接。若同意项目使用照片本身，请说明可用范围和署名方式。
 

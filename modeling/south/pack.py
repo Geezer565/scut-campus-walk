@@ -20,7 +20,7 @@ def pack(src,bnd,grid,name):
         size=np.ptp(x,axis=1).max(1)
         # Keep a complete letter at one detail level, including its short strokes.
         u,v,w=x[:,0,:].T
-        pins=[(-29,-6.29,1.8,11,.06,.65),(11.55,265.19,7.25,.5,.06,.95),(9.26,708.2,2.7,.77,.06,.72)] if name=='gzic' else [
+        pins=[(-29,-6.29,1.8,11,.06,.65),(11.55,265.19,7.25,.5,.06,.95),(-18,545.2,2.7,.77,.06,.72)] if name=='gzic' else [
               (-29,-194.29,2.17,4,.05,1),(-57,272.9,27.4,2,.18,5.4),(157.65,150.7,12.45,.65,.1,3)]
         pins += [(6.2,7.59 if name=='gzic' else -180.41,2.5,1.6,.035,1.1)]
         for cx,cy,cz,r,d,h in pins:

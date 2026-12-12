@@ -1,6 +1,7 @@
 """Refresh site metadata after a rebuild, then generate the single-file offline tour."""
 import base64
 import json
+import re
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
@@ -22,12 +23,13 @@ for name in keys[1:]:
     path = build / (name + '-places.json')
     if path.exists():
         (site / (name + '.js')).write_text('const ' + name + 'Places=' + path.read_text('utf8') + ';', 'utf8')
-page = (site / 'index.html').read_text('utf8')
+page = re.sub(r'\.js\?v=\d+', '.js', (site / 'index.html').read_text('utf8'))
 crest = 'data:image/png;base64,' + base64.b64encode((site / 'scut.png').read_bytes()).decode()
 page = page.replace('scut.png', crest)
 for file in ('geometry.js', 'town.js', 'gzic.js', 'scene.js', 'walk.js'):
     page = page.replace(f'<script src="{file}"></script>', '<script>\n' + (site / file).read_text('utf8') + '\n</script>')
 images = {f.stem: 'data:image/webp;base64,' + base64.b64encode(f.read_bytes()).decode() for f in site.glob('*.webp')}
+page = re.sub(r'\.webp\?v=\d+', '.webp', page)
 page = page.replace('welcome.webp', images.pop('welcome')).replace("name+'.webp'", '(' + json.dumps(images) + ')[name]')
 photos = {f.stem: 'data:image/jpeg;base64,' + base64.b64encode(f.read_bytes()).decode() for f in (site / 'photos').glob('*.jpg')}
 page = page.replace("'photos/'+key+'.jpg'", '(' + json.dumps(photos) + ')[key]')

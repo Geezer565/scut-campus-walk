@@ -1,12 +1,14 @@
-五山包括南门华园印记、林荫道、中山广场、百步梯、十二号楼、日晷和金银岛石拱桥等。两个新校区依据校园示意图和公开外观照片制作，以主要地标和步行路线为重点。楼群分布、楼高、立面、街道、绿化、拱廊、桥梁和周边环境均有估算。普通校舍重复使用了部分设计，室内没有开放，不能用于实际导航。光照和植被在网页与 Blender 中有差异。
+五山包括南门华园印记、林荫道、中山广场、百步梯、十二号楼、日晷和金银岛石拱桥等。三校区对照公开地图、校园图与实景照片制作。大学城按地图调整韵湖、博学桥、琴湖和运动场，广州国际按地图和实景调整河岸、两座步桥及双创中心。楼群分布、楼高、立面、街道、绿化、拱廊、桥梁和周边环境均有估算。普通校舍重复使用了部分设计，室内没有开放，不能用于实际导航。光照和植被在网页与 Blender 中有差异。
 
 - [大学城校区示意图](https://www.gdinsa.org/uploadfile/2022/0526/20220526104016264.pdf) 与 [大学城图书馆侧面参考](https://commons.wikimedia.org/wiki/File:华南理工大学大学城校区图书馆2010Side.jpg)
 - [广州国际校区示意图，第 15 页](https://euro-acad.eu/CMS/tinymce/js/tinymce/plugins/filemanager/source/Dateien/Conference%20Programme.pdf#page=15) 与 [华工新闻网的 E3 图书馆介绍](https://news.scut.edu.cn/2023/1211/c160a48064/page.htm)
 - [华南理工大学图书馆三馆介绍](https://www.lib.scut.edu.cn/bggk/list.htm)
-- 五山地图数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。整理后的 layout.json 和 surroundings.json 随制作文件提供，遵循 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。
+- [广州国际 E5 双创中心设计与实景](https://www.archiposition.com/items/20240715042133)，华工设计院设计，明境建筑摄影拍摄。另参考 [Tim Wu 的中轴线航拍](https://commons.wikimedia.org/wiki/File:SCUT_GZIC_Central_Axis_Area_20220227.jpg)。
+- 三校区地图数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。选取地图轮廓后换算为校内坐标。五山的 layout.json 和 surroundings.json、大学城的 town-map.json 和广州国际的 gzic-map.json 随建模源文件提供，遵循 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。
 
 云游华园 · Geezer565 个人作品 · 联系作者 2036515486@qq.com
-https://github.com/Geezer565/scut-campus-walk
+在线漫游 https://scut.bbroot.com/
+项目源码 https://github.com/Geezer565/scut-campus-walk
 原创程序使用 GPL-3.0-only，原创模型和预览图使用 CC BY 4.0，地图数据使用 ODbL 1.0。
 五山南门背面题刻与朱印由 Liuxingy 拍摄的照片校正透视后提取轮廓，改编部分适用 CC BY-SA 4.0。
 https://commons.wikimedia.org/wiki/File:华南理工大学五山校区南门石碑后文字.jpg
