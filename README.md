@@ -80,9 +80,9 @@
 
 这是我个人制作的校园漫游。你觉得哪个地方最像记忆里的华园？还想在这里看到哪一处风景？欢迎写信到 [2036515486@qq.com](mailto:2036515486@qq.com)。
 
-如果发现楼高不对、树木穿墙或走不通的路，请在 [Issues](https://github.com/Geezer565/scut-campus-walk/issues) 贴上最近的地标链接，写下你面朝哪里、看到了什么。请避免上传含个人信息或无权分享的照片。
+你熟悉的那一段校园，可能正是我们还没补全的地方。发现少了一座雕像、一块路牌，或有条路走不通，欢迎[报一处地标](https://github.com/Geezer565/scut-campus-walk/issues/new?template=landmark.yml)。写清地点和朝向就行，照片可选。
 
-[网页文件](docs/)可以直接修改。在项目根目录运行 `python -m http.server 8000 --bind 127.0.0.1 --directory docs`，然后打开 [本地漫游页](http://127.0.0.1:8000/)。[重建与打包说明](modeling/README.md)介绍如何修改模型。
+也可以[看看大家提过的地方](https://github.com/Geezer565/scut-campus-walk/issues)，挑一处自己熟悉的，按[协作指南](CONTRIBUTING.md)修改模型或网页，提交 PR。
 
 ## 授权
 
