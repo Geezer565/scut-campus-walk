@@ -1,7 +1,7 @@
 """Wushan campus. Layout coordinates © OpenStreetMap contributors, ODbL 1.0."""
 from math import sin,cos,pi,hypot,atan2,ceil,floor
 from pathlib import Path
-import json,hill
+import json,hill,hill_halls
 from random import Random
 
 def build(g):
@@ -351,7 +351,7 @@ def build(g):
     # Extrude each mapped footprint. Planar glazing and inset mouldings on
     # facades near the lake; more distant blocks retain window rhythm.
     drapes=[M('窗帘·浅棕','#afa184'),M('窗帘·米白','#c4bda9'),M('窗帘·灰蓝','#738389')]
-    def facade(poly,z0,h,floors,detail=False,narrow=False):
+    def facade(poly,z0,h,floors,detail=False,narrow=False,skip=False):
         for (x,y),(u,v) in segments(ccw(poly)):
             L=hypot(u-x,v-y)
             if L<2.25:continue
@@ -362,6 +362,10 @@ def build(g):
             def pane(a,z,w,d,m,o):
                 g.face([pos(a-w/2,z-d/2,o),pos(a+w/2,z-d/2,o),pos(a+w/2,z+d/2,o),pos(a-w/2,z+d/2,o)],m)
             n=max(1,round(L/(3.36 if not narrow else 3.83)))
+            if skip:
+                # Keep the window colours and heights of subsequent buildings stable.
+                for _ in range(n*floors-int(n>=4)):rng.choice(glass)
+                continue
             w=L/n;f=h/floors
             if detail:
                 for k in range(n+1):
@@ -419,7 +423,7 @@ def build(g):
     for i,x,y,name,l,p in data['buildings']:
         reserve(p,1.75)
         g.lift=max(hill.height(*a) for a in p)
-        if g.lift and i!=315240173:shell(p,-g.lift-.12,-.05,granite,granite)
+        if g.lift and i!=315240173 and i not in hill_halls.halls:shell(p,-g.lift-.12,-.05,granite,granite)
         if i==315241220:
             lee_woo()
             continue
@@ -497,6 +501,12 @@ def build(g):
         if i==569329733:f=5;m=beige
         if i==488110305:f=1
         h=3.6*f
+        if i in hill_halls.halls:
+            facade(p,0,h,f,skip=True)
+            heightmap[i]=h
+            g.lift=0.
+            hill_halls.build(g,i)
+            continue
         shell(p,-.08,h,m,roof)
         if i not in (569329732,569329734,334895540) and h>7:heightmap[i]=h
         if y>1250 and len(p)>3:
@@ -504,7 +514,8 @@ def build(g):
                 if hypot(A[0]-B[0],A[1]-B[1])>11:
                     for k in range(1,f):
                         line(A,B,.36,.22,3.6*k-.18,granite if k%2 else lime)
-        facade(p,0,h,f,detail or i==567864928)
+        # Smaller buildings visible through the gaps between the hilltop halls.
+        facade(p,0,h,f,detail or i in (567864928,981952573,981952574,981952575,331708003))
         if '宿舍' in name or (y>1210 and -840<x<0):
             import north
             north.add(g,ccw(p),h,f,name,i)
@@ -608,7 +619,7 @@ def build(g):
             line((X-61,Y-62),(X-61,Y+80),9,.05,-.04,secondary)
     for i,x,y,name,l,p in data['buildings']:
         g.lift=max(hill.height(*a) for a in p)
-        if i in heightmap:embellish(p,heightmap[i],'宿舍' in name or (y>1210 and -840<x<0))
+        if i in heightmap:embellish(p,heightmap[i],i in hill_halls.halls or '宿舍' in name or (y>1210 and -840<x<0))
     g.lift=0.
     # New trees are grouped in groves, with gaps over roads and built areas.
     def addtree(x,y,h):

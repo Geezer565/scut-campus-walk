@@ -13,6 +13,7 @@ const tours=[[
  ['hallmark','一号楼校训',-16.5,260.32,0,-.025],
  ['court','红楼庭院',4,368,0,.1],
  ['steps','百步梯',-107.68,245.99,-1.4925,.267],
+ ['hilltop','梯顶广场',-212,256,-1.971,.083],
  ['twelve','十二号楼',-221.6,254.2,0,.16],
  ['sundial','日晷台',-224.11,233.83,.309,-.548,25.9],
  ['lake','东湖',0,493,.02,.09],
@@ -75,7 +76,7 @@ function floorZ(){
 
 let blocked,draw,x,y,z,yaw,pitch,air=false,raf=0,interval=0,last=0,stickX=0,stickY=0,lift=0,helpTimer=0,settle=0,press=null,look=null,lastLabel=-2;
 const keys=new Set(),nav=$('nav'),tip=$('#tip'),stick=$('#stick');
-const thumbnail=name=>name+'.webp?v=106';
+const thumbnail=name=>name+'.webp?v=107';
 function landmarks(){nav.replaceChildren();tabs=places.map(([name,label],i)=>{
  const b=document.createElement('button'),img=new Image();img.src=thumbnail(name);img.alt='';b.append(img,label);b.onclick=()=>go(i);nav.append(b);return b;
 });nav.scrollLeft=0}
@@ -330,7 +331,7 @@ async function data(id,meta){
  }
  let n=0;
  const parts=await Promise.all(partsByArea[id].map(async url=>{
-   const r=await fetch(url+'?v=105');if(!r.ok)throw Error(url);
+   const r=await fetch(url+(id===0?'?v=107':'?v=105'));if(!r.ok)throw Error(url);
    const reader=r.body.getReader(),blocks=[];
    while(true){
      const {done,value}=await reader.read();if(done)break;

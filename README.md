@@ -16,7 +16,7 @@
 
 [![从五山南门进入云游华园，画面为三维漫游截图](docs/preview.jpg)](https://scut.bbroot.com/#wushan)
 
-沿着五山的林荫道走上百步梯，到大学城的湖边看一眼晚霞，再去广州国际校区逛红砖拱廊。用电脑或手机打开就能逛，三个校区共有 **49 个视角**，五山 22 个、大学城 13 个、广州国际 14 个。可以随时切换步行和鸟瞰，也可以直接传送到地标。
+沿着五山的林荫道走上百步梯，到[梯顶广场](https://scut.bbroot.com/#wushan/hilltop)看日晷和两侧的红砖楼，去大学城的湖边看一眼晚霞，再去广州国际校区逛红砖拱廊。用电脑或手机打开就能逛，三个校区共有 **50 个视角**，五山 23 个、大学城 13 个、广州国际 14 个。可以随时切换步行和鸟瞰，也可以直接传送到地标。
 
 第一次来，可以从首页的「导览图」选一条路线。想看倒影，去[五山东湖](https://scut.bbroot.com/#wushan/lake)望向励吾楼，或在[大学城韵湖](https://scut.bbroot.com/#town/town5)沿岸走一段。想看近处的砖缝与铺石，可以从[广州国际红砖拱廊](https://scut.bbroot.com/#gzic/gzic3)出发。
 
@@ -26,7 +26,7 @@
 
 | 校区 | 下载最新版 | 文件大小 |
 | --- | --- | ---: |
-| 五山校区 | **[下载 wushan.blend](https://github.com/Geezer565/scut-campus-walk/releases/latest/download/wushan.blend)** | 59.3 MB |
+| 五山校区 | **[下载 wushan.blend](https://github.com/Geezer565/scut-campus-walk/releases/latest/download/wushan.blend)** | 59.9 MB |
 | 大学城校区 | **[下载 town.blend](https://github.com/Geezer565/scut-campus-walk/releases/latest/download/town.blend)** | 24.5 MB |
 | 广州国际校区 | **[下载 gzic.blend](https://github.com/Geezer565/scut-campus-walk/releases/latest/download/gzic.blend)** | 29.0 MB |
 

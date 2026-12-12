@@ -35,6 +35,8 @@
 
 ## 五山
 
+- 百步梯上方的楼群参考[设计院的坡顶航拍](https://i.mooool.com/img/2023/11/20.jpg)和[工商管理学院图集](https://cnsba.scut.edu.cn/xyfc/list.htm)。22、23 号楼参考航拍中可见的两排楼翼、连廊和窗列，清清文理楼参考玻璃入口与坡下的遮阳格栅。楼层高度、被树遮住的部分、背面和 24 号楼外观按位置与周边风格估算。照片仅供对照，未打包。
+
 - 校内路网、水岸、建筑和运动场轮廓取自 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，参见[校区范围](https://www.openstreetmap.org/relation/9087908)和[日晷位置](https://www.openstreetmap.org/node/5230415459)。对数据做了筛选、坐标变换、简化与局部调整。[校内数据](modeling/wushan/layout.json)及[周边数据](modeling/wushan/surroundings.json)均遵循 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。
 - [校园平面图](https://sce.scut.edu.cn/_upload/article/files/57/20/4a2dbb74494e81084b7bc6bdb5d4/a1c6b0c9-3367-45f4-9f55-b2a68562e604.pdf)、[校史馆介绍](https://www2.scut.edu.cn/xsg/2017/0421/c10057a164988/page.psp)、[南门广场](https://xxgk.scut.edu.cn/2022/1214/c96a46063/page.htm)、[场馆介绍](https://www2.scut.edu.cn/spe/shfw/list.htm)。
 - [南门知新园](https://mooool.com/beautifying-the-campus-a-landscape-improvement-project-at-south-china-university-of-technologys-south-gate-area-and-surrounding-area-by-architecture-design-research-institute-south.html)、[西湖石桥和励吾科技楼参考图](https://www.sohu.com/a/799604504_121124300)。百步梯按四段高差建模，周围山坡、建筑进深和桥拱曲线为估算。

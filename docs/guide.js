@@ -13,6 +13,7 @@ function createGuide(){
     ['zhongshan','看花坛中央的中山像和石座。'],
     ['hall','抬头看看一号楼的红墙与屋檐。'],
     ['steps','沿扶手拾级而上，试着回头看。'],
+    ['hilltop','面前是 23 号楼，转身看 22 号楼，沿右手边的小路去清清文理楼。'],
     ['sundial','从空中看日晷台四面的台阶。'],
     ['twelve','走近正门，找找门上的楼名。']
    ]],
@@ -58,6 +59,7 @@ function createGuide(){
   ]
  ];
  const aliases={
+  hilltop:'百步梯顶 日晷广场 22号楼 23号楼 24号楼 37号楼 清清文理楼 工商管理学院 工管',
   wstone:'南门校名石',inscribed:'石碑 碑文',zhixin:'知新园',hall:'1号楼',hallmark:'1号楼 校训',
   zhongshan:'中山广场 孙中山',steps:'百步梯 100步梯',twelve:'12号楼',island:'西湖 金银岛',arch:'西湖 石拱桥',
   tower:'励吾科技楼',mottoname:'励吾楼',town5:'人工湖',stone:'正南门题字',
@@ -156,7 +158,7 @@ function createGuide(){
   [-600,1100,1600,1600,155,312,1200,1230,'town0 town1 town5 qinhu town7 town3 town6 town4 town2 boxue'],
   [-1000,1200,1600,1600,-120,420,1080,1070,'gzic1 gzic2 gzic3 gzic6 gzic7 gzic4 gzic0 eastbridge e5court']
  ];
- const mapURL=key=>'maps/'+key+'.webp';
+ const mapURL=key=>'maps/'+key+'.webp?v=107';
  let cx,cy,scale,minScale,labels=[];
  function insideMap(){
   const [left,top,w,h]=maps[campus];
